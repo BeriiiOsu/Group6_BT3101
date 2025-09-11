@@ -1,6 +1,6 @@
 ﻿namespace HotelMaster_Pro.UI
 {
-    partial class LoginForm
+    partial class FormLogin
     {
         /// <summary>
         /// Required designer variable.
@@ -50,9 +50,11 @@
             // 
             // txtUsername
             // 
+            this.txtUsername.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtUsername.Location = new System.Drawing.Point(50, 65);
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(300, 27);
+            this.txtUsername.Size = new System.Drawing.Size(288, 27);
             this.txtUsername.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
@@ -72,17 +74,17 @@
             // 
             // txtPassword
             // 
+            this.txtPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtPassword.Location = new System.Drawing.Point(50, 135);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.PasswordChar = '●';
-            this.txtPassword.Size = new System.Drawing.Size(300, 27);
+            this.txtPassword.Size = new System.Drawing.Size(288, 27);
             this.txtPassword.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.txtPassword.StateCommon.Border.Rounding = 5F;
             this.txtPassword.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtPassword.TabIndex = 3;
-            this.txtPassword.UseSystemPasswordChar = true;
             this.txtPassword.TextChanged += new System.EventHandler(this.txtPassword_TextChanged);
             // 
             // chkShowPassword
@@ -97,7 +99,8 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.Location = new System.Drawing.Point(190, 210);
+            this.btnLogin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnLogin.Location = new System.Drawing.Point(178, 190);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(75, 30);
             this.btnLogin.StateCommon.Back.Color1 = System.Drawing.Color.DodgerBlue;
@@ -112,7 +115,8 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(275, 210);
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.Location = new System.Drawing.Point(263, 190);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 30);
             this.btnCancel.StateCommon.Back.Color1 = System.Drawing.Color.LightGray;
@@ -127,7 +131,8 @@
             // 
             // lblInvalidUsername
             // 
-            this.lblInvalidUsername.Location = new System.Drawing.Point(220, 39);
+            this.lblInvalidUsername.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblInvalidUsername.Location = new System.Drawing.Point(208, 39);
             this.lblInvalidUsername.Name = "lblInvalidUsername";
             this.lblInvalidUsername.Size = new System.Drawing.Size(130, 20);
             this.lblInvalidUsername.StateCommon.ShortText.Color1 = System.Drawing.Color.Red;
@@ -138,7 +143,8 @@
             // 
             // lblInvalidPassword
             // 
-            this.lblInvalidPassword.Location = new System.Drawing.Point(223, 110);
+            this.lblInvalidPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblInvalidPassword.Location = new System.Drawing.Point(211, 110);
             this.lblInvalidPassword.Name = "lblInvalidPassword";
             this.lblInvalidPassword.Size = new System.Drawing.Size(127, 20);
             this.lblInvalidPassword.StateCommon.ShortText.Color1 = System.Drawing.Color.Red;
@@ -147,11 +153,11 @@
             this.lblInvalidPassword.Values.Text = "Password is required!";
             this.lblInvalidPassword.Visible = false;
             // 
-            // LoginForm
+            // FormLogin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(415, 252);
+            this.ClientSize = new System.Drawing.Size(389, 261);
             this.Controls.Add(this.lblInvalidPassword);
             this.Controls.Add(this.lblInvalidUsername);
             this.Controls.Add(this.lblUsernameEmail);
@@ -161,13 +167,14 @@
             this.Controls.Add(this.chkShowPassword);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.btnCancel);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "LoginForm";
+            this.Name = "FormLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.StateCommon.Back.Color1 = System.Drawing.Color.White;
-            this.Text = "Hotel Login";
+            this.StateCommon.Border.Rounding = 15F;
+            this.TransparencyKey = System.Drawing.Color.Transparent;
+            this.UseDropShadow = true;
             this.Load += new System.EventHandler(this.LoginForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

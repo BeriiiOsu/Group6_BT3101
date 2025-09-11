@@ -1,0 +1,59 @@
+﻿using Krypton.Toolkit;
+using System;
+using System.Windows.Forms;
+
+namespace HotelMaster_Pro.UI
+{
+    public partial class FormDashboard : KryptonForm
+    {
+        public FormDashboard()
+        {
+            InitializeComponent();
+            footer.Values.Description = string.Empty;
+        }
+
+        private void Dashboard_Shown(object sender, EventArgs e)
+        {
+            tmp.Start();
+            ShowLoginForm(false);
+        }
+        private void ShowLoginForm(bool state)
+        {
+            using (FormLogin login = new FormLogin())
+            {
+                if (state)
+                {
+                    this.Text = "HotelMaster Pro - Dashboard";
+                    footer.Values.Description = string.Empty;
+                    CheckFormLogin(login);
+                }
+                else
+                    CheckFormLogin(login);
+            }
+        }
+        private void CheckFormLogin(FormLogin login)
+        {
+            login.ShowDialog();
+            if (login.currentUser != null)
+            {
+                footer.Values.Description = $"Welcome, {login.currentUser.fullname}!";
+                this.Text = $"HotelMaster Pro - Dashboard ({login.currentUser.role})";
+            }
+            else
+                Application.Exit();
+        }
+        private void tmp_Tick(object sender, EventArgs e)
+        {
+            tmp.Stop();
+            footer.Values.Heading = $"{DateTime.Now:dddd, dd MMMM yyyy, hh:mm-ss tt}";
+            tmp.Start();
+        }
+        private void exitToolStripMenuItem_Click(object sender, EventArgs e) { Application.Exit(); }
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if(MessageBox.Show("Are you sure you want to logout?", "Confirm Logout",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    ShowLoginForm(true);
+        }
+    }
+}
