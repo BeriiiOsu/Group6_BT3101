@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{183ECCA1-17B3-4BF4-BEB2-B1F02C534F26}</ProjectGuid>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Library</OutputType>
     <RootNamespace>HotelMaster_Pro.Model</RootNamespace>
     <AssemblyName>HotelMaster_Pro.Model</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -32,6 +32,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -46,15 +49,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Billing.cs" />
-    <Compile Include="Guest.cs" />
-    <Compile Include="Payment.cs" />
-    <Compile Include="Room.cs" />
+    <Compile Include="BillingModel.cs" />
+    <Compile Include="GuestModel.cs" />
+    <Compile Include="PaymentModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Reservation.cs" />
-    <Compile Include="RoomTypes.cs" />
-    <Compile Include="Service.cs" />
-    <Compile Include="User.cs" />
+    <Compile Include="ReservationModel.cs" />
+    <Compile Include="RoomModel.cs" />
+    <Compile Include="RoomTypesModel.cs" />
+    <Compile Include="ServiceModel.cs" />
+    <Compile Include="UserModel.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

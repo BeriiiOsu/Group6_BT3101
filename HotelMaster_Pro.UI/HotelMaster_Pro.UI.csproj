@@ -96,7 +96,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HotelMaster_Pro.BusinessLogic\HotelMaster_Pro.BusinessLogic.csproj">
-      <Project>{2AF5B521-0AB2-495A-BA75-2C46C1EE7094}</Project>
+      <Project>{2af5b521-0ab2-495a-ba75-2c46c1ee7094}</Project>
       <Name>HotelMaster_Pro.BusinessLogic</Name>
     </ProjectReference>
     <ProjectReference Include="..\HotelMaster_Pro.Model\HotelMaster_Pro.Model.csproj">
