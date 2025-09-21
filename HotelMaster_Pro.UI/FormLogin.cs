@@ -4,6 +4,7 @@ using HotelMaster_Pro.Model;
 using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
 using System;
+using System.Configuration;
 using System.Diagnostics;
 using System.Windows.Forms;
 
@@ -11,16 +12,19 @@ namespace HotelMaster_Pro.UI
 {
     public partial class FormLogin : KryptonForm
     {
+        private int loginAttempts = 0;
+        private readonly int maxLoginAttempts;
+
         public UserModel currentUser { get; set; } = new UserModel();
-        //implement max attempts soon
         private UserController _userController;
 
         public FormLogin()
         {
             InitializeComponent();
+            maxLoginAttempts = int.Parse(ConfigurationManager.AppSettings["MaxAttempts"] ?? "3");
             if (Debugger.IsAttached)
             {
-                txtUsername.Text = "admin";
+                txtUsername.Text = "Admin";
                 txtPassword.Text = "admin123";
             }
         }
@@ -35,32 +39,33 @@ namespace HotelMaster_Pro.UI
         private void btnLogin_Click(object sender, EventArgs e)
         {
             _userController = new UserController();
+            
             try
             {
                 currentUser = _userController.ValidateUser(txtUsername.Text?.Trim() ?? "", txtPassword.Text?.Trim() ?? "");
                 _userController.CheckUser(currentUser);
-                
+
                 MessageBox.Show($"Welcome {currentUser.fullname}!\n\nLogin successful!", "Login Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
                 this.Close();
 
             }
-            catch(InvalidUsernameException ex)
+            catch (InvalidUsernameException ex)
             {
                 Functions.Shake(this);
                 lblInvalidUsername.Visible = true;
                 txtUsername.Focus();
                 return;
             }
-            catch(InvalidPasswordException ex)
+            catch (InvalidPasswordException ex)
             {
                 Functions.Shake(this);
                 lblInvalidPassword.Visible = true;
                 lblInvalidPassword.Focus();
                 return;
             }
-            catch(AccountDeactivatedException ex)
+            catch (AccountDeactivatedException ex)
             {
                 Functions.Shake(this);
                 MessageBox.Show(ex.Message, "Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -70,13 +75,25 @@ namespace HotelMaster_Pro.UI
             catch (Exception ex)
             {
                 Functions.Shake(this);
-                MessageBox.Show(ex.Message, "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                loginAttempts++;
+
+                if (loginAttempts >= maxLoginAttempts)
+                {
+                    MessageBox.Show($"Maximum login attempts ({maxLoginAttempts}) exceeded. Application will close.",
+                                    "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //logs the incident
+                    Application.Exit();
+                }
+                else
+                {
+                    int remainingAttempts = maxLoginAttempts - loginAttempts;
+                    MessageBox.Show($"Invalid username or password. {remainingAttempts} attempt(s) remaining.",
+                        "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPassword.Clear();
+                    txtPassword.Focus();
+                }
                 return;
             }
-           // MessageBox.Show($"Welcome {username}!\n\nLogin successful!", "Login Success",
-              //  MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-
         }
         private void btnCancel_Click(object sender, EventArgs e)
         {

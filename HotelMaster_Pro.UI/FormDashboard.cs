@@ -56,34 +56,83 @@ namespace HotelMaster_Pro.UI
                     ShowLoginForm(true);
         }
 
+
+
+
+        #region Open Forms Methods
+        private void OpenGuestManagementForm()
+        {
+            using (FormGuestManagement guestManagement = new FormGuestManagement())
+            {
+                guestManagement.ShowDialog();
+            }
+        }
+        private void OpenRoomManagementForm()
+        {
+            using (FormRoomManagement roomManagement = new FormRoomManagement())
+            {
+                roomManagement.ShowDialog();
+            }
+        }
+        private void OpenReservationForm()
+        {
+            using (FormReservation reservation = new FormReservation())
+            {
+                reservation.ShowDialog();
+            }
+        }
+        private void OpenCheckInAndOutForm()
+        {
+            using (FormCheckInOut checkInAndOut = new FormCheckInOut())
+            {
+                checkInAndOut.ShowDialog();
+            }
+        }
+        private void OpenBillingForm()
+        {
+            using (FormBillingPayments billing = new FormBillingPayments())
+            {
+                billing.ShowDialog();
+            }
+        }
+        private void OpenServicesForm()
+        {
+            using (FormServices services = new FormServices())
+            {
+                services.ShowDialog();
+            }
+        }
+        #endregion
+
+        #region Button Click Events
         private void btnGuestManagement_Click(object sender, EventArgs e)
         {
-
+            OpenGuestManagementForm();
         }
-
         private void btnRoomManagement_Click(object sender, EventArgs e)
         {
-
+            OpenRoomManagementForm();
         }
 
         private void btnReservation_Click(object sender, EventArgs e)
         {
-
+            OpenReservationForm();
         }
 
         private void btnInAndOut_Click(object sender, EventArgs e)
         {
-
+            OpenCheckInAndOutForm();
         }
 
         private void btnBilling_Click(object sender, EventArgs e)
         {
-
+            OpenBillingForm();
         }
 
         private void btnServices_Click(object sender, EventArgs e)
         {
-
+            OpenServicesForm();
         }
+        #endregion
     }
 }

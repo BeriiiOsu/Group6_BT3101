@@ -14,6 +14,11 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
 
         public UserController() { userRepository = new UserRepository(); }
 
+        public bool CheckAttempts(int loginAttempts)
+        {
+            throw new NotImplementedException();
+        }
+
         public void CheckUser(UserModel currentUser)
         {
             if (currentUser != null)
