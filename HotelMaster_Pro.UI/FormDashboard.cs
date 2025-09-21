@@ -55,5 +55,35 @@ namespace HotelMaster_Pro.UI
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     ShowLoginForm(true);
         }
+
+        private void btnGuestManagement_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRoomManagement_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnReservation_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnInAndOut_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnBilling_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnServices_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
