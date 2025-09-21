@@ -76,11 +76,6 @@ namespace HotelMaster_Pro.UI
                     return;
                 }
             }
-
-            
-
-            
-
            // MessageBox.Show($"Welcome {username}!\n\nLogin successful!", "Login Success",
               //  MessageBoxButtons.OK, MessageBoxIcon.Information);
 
