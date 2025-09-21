@@ -45,18 +45,53 @@
             this.btnInAndOut = new Krypton.Toolkit.KryptonButton();
             this.btnBilling = new Krypton.Toolkit.KryptonButton();
             this.btnServices = new Krypton.Toolkit.KryptonButton();
+            this.kryptonGroupBox4 = new Krypton.Toolkit.KryptonGroupBox();
+            this.kryptonDataGridView4 = new Krypton.Toolkit.KryptonDataGridView();
+            this.kryptonGroupBox1 = new Krypton.Toolkit.KryptonGroupBox();
+            this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
+            this.kryptonGroupBox2 = new Krypton.Toolkit.KryptonGroupBox();
+            this.kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
+            this.kryptonGroupBox3 = new Krypton.Toolkit.KryptonGroupBox();
+            this.kryptonDataGridView2 = new Krypton.Toolkit.KryptonDataGridView();
+            this.kryptonGroupBox5 = new Krypton.Toolkit.KryptonGroupBox();
+            this.kryptonDataGridView3 = new Krypton.Toolkit.KryptonDataGridView();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4.Panel)).BeginInit();
+            this.kryptonGroupBox4.Panel.SuspendLayout();
+            this.kryptonGroupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1.Panel)).BeginInit();
+            this.kryptonGroupBox1.Panel.SuspendLayout();
+            this.kryptonGroupBox1.SuspendLayout();
+            this.flowLayoutPanel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2.Panel)).BeginInit();
+            this.kryptonGroupBox2.Panel.SuspendLayout();
+            this.kryptonGroupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3.Panel)).BeginInit();
+            this.kryptonGroupBox3.Panel.SuspendLayout();
+            this.kryptonGroupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox5.Panel)).BeginInit();
+            this.kryptonGroupBox5.Panel.SuspendLayout();
+            this.kryptonGroupBox5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView3)).BeginInit();
             this.SuspendLayout();
             // 
             // footer
             // 
             this.footer.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.footer.Location = new System.Drawing.Point(0, 547);
+            this.footer.Location = new System.Drawing.Point(0, 559);
             this.footer.Name = "footer";
-            this.footer.Size = new System.Drawing.Size(1345, 31);
+            this.footer.Size = new System.Drawing.Size(1359, 31);
             this.footer.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.footer.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.footer.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
@@ -73,7 +108,7 @@
             this.fileToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1345, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1359, 24);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -130,7 +165,7 @@
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 24);
             this.kryptonPanel1.Name = "kryptonPanel1";
             this.kryptonPanel1.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.HeaderPrimary;
-            this.kryptonPanel1.Size = new System.Drawing.Size(215, 523);
+            this.kryptonPanel1.Size = new System.Drawing.Size(215, 535);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.kryptonPanel1.TabIndex = 2;
             // 
@@ -148,18 +183,17 @@
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(25);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(215, 523);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(215, 535);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // btnGuestManagement
             // 
             this.btnGuestManagement.Location = new System.Drawing.Point(28, 28);
             this.btnGuestManagement.Name = "btnGuestManagement";
-            this.btnGuestManagement.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnGuestManagement.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnGuestManagement.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
-            this.btnGuestManagement.OverrideFocus.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.btnGuestManagement.Size = new System.Drawing.Size(155, 52);
-            this.btnGuestManagement.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnGuestManagement.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnGuestManagement.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.btnGuestManagement.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.btnGuestManagement.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -189,7 +223,7 @@
             this.btnRoomManagement.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
             this.btnRoomManagement.OverrideFocus.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.btnRoomManagement.Size = new System.Drawing.Size(155, 52);
-            this.btnRoomManagement.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnRoomManagement.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnRoomManagement.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.btnRoomManagement.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.btnRoomManagement.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -219,7 +253,7 @@
             this.btnReservation.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
             this.btnReservation.OverrideFocus.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.btnReservation.Size = new System.Drawing.Size(155, 52);
-            this.btnReservation.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnReservation.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnReservation.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.btnReservation.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.btnReservation.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -249,7 +283,7 @@
             this.btnInAndOut.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
             this.btnInAndOut.OverrideFocus.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.btnInAndOut.Size = new System.Drawing.Size(155, 52);
-            this.btnInAndOut.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnInAndOut.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnInAndOut.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.btnInAndOut.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.btnInAndOut.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -279,7 +313,7 @@
             this.btnBilling.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
             this.btnBilling.OverrideFocus.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.btnBilling.Size = new System.Drawing.Size(155, 52);
-            this.btnBilling.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnBilling.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnBilling.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.btnBilling.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.btnBilling.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -308,7 +342,7 @@
             this.btnServices.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.btnServices.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
             this.btnServices.Size = new System.Drawing.Size(155, 52);
-            this.btnServices.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.btnServices.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnServices.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.btnServices.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.btnServices.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -329,13 +363,157 @@
             this.btnServices.Values.Text = "Services";
             this.btnServices.Click += new System.EventHandler(this.btnServices_Click);
             // 
+            // kryptonGroupBox4
+            // 
+            this.kryptonGroupBox4.Location = new System.Drawing.Point(222, 270);
+            // 
+            // kryptonGroupBox4.Panel
+            // 
+            this.kryptonGroupBox4.Panel.Controls.Add(this.kryptonDataGridView4);
+            this.kryptonGroupBox4.Size = new System.Drawing.Size(1122, 271);
+            this.kryptonGroupBox4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
+            this.kryptonGroupBox4.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox4.StateCommon.Border.Rounding = 12F;
+            this.kryptonGroupBox4.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox4.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonGroupBox4.TabIndex = 6;
+            this.kryptonGroupBox4.Values.Heading = "Recent Reservation";
+            // 
+            // kryptonDataGridView4
+            // 
+            this.kryptonDataGridView4.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.kryptonDataGridView4.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.kryptonDataGridView4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.kryptonDataGridView4.Location = new System.Drawing.Point(0, 0);
+            this.kryptonDataGridView4.Name = "kryptonDataGridView4";
+            this.kryptonDataGridView4.Size = new System.Drawing.Size(1112, 246);
+            this.kryptonDataGridView4.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
+            this.kryptonDataGridView4.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
+            this.kryptonDataGridView4.TabIndex = 0;
+            // 
+            // kryptonGroupBox1
+            // 
+            this.kryptonGroupBox1.Location = new System.Drawing.Point(222, 27);
+            // 
+            // kryptonGroupBox1.Panel
+            // 
+            this.kryptonGroupBox1.Panel.Controls.Add(this.flowLayoutPanel2);
+            this.kryptonGroupBox1.Size = new System.Drawing.Size(1117, 237);
+            this.kryptonGroupBox1.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
+            this.kryptonGroupBox1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox1.StateCommon.Border.Rounding = 12F;
+            this.kryptonGroupBox1.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox1.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonGroupBox1.TabIndex = 7;
+            this.kryptonGroupBox1.Values.Heading = "Dashboard Statistics";
+            // 
+            // flowLayoutPanel2
+            // 
+            this.flowLayoutPanel2.Controls.Add(this.kryptonGroupBox2);
+            this.flowLayoutPanel2.Controls.Add(this.kryptonGroupBox3);
+            this.flowLayoutPanel2.Controls.Add(this.kryptonGroupBox5);
+            this.flowLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flowLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.flowLayoutPanel2.Name = "flowLayoutPanel2";
+            this.flowLayoutPanel2.Padding = new System.Windows.Forms.Padding(12);
+            this.flowLayoutPanel2.Size = new System.Drawing.Size(1107, 212);
+            this.flowLayoutPanel2.TabIndex = 5;
+            // 
+            // kryptonGroupBox2
+            // 
+            this.kryptonGroupBox2.Location = new System.Drawing.Point(15, 15);
+            // 
+            // kryptonGroupBox2.Panel
+            // 
+            this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonDataGridView1);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(246, 180);
+            this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(128)))), ((int)(((byte)(185)))));
+            this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.White;
+            this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
+            this.kryptonGroupBox2.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox2.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonGroupBox2.TabIndex = 3;
+            this.kryptonGroupBox2.Values.Heading = "Total Guest";
+            // 
+            // kryptonDataGridView1
+            // 
+            this.kryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.kryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.kryptonDataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.kryptonDataGridView1.Location = new System.Drawing.Point(0, 0);
+            this.kryptonDataGridView1.Name = "kryptonDataGridView1";
+            this.kryptonDataGridView1.Size = new System.Drawing.Size(236, 155);
+            this.kryptonDataGridView1.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
+            this.kryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
+            this.kryptonDataGridView1.TabIndex = 0;
+            // 
+            // kryptonGroupBox3
+            // 
+            this.kryptonGroupBox3.Location = new System.Drawing.Point(279, 15);
+            this.kryptonGroupBox3.Margin = new System.Windows.Forms.Padding(15, 3, 3, 3);
+            // 
+            // kryptonGroupBox3.Panel
+            // 
+            this.kryptonGroupBox3.Panel.Controls.Add(this.kryptonDataGridView2);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(246, 180);
+            this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));
+            this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.White;
+            this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
+            this.kryptonGroupBox3.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox3.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonGroupBox3.TabIndex = 5;
+            this.kryptonGroupBox3.Values.Heading = "Available Rooms";
+            // 
+            // kryptonDataGridView2
+            // 
+            this.kryptonDataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.kryptonDataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.kryptonDataGridView2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.kryptonDataGridView2.Location = new System.Drawing.Point(0, 0);
+            this.kryptonDataGridView2.Name = "kryptonDataGridView2";
+            this.kryptonDataGridView2.Size = new System.Drawing.Size(236, 155);
+            this.kryptonDataGridView2.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
+            this.kryptonDataGridView2.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
+            this.kryptonDataGridView2.TabIndex = 0;
+            // 
+            // kryptonGroupBox5
+            // 
+            this.kryptonGroupBox5.Location = new System.Drawing.Point(543, 15);
+            this.kryptonGroupBox5.Margin = new System.Windows.Forms.Padding(15, 3, 3, 3);
+            // 
+            // kryptonGroupBox5.Panel
+            // 
+            this.kryptonGroupBox5.Panel.Controls.Add(this.kryptonDataGridView3);
+            this.kryptonGroupBox5.Size = new System.Drawing.Size(246, 180);
+            this.kryptonGroupBox5.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(76)))), ((int)(((byte)(60)))));
+            this.kryptonGroupBox5.StateCommon.Border.Color1 = System.Drawing.Color.White;
+            this.kryptonGroupBox5.StateCommon.Border.Rounding = 12F;
+            this.kryptonGroupBox5.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonGroupBox5.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonGroupBox5.TabIndex = 6;
+            this.kryptonGroupBox5.Values.Heading = "Occupied Rooms";
+            // 
+            // kryptonDataGridView3
+            // 
+            this.kryptonDataGridView3.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.kryptonDataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.kryptonDataGridView3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.kryptonDataGridView3.Location = new System.Drawing.Point(0, 0);
+            this.kryptonDataGridView3.Name = "kryptonDataGridView3";
+            this.kryptonDataGridView3.Size = new System.Drawing.Size(236, 155);
+            this.kryptonDataGridView3.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
+            this.kryptonDataGridView3.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
+            this.kryptonDataGridView3.TabIndex = 0;
+            // 
             // FormDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1345, 578);
+            this.ClientSize = new System.Drawing.Size(1359, 590);
             this.CloseBox = false;
+            this.Controls.Add(this.kryptonGroupBox1);
+            this.Controls.Add(this.kryptonGroupBox4);
             this.Controls.Add(this.kryptonPanel1);
             this.Controls.Add(this.footer);
             this.Controls.Add(this.menuStrip1);
@@ -357,6 +535,31 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).EndInit();
             this.kryptonPanel1.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4.Panel)).EndInit();
+            this.kryptonGroupBox4.Panel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4)).EndInit();
+            this.kryptonGroupBox4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1.Panel)).EndInit();
+            this.kryptonGroupBox1.Panel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).EndInit();
+            this.kryptonGroupBox1.ResumeLayout(false);
+            this.flowLayoutPanel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2.Panel)).EndInit();
+            this.kryptonGroupBox2.Panel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2)).EndInit();
+            this.kryptonGroupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3.Panel)).EndInit();
+            this.kryptonGroupBox3.Panel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3)).EndInit();
+            this.kryptonGroupBox3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox5.Panel)).EndInit();
+            this.kryptonGroupBox5.Panel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox5)).EndInit();
+            this.kryptonGroupBox5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView3)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -380,5 +583,15 @@
         private Krypton.Toolkit.KryptonButton btnBilling;
         private Krypton.Toolkit.KryptonButton btnServices;
         private Krypton.Toolkit.KryptonButton btnGuestManagement;
+        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox4;
+        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView4;
+        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox1;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel2;
+        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox2;
+        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
+        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox3;
+        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView2;
+        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox5;
+        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView3;
     }
 }
