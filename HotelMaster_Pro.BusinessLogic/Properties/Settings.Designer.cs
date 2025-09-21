@@ -26,8 +26,9 @@ namespace HotelMaster_Pro.BusinessLogic.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost\\SQLEXPRESS09;Initial Catalog=HotelMasterPro_TestDB;Integrat" +
-            "ed Security=True;\" providerName=\"System.Data.SqlClient\"")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=LAPTOP-BPJJIE4O\\SQLEXPRESS09;Initial Catalog=HotelMaster_Pro.DB;Integ" +
+            "rated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResu" +
+            "ltSets=False;Connect Timeout=60;Encrypt=True;TrustServerCertificate=True;")]
         public string connString {
             get {
                 return ((string)(this["connString"]));
