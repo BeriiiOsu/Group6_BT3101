@@ -1,7 +1,9 @@
-﻿using HotelMaster_Pro.BusinessLogic.Repository;
+﻿using HotelMaster_Pro.BusinessLogic.Exceptions;
+using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
@@ -17,10 +19,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (currentUser != null)
             {
                 if (!currentUser.isActive)
-                {
-                    throw new Exception("00003");
-                    //return;
-                }
+                    throw new AccountDeactivatedException("Your account has been deactivated. Please contact administrator.");
             }
             else
             {
@@ -35,21 +34,25 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
 
         public UserModel ValidateUser(string username, string password)
         {
-            try
-            {
-                if (string.IsNullOrWhiteSpace(username))
-                {
-                    throw new Exception("00001");
-                }
-                if (string.IsNullOrWhiteSpace(password))
-                {
-                    throw new Exception("00002");
-                }
-            }
-            catch (InvalidCastException ex)
-            {
-                //logs the error
-            }
+            if (string.IsNullOrWhiteSpace(username))
+                throw new InvalidUsernameException();
+            if (string.IsNullOrWhiteSpace(password))
+                throw new InvalidPasswordException();
+            //try
+            //{
+            //    if (string.IsNullOrWhiteSpace(username))
+            //    {
+            //        throw new InvalidUsernameException();
+            //    }
+            //    if (string.IsNullOrWhiteSpace(password))
+            //    {
+            //        throw new InvalidPasswordException();
+            //    }
+            //}
+            //catch (InvalidCastException ex)
+            //{
+            //    //logs the error
+            //}
             return userRepository.ValidateUser(username, password);
         }
     }
