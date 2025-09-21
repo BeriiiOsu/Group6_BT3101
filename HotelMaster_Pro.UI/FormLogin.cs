@@ -1,4 +1,5 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
+using HotelMaster_Pro.BusinessLogic.Exceptions;
 using HotelMaster_Pro.Model;
 using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
@@ -45,36 +46,32 @@ namespace HotelMaster_Pro.UI
                 this.Close();
 
             }
-            catch(Exception ex)
+            catch(InvalidUsernameException ex)
             {
-                //add an attempts for each if's
-                if (ex.Message.Equals("00001"))
-                {
-                    lblInvalidUsername.Visible = true;
-                    Functions.Shake(this);
-                    txtUsername.Focus();
-                    return;
-                }
-                else if (ex.Message.Equals("00002"))
-                {
-                    lblInvalidPassword.Visible = true;
-                    Functions.Shake(this);
-                    lblInvalidPassword.Focus();
-                    return;
-                }
-                else if (ex.Message.Equals("00003")) 
-                {
-                    MessageBox.Show("Your account has been deactivated. Please contact administrator.",
-                            "Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    currentUser = new UserModel(); //clears the credentials
-                    return;
-                }
-                else
-                {
-                    MessageBox.Show(ex.Message, "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    Functions.Shake(this);
-                    return;
-                }
+                Functions.Shake(this);
+                lblInvalidUsername.Visible = true;
+                txtUsername.Focus();
+                return;
+            }
+            catch(InvalidPasswordException ex)
+            {
+                Functions.Shake(this);
+                lblInvalidPassword.Visible = true;
+                lblInvalidPassword.Focus();
+                return;
+            }
+            catch(AccountDeactivatedException ex)
+            {
+                Functions.Shake(this);
+                MessageBox.Show(ex.Message, "Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                currentUser = new UserModel(); //clears the credentials
+                return;
+            }
+            catch (Exception ex)
+            {
+                Functions.Shake(this);
+                MessageBox.Show(ex.Message, "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
            // MessageBox.Show($"Welcome {username}!\n\nLogin successful!", "Login Success",
               //  MessageBoxButtons.OK, MessageBoxIcon.Information);
