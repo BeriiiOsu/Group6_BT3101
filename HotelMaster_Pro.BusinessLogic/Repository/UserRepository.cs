@@ -42,8 +42,6 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         return user;
                     }
                 }
-
-
             }
             catch (Exception ex)
             {
