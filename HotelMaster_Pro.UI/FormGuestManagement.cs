@@ -7,14 +7,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Krypton.Toolkit;
 
 namespace HotelMaster_Pro.UI
 {
-    public partial class FormGuestManagement : Form
+    public partial class FormGuestManagement : KryptonForm
     {
         public FormGuestManagement()
         {
             InitializeComponent();
+        }
+
+        private void FormGuestManagement_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
