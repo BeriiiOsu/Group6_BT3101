@@ -14,3 +14,6 @@
 /HotelMaster_Pro.UI/bin/Debug
 /HotelMaster_Pro.UI/obj/Debug/TempPE
 /HotelMaster_Pro.UI/obj/Debug
+/HotelMaster_Pro.BusinessLogic/obj/Release
+/HotelMaster_Pro.Model/obj/Release
+/HotelMaster_Pro.UI/obj/Release
