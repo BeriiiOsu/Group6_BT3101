@@ -42,7 +42,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // logs the error in the file log
             }

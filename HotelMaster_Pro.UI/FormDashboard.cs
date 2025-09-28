@@ -51,9 +51,9 @@ namespace HotelMaster_Pro.UI
         private void exitToolStripMenuItem_Click(object sender, EventArgs e) { Application.Exit(); }
         private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if(MessageBox.Show("Are you sure you want to logout?", "Confirm Logout",
+            if (MessageBox.Show("Are you sure you want to logout?", "Confirm Logout",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                    ShowLoginForm(true);
+                ShowLoginForm(true);
         }
 
 
