@@ -40,6 +40,7 @@
       <HintPath>..\packages\Krypton.Toolkit.95.25.8.235\lib\net48\Krypton.Toolkit.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Design" />
     <Reference Include="System.Xml.Linq" />
@@ -53,11 +54,22 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\GuestController.cs" />
     <Compile Include="Controller\UserController.cs" />
-    <Compile Include="Exceptions\AccountDeactivatedException.cs" />
-    <Compile Include="Exceptions\InvalidPasswordException.cs" />
-    <Compile Include="Exceptions\InvalidUsernameException.cs" />
+    <Compile Include="Exceptions\LoginForm\AccountDeactivatedException.cs" />
+    <Compile Include="Exceptions\GuestForm\AddressException.cs" />
+    <Compile Include="Exceptions\GuestForm\DateOfBirthException.cs" />
+    <Compile Include="Exceptions\GuestForm\DeleteGuestException.cs" />
+    <Compile Include="Exceptions\GuestForm\EmailAddressException.cs" />
+    <Compile Include="Exceptions\GuestForm\FirstnameException.cs" />
+    <Compile Include="Exceptions\GuestForm\GenderException.cs" />
+    <Compile Include="Exceptions\GuestForm\LastnameException.cs" />
+    <Compile Include="Exceptions\GuestForm\PhoneNumberException.cs" />
+    <Compile Include="Exceptions\GuestForm\SearchException.cs" />
+    <Compile Include="Exceptions\LoginForm\InvalidPasswordException.cs" />
+    <Compile Include="Exceptions\LoginForm\InvalidUsernameException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\GuestRepository.cs" />
     <Compile Include="Repository\UserRepository.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
