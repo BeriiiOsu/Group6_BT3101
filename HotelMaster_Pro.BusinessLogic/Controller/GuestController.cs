@@ -1,0 +1,91 @@
+﻿using HotelMaster_Pro.BusinessLogic.Exceptions.GuestForm;
+using HotelMaster_Pro.BusinessLogic.Repository;
+using HotelMaster_Pro.Model;
+using System;
+using System.Data;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace HotelMaster_Pro.BusinessLogic.Controller
+{
+    public class GuestController
+    {
+        private GuestRepository _guestRepository;
+        public GuestController() { _guestRepository = new GuestRepository(); }
+
+        public async Task DeleteGuest(int selectedGuestId)
+        {
+            if (selectedGuestId <= 0)
+            {
+                throw new DeleteGuestException("Invalid Guest ID provided.");
+            }
+            await _guestRepository.DeleteGuest(selectedGuestId);
+        }
+
+        public async Task<DataTable> LoadGuests()
+        {
+            try
+            {
+                return await _guestRepository.GetAllGuest();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public async Task<string> ValidateGuest(GuestModel guest)
+        {
+            if (string.IsNullOrWhiteSpace(guest.FirstName))
+                throw new FirstnameException("First name is required.");
+
+            if (string.IsNullOrWhiteSpace(guest.LastName))
+                throw new LastnameException("Last name is required.");
+
+            if (guest.DateOfBirth.Value > DateTime.Today)
+                throw new DateOfBirthException("Date of birth cannot be in the future.");
+
+            if (guest.DateOfBirth.Value > DateTime.Today.AddYears(-18))
+                throw new DateOfBirthException("Guest must be at least 18 years old.");
+
+            if (string.IsNullOrWhiteSpace(guest.Sex))
+                throw new GenderException("Sex must not be empty!");
+
+            if (string.IsNullOrWhiteSpace(guest.Address))
+                throw new AddressException("Address is required.");
+
+            if (string.IsNullOrWhiteSpace(guest.Email) || !IsValidEmail(guest.Email))
+                throw new EmailAddressException("Please enter a valid email address.");
+
+            if (!Regex.IsMatch(guest.Phone, @"^\d+$"))
+                throw new PhoneNumberException("Phone number must contain only digits.");
+
+            if (string.IsNullOrWhiteSpace(guest.Phone))
+                throw new PhoneNumberException("Phone number is required!");
+
+            if (string.IsNullOrWhiteSpace(guest.PhoneCode))
+                throw new PhoneNumberException("Phone country/region is required!");
+            return await _guestRepository.SaveGuest(guest);
+        }
+
+        public async Task<DataTable> ValidateSearch(string v)
+        {
+            if (string.IsNullOrWhiteSpace(v) || v.Length < 3)
+                throw new SearchException("Search term must be at least 3 characters long.");
+            return await _guestRepository.SearchGuest(v);
+        }
+
+        private bool IsValidEmail(string email)
+        {
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email);
+                return addr.Address == email;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
+}

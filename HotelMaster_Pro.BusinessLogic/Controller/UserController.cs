@@ -3,20 +3,27 @@ using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Configuration;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
 {
     public class UserController
     {
         private readonly UserRepository userRepository;
+        public readonly int maxLoginAttempts;
 
-        public UserController() { userRepository = new UserRepository(); }
+        public UserController()
+        {
+            userRepository = new UserRepository();
+            maxLoginAttempts = int.Parse(ConfigurationManager.AppSettings["MaxAttempts"] ?? "3");
+        }
 
         public bool CheckAttempts(int loginAttempts)
         {
-            throw new NotImplementedException();
+            if (loginAttempts >= maxLoginAttempts)
+                return true;
+            else
+                return false;
         }
 
         public void CheckUser(UserModel currentUser)
