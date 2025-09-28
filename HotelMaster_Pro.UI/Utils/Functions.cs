@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
@@ -29,6 +31,22 @@ namespace HotelMaster_Pro.UI.Utils
 
             uiForm.Location = originalLocation;
             Cursor.Current = Cursors.Default;
+        }
+        public static void GridSearch(DataGridView gridView, string searchValue)
+        {
+            if (gridView.DataSource == null || string.IsNullOrWhiteSpace(searchValue))
+                return;
+
+            DataTable tmp = gridView.DataSource as DataTable;
+
+            var filters = new List<string>();
+
+            foreach (DataGridViewColumn column in gridView.Columns)
+                if (column.ValueType == typeof(string))
+                    filters.Add($"[{column.Name}] LIKE '%{searchValue}%'");
+
+            tmp.DefaultView.RowFilter = string.Join(" OR ", filters);
+            gridView.ClearSelection();
         }
     }
 }
