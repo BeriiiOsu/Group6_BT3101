@@ -2,6 +2,7 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
+
 /.vs
 /HotelMaster_Pro.BusinessLogic/bin/Debug
 /HotelMaster_Pro.BusinessLogic/obj/Debug
@@ -22,3 +23,4 @@
 /HotelMaster_Pro.Model/.vs
 /HotelMaster_Pro.Model/.vs/HotelMaster_Pro.Model.csproj.dtbcache.json
 /HotelMaster_Pro.UI/.vs
+
