@@ -4,7 +4,6 @@ using HotelMaster_Pro.Model;
 using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
 using System;
-using System.Configuration;
 using System.Diagnostics;
 using System.Windows.Forms;
 
@@ -34,14 +33,13 @@ namespace HotelMaster_Pro.UI
         }
 
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private async void btnLogin_Click(object sender, EventArgs e)
         {
             _userController = new UserController();
 
             try
             {
-                currentUser = _userController.ValidateUser(txtUsername.Text?.Trim() ?? "", txtPassword.Text?.Trim() ?? "");
-                _userController.CheckUser(currentUser);
+                currentUser = await _userController.ValidateUser(txtUsername.Text?.Trim() ?? "", txtPassword.Text?.Trim() ?? "");
 
                 MessageBox.Show($"Welcome {currentUser.fullname}!\n\nLogin successful!", "Login Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -70,7 +68,7 @@ namespace HotelMaster_Pro.UI
                 currentUser = new UserModel(); //clears the credentials
                 return;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 Functions.Shake(this);
                 loginAttempts++;
@@ -85,7 +83,7 @@ namespace HotelMaster_Pro.UI
                 else
                 {
                     int remainingAttempts = _userController.maxLoginAttempts - loginAttempts;
-                    MessageBox.Show($"Invalid username or password. {remainingAttempts} attempt(s) remaining.",
+                    MessageBox.Show($"{ex.Message}. {remainingAttempts} attempt(s) remaining.",
                         "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPassword.Clear();
                     txtPassword.Focus();

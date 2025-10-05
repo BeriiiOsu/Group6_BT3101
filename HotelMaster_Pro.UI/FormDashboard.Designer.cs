@@ -591,7 +591,6 @@
             this.StateCommon.Header.Content.ShortText.Color1 = System.Drawing.Color.Black;
             this.StateCommon.Header.Content.ShortText.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Text = "Hotel Reservation System - Dashboard";
-            this.Load += new System.EventHandler(this.FormDashboard_Load);
             this.Shown += new System.EventHandler(this.Dashboard_Shown);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();

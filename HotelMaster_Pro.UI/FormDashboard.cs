@@ -40,6 +40,7 @@ namespace HotelMaster_Pro.UI
             {
                 footer.Values.Description = $"Welcome, {login.currentUser.fullname}!";
                 this.Text = $"HotelMaster Pro - Dashboard ({login.currentUser.role})";
+                LoadDashboardStats();
             }
             else
                 Application.Exit();
@@ -57,8 +58,6 @@ namespace HotelMaster_Pro.UI
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 ShowLoginForm(true);
         }
-
-        private void FormDashboard_Load(object sender, EventArgs e) { LoadDashboardStats(); }
 
         private async void LoadDashboardStats()
         {

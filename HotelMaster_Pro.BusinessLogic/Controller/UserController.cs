@@ -4,6 +4,7 @@ using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Threading.Tasks;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
 {
@@ -26,7 +27,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 return false;
         }
 
-        public void CheckUser(UserModel currentUser)
+        public UserModel CheckUser(UserModel currentUser)
         {
             if (currentUser != null)
             {
@@ -37,6 +38,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             {
                 throw new Exception("Invalid Credentials");
             }
+            return currentUser;
         }
 
         public List<UserModel> GetUsers()
@@ -44,28 +46,13 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             return new List<UserModel> { new UserModel() };
         }
 
-        public UserModel ValidateUser(string username, string password)
+        public async Task<UserModel> ValidateUser(string username, string password)
         {
             if (string.IsNullOrWhiteSpace(username))
                 throw new InvalidUsernameException();
             if (string.IsNullOrWhiteSpace(password))
                 throw new InvalidPasswordException();
-            //try
-            //{
-            //    if (string.IsNullOrWhiteSpace(username))
-            //    {
-            //        throw new InvalidUsernameException();
-            //    }
-            //    if (string.IsNullOrWhiteSpace(password))
-            //    {
-            //        throw new InvalidPasswordException();
-            //    }
-            //}
-            //catch (InvalidCastException ex)
-            //{
-            //    //logs the error
-            //}
-            return userRepository.ValidateUser(username, password);
+            return CheckUser(await userRepository.ValidateUser(username, password));
         }
     }
 }
