@@ -1,5 +1,7 @@
 ﻿using HotelMaster_Pro.Model;
+using HotelMaster_Pro.UI.Utils;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text;
@@ -9,22 +11,18 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 {
     public class GuestRepository
     {
-        private StringBuilder _query;
-        private SqlTransaction _transaction;
-        private SqlConnection conn;
-        private string GetConnectionString() { return Properties.Settings.Default.connString; }
         public async Task<string> SaveGuest(GuestModel guest)
         {
             string result;
-            using (conn = new SqlConnection(GetConnectionString()))
+            using (var dbUtil = new DatabaseUtil())
             {
-                await conn.OpenAsync();
-                using (_transaction = conn.BeginTransaction())
+                await dbUtil.OpenConnectionAsync();
+                using (dbUtil.BeginTransactionAsync())
                 {
-                    _query = new StringBuilder();
+                    var query = new StringBuilder();
                     try
                     {
-                        SqlParameter[] sqlParameters = new SqlParameter[]
+                        var sqlParameters = new List<SqlParameter>
                         {
                             new SqlParameter("@FirstName", guest.FirstName.Trim()),
                             new SqlParameter("@MiddleName", string.IsNullOrWhiteSpace(guest.MiddleName) ? (object)DBNull.Value : guest.MiddleName.Trim()),
@@ -39,119 +37,80 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 
                         if (guest.GuestId == 0)
                         {
-                            _query.Append("INSERT INTO Guests (FirstName, MiddleName, LastName, DateOfBirth, Sex, Address, Email, PhoneCode, Phone) ");
-                            _query.Append("VALUES (@FirstName, @MiddleName, @LastName, @DateOfBirth, @Sex, @Address, @Email, @PhoneCode, @Phone);");
+                            query.Append("INSERT INTO Guests (FirstName, MiddleName, LastName, DateOfBirth, Sex, Address, Email, PhoneCode, Phone) ");
+                            query.Append("VALUES (@FirstName, @MiddleName, @LastName, @DateOfBirth, @Sex, @Address, @Email, @PhoneCode, @Phone);");
                             result = "Added";
                         }
                         else
                         {
-                            _query.Append("UPDATE Guests SET FirstName = @FirstName, MiddleName = @MiddleName, LastName = @LastName, ");
-                            _query.Append("DateOfBirth = @DateOfBirth, Sex = @Sex, Phone = @Phone, Email = @Email, Address = @Address, PhoneCode = @PhoneCode ");
-                            _query.Append("WHERE GuestID = @GuestID");
+                            query.Append("UPDATE Guests SET FirstName = @FirstName, MiddleName = @MiddleName, LastName = @LastName, ");
+                            query.Append("DateOfBirth = @DateOfBirth, Sex = @Sex, Phone = @Phone, Email = @Email, Address = @Address, PhoneCode = @PhoneCode ");
+                            query.Append("WHERE GuestID = @GuestID");
+                            sqlParameters.Add(new SqlParameter("@GuestID", guest.GuestId));
                             result = "Updated";
                         }
-                        using (var command = new SqlCommand(_query.ToString(), conn, _transaction))
-                        {
-                            command.Parameters.AddRange(sqlParameters);
-                            if (guest.GuestId != 0)
-                            {
-                                command.Parameters.AddWithValue("@GuestID", guest.GuestId);
-                            }
-
-                            await command.ExecuteNonQueryAsync();
-                            _transaction.Commit();
-                            return result;
-                        }
-
+                        await dbUtil.ExecuteNonQueryAsync(query.ToString(), sqlParameters.ToArray());
+                        dbUtil.CommitTransaction();
+                        return result;
                     }
                     catch (Exception)
                     {
-                        _transaction.Rollback();
+                        dbUtil.RollbackTransaction();
                         throw;
                     }
                 }
             }
         }
-
         public async Task<DataTable> GetAllGuest()
         {
-            DataTable guestTable;
-            using (conn = new SqlConnection(Properties.Settings.Default.connString))
+            using (var dbUtil = new DatabaseUtil())
             {
+                await dbUtil.OpenConnectionAsync();
+
+                var query = new StringBuilder();
+                query.Append("SELECT GuestID, FirstName, MiddleName, LastName, DateOfBirth, Sex, ");
+                query.Append("Address, Email, PhoneCode, Phone ");
+                query.Append("FROM Guests ORDER BY LastName, FirstName");
+
+                return await dbUtil.ExecuteQueryAsync(query.ToString());
+            }
+        }
+        public async Task<DataTable> SearchGuest(string searchTerm)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
                 try
                 {
-                    conn.Open();
-                    _query = new StringBuilder();
-                    guestTable = new DataTable();
-                    _query.Append("SELECT GuestID, FirstName, MiddleName, LastName, DateOfBirth, Sex, ");
-                    _query.Append("Address, Email, PhoneCode, Phone ");
-                    _query.Append("FROM Guests ORDER BY LastName, FirstName");
-                    guestTable = await ExecuteQueryAsync(_query.ToString());
+                    var query = new StringBuilder();
+                    query = new StringBuilder();
+                    query.Append("SELECT GuestID, FirstName, MiddleName, LastName, DateOfBirth, Sex, ");
+                    query.Append("Phone, Email, Address, PhoneCode ");
+                    query.Append("FROM Guests ");
+                    query.Append("WHERE FirstName LIKE @Search OR LastName LIKE @Search OR Phone LIKE @Search OR Email LIKE @Search ");
+                    query.Append("ORDER BY FirstName, LastName");
+
+                    var parameters = new SqlParameter[]
+                    {
+                        new SqlParameter("@Search", "%" + searchTerm + "%")
+                    };
+
+                    return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
+
                 }
                 catch (Exception)
                 {
+                    //logs the error
                     throw;
                 }
-                return guestTable;
             }
         }
-
-        private async Task<DataTable> ExecuteQueryAsync(string query, SqlParameter[] parameters = null)
-        {
-            var dataTable = new DataTable();
-            using (var conn = new SqlConnection(GetConnectionString()))
-            {
-                await conn.OpenAsync();
-                using (var command = new SqlCommand(query, conn))
-                {
-                    if (parameters != null)
-                    {
-                        command.Parameters.AddRange(parameters);
-                    }
-
-                    using (var reader = await command.ExecuteReaderAsync())
-                    {
-                        dataTable.Load(reader);
-                    }
-                }
-            }
-            return dataTable;
-        }
-
-
-        public async Task<DataTable> SearchGuest(string v)
-        {
-            try
-            {
-                DataTable guestSearchResult = new DataTable();
-                _query = new StringBuilder();
-                _query.Append("SELECT GuestID, FirstName, MiddleName, LastName, DateOfBirth, Sex, ");
-                _query.Append("Phone, Email, Address, PhoneCode ");
-                _query.Append("FROM Guests ");
-                _query.Append("WHERE FirstName LIKE @Search OR LastName LIKE @Search OR Phone LIKE @Search OR Email LIKE @Search ");
-                _query.Append("ORDER BY FirstName, LastName");
-
-                SqlParameter[] parameters = new SqlParameter[]
-                {
-                        new SqlParameter("@Search", "%" + v + "%")
-                };
-
-                return guestSearchResult = await ExecuteQueryAsync(_query.ToString(), parameters);
-
-            }
-            catch
-            {
-                //logs the error
-                throw new Exception();
-            }
-        }
-
         public async Task DeleteGuest(int selectedGuestId)
         {
-            using (var conn = new SqlConnection(GetConnectionString()))
+            using (var dbUtil = new DatabaseUtil())
             {
-                await conn.OpenAsync();
-                using (var transaction = conn.BeginTransaction())
+                await dbUtil.BeginTransactionAsync();
+                try
                 {
                     //if you want to prevent deletion of guests with existing reservations, uncomment below
                     //var checkQuery = "SELECT COUNT(*) FROM Reservations WHERE GuestID = @GuestID";
@@ -167,13 +126,15 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     //}
 
                     var deleteQuery = "DELETE FROM Guests WHERE GuestID = @GuestID";
-                    using (var deleteCmd = new SqlCommand(deleteQuery, conn, transaction))
-                    {
-                        deleteCmd.Parameters.AddWithValue("@GuestID", selectedGuestId);
-                        await deleteCmd.ExecuteNonQueryAsync();
-                    }
+                    SqlParameter[] parameters = new SqlParameter[] { new SqlParameter("@GuestID", selectedGuestId) };
+                    await dbUtil.ExecuteNonQueryAsync(deleteQuery.ToString(), parameters);
 
-                    transaction.Commit();
+                    dbUtil.CommitTransaction();
+                }
+                catch (Exception)
+                {
+                    dbUtil.RollbackTransaction();
+                    throw;
                 }
             }
         }
