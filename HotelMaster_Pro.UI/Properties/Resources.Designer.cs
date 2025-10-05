@@ -63,9 +63,9 @@ namespace HotelMaster_Pro.UI.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Reception {
+        internal static System.Drawing.Bitmap hotelicon {
             get {
-                object obj = ResourceManager.GetObject("Reception", resourceCulture);
+                object obj = ResourceManager.GetObject("hotelicon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
