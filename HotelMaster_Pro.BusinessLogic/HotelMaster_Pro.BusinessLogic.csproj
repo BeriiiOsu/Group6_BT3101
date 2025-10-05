@@ -56,6 +56,7 @@
   <ItemGroup>
     <Compile Include="Controller\GuestController.cs" />
     <Compile Include="Controller\UserController.cs" />
+    <Compile Include="Database\DatabaseUtil.cs" />
     <Compile Include="Exceptions\GuestForm\AddressException.cs" />
     <Compile Include="Exceptions\GuestForm\DateOfBirthException.cs" />
     <Compile Include="Exceptions\GuestForm\DeleteGuestException.cs" />
