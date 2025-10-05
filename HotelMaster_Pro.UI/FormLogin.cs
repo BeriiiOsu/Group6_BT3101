@@ -4,7 +4,6 @@ using HotelMaster_Pro.Model;
 using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
 using System;
-using System.Configuration;
 using System.Diagnostics;
 using System.Windows.Forms;
 
