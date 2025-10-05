@@ -43,6 +43,9 @@ namespace HotelMaster_Pro.UI
 
                 MessageBox.Show($"Welcome {currentUser.fullname}!\n\nLogin successful!", "Login Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                await SessionManager.StartSessionAsync(currentUser);// starts the session
+                await Logs.LogUserActivityAsync(currentUser.username, "Successful login");
                 this.DialogResult = DialogResult.OK;
                 this.Close();
 
@@ -65,6 +68,7 @@ namespace HotelMaster_Pro.UI
             {
                 Functions.Shake(this);
                 MessageBox.Show(ex.Message, "Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                await Logs.LogWarningAsync($"Inactive account login attempt: {currentUser.username}");
                 currentUser = new UserModel(); //clears the credentials
                 return;
             }
@@ -77,7 +81,7 @@ namespace HotelMaster_Pro.UI
                 {
                     MessageBox.Show($"Maximum login attempts ({_userController.maxLoginAttempts}) exceeded. Application will close.",
                                     "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    //logs the incident
+                    await Logs.LogErrorAsync($"Maximum login attempts exceeded for username: {txtUsername.Text}");
                     Application.Exit();
                 }
                 else
@@ -91,7 +95,7 @@ namespace HotelMaster_Pro.UI
                 return;
             }
         }
-        private void btnCancel_Click(object sender, EventArgs e)
+        private async void btnCancel_Click(object sender, EventArgs e)
         {
 
             DialogResult result = MessageBox.Show("Are you sure you want to exit?", "Confirm Exit",
@@ -99,6 +103,7 @@ namespace HotelMaster_Pro.UI
 
             if (result == DialogResult.Yes)
             {
+                await Logs.LogInformationAsync("Login cancelled by user");
                 Application.Exit();
             }
         }
