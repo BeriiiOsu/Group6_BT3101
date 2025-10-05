@@ -7,7 +7,7 @@
     <ProjectGuid>{330466FA-389A-41C7-A8FE-1D773A3A97D0}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>HotelMaster_Pro.UI</RootNamespace>
-    <AssemblyName>HotelMaster_Pro</AssemblyName>
+    <AssemblyName>HotelMaster_Pro.UI</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -130,6 +130,7 @@
     </Compile>
     <Compile Include="Utils\Functions.cs" />
     <Compile Include="Utils\Logs.cs" />
+    <Compile Include="Utils\SessionManager.cs" />
     <EmbeddedResource Include="FormDashboard.resx">
       <DependentUpon>FormDashboard.cs</DependentUpon>
     </EmbeddedResource>
