@@ -10,5 +10,11 @@ namespace HotelMaster_Pro.Model
         public string role { get; set; }
         public bool isActive { get; set; }
         public DateTime CreationDate { get; set; }
+
+        public UserModel()
+        {
+            isActive = true;
+            CreationDate = DateTime.Now;
+        }
     }
 }
