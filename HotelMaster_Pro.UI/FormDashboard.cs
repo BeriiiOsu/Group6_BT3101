@@ -1,5 +1,7 @@
-﻿using Krypton.Toolkit;
+﻿using HotelMaster_Pro.UI.Utils;
+using Krypton.Toolkit;
 using System;
+using System.Text;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI
@@ -56,7 +58,20 @@ namespace HotelMaster_Pro.UI
                 ShowLoginForm(true);
         }
 
+        private void FormDashboard_Load(object sender, EventArgs e) { LoadDashboardStats(); }
 
+        private async void LoadDashboardStats()
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+
+                var queryGuest = new StringBuilder();
+                queryGuest.Append("SELECT COUNT(*) FROM Guests");
+                object totalGuests = await dbUtil.ExecuteScalarAsync(queryGuest.ToString());
+                lblTotalGuest.Text =  totalGuests.ToString() ?? "0";
+            }
+        }
 
 
         #region Open Forms Methods
