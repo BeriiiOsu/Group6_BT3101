@@ -70,8 +70,8 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
 
         public async Task<DataTable> ValidateSearch(string v)
         {
-            if (string.IsNullOrWhiteSpace(v) || v.Length < 3)
-                throw new SearchException("Search term must be at least 3 characters long.");
+            //if (string.IsNullOrWhiteSpace(v) || v.Length < 3)
+            //    throw new SearchException("Search term must be at least 3 characters long.");
             return await _guestRepository.SearchGuest(v);
         }
 
