@@ -1,9 +1,11 @@
-﻿using System;
+﻿using HotelMaster_Pro.UI.Utils;
+using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI
 {
-    internal static class Program
+    public static class Program
     {
         /// <summary>
         /// The main entry point for the application.
@@ -13,7 +15,37 @@ namespace HotelMaster_Pro.UI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FormDashboard());
+
+            MainAsync().GetAwaiter().GetResult();
+        }
+        static async Task MainAsync()
+        {
+            try
+            {
+                await Logs.LogInformationAsync("Application starting...");
+                Logs.ClearOldLogs();
+
+                while (true)
+                {
+                    using (var loginForm = new FormLogin())
+                    {
+                        if (loginForm.ShowDialog() == DialogResult.OK)
+                            using (var dashboard = new FormDashboard()) { dashboard.ShowDialog(); }
+                        else
+                            break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Fatal application error: {ex.Message}");
+                MessageBox.Show($"A fatal error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                await Logs.LogInformationAsync("Application ended.");
+                await SessionManager.EndSession();
+            }
         }
     }
 }
