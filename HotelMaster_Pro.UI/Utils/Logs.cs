@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Configuration;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace HotelMaster_Pro.UI.Utils
 {
     public static class Logs
     {
         private static readonly string LogPath;
-        private static readonly object LockObject = new object();
+        private static readonly SemaphoreSlim LogSemaphore = new SemaphoreSlim(1, 1);
 
         static Logs()
         {
@@ -20,35 +22,45 @@ namespace HotelMaster_Pro.UI.Utils
             LogPath = fileName;
         }
 
-        public static void LogInformation(string message)
+        public static Task LogInformationAsync(string message)
         {
-            WriteLog("- INFO", message);
+            return WriteLogAsync("- INFO", message);
         }
 
-        public static void LogWarning(string message)
+        public static Task LogWarningAsync(string message)
         {
-            WriteLog("- WARN", message);
+            return WriteLogAsync("- WARN", message);
         }
 
-        public static void LogError(string message)
+        public static Task LogErrorAsync(string message)
         {
-            WriteLog("- ERROR", message);
+            return WriteLogAsync("- ERROR", message);
         }
 
-        public static void LogUserActivity(string username, string activity)
+        public static Task LogUserActivityAsync(string username, string activity)
         {
-            WriteLog("USER_ACTIVITY", $"User: {username} - {activity}");
+            return WriteLogAsync("USER_ACTIVITY", $"User: {username} - {activity}");
         }
-        private static void WriteLog(string level, string message)
+        private static async Task WriteLogAsync(string level, string message)
         {
-            lock (LockObject)
+            await LogSemaphore.WaitAsync();
+            try
             {
-                try
+                string logEntry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] [{level}] {message}" + Environment.NewLine;
+
+                using (var writer = new StreamWriter(LogPath, append: true))
                 {
-                    string logEntry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] [{level}] {message}";
-                    File.AppendAllText(LogPath, logEntry + Environment.NewLine);
+                    await writer.WriteAsync(logEntry);
                 }
-                catch (Exception ex) { Console.WriteLine($"Logging failed: {ex.Message}"); }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Logging failed: {ex.Message}");
+            }
+            finally
+            {
+                //prevents deadlocks
+                LogSemaphore.Release();
             }
         }
 
@@ -66,7 +78,7 @@ namespace HotelMaster_Pro.UI.Utils
                             $"Archive_{DateTime.Now:yyyyMMdd}_{Path.GetFileName(LogPath)}"
                         );
                         File.Move(LogPath, archivePath);
-                        LogInformation("Log file archived and new log started");
+                        LogInformationAsync("Log file archived and new log started");
                     }
                 }
             }
