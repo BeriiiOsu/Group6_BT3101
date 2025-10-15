@@ -19,7 +19,7 @@ namespace HotelMaster_Pro.UI.Utils
             var random = new Random(1337);
             const int amplitude = 10;
             const int shakeCount = 10;
-            const int delay = 20;
+            const int delay = 5;
 
             for (int i = 0; i < shakeCount; i++)
             {
