@@ -6,6 +6,7 @@ using Krypton.Toolkit;
 using System;
 using System.Diagnostics;
 using System.Windows.Forms;
+using System.Threading;
 
 namespace HotelMaster_Pro.UI
 {
@@ -14,6 +15,7 @@ namespace HotelMaster_Pro.UI
         private int loginAttempts = 0;
         public UserModel currentUser { get; set; } = new UserModel();
         private UserController _userController;
+        private bool _isLoggingIn = false;
 
         public FormLogin()
         {
@@ -35,7 +37,15 @@ namespace HotelMaster_Pro.UI
 
         private async void btnLogin_Click(object sender, EventArgs e)
         {
-            _userController = new UserController();
+            if (_isLoggingIn) return; 
+            _isLoggingIn = true;
+            string originalButtonText = btnLogin.Text;
+            btnLogin.Enabled = false;
+            btnLogin.Text = "Logging in...";
+            this.Cursor = Cursors.WaitCursor;
+
+
+            if (_userController == null)  _userController = new UserController(); 
 
             try
             {
@@ -93,6 +103,12 @@ namespace HotelMaster_Pro.UI
                     txtPassword.Focus();
                 }
                 return;
+            }
+            finally
+            {
+                btnLogin.Enabled = true;
+                btnLogin.Text = originalButtonText;
+                this.Cursor = Cursors.Default;
             }
         }
         private async void btnCancel_Click(object sender, EventArgs e)
