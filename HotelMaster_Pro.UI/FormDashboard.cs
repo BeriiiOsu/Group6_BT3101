@@ -13,6 +13,7 @@ namespace HotelMaster_Pro.UI
         {
             InitializeComponent();
             footer.Values.Description = string.Empty;
+            this.Resize += new EventHandler(FormDashboard_Resize);
         }
         private async void FormDashboard_Load(object sender, EventArgs e)
         {
@@ -58,7 +59,7 @@ namespace HotelMaster_Pro.UI
             btnServices.Visible = SessionManager.HasPermission("AddServices");
         }
 
-
+        private void FormDashboard_Resize(object sender, EventArgs e) { if (this.WindowState != FormWindowState.Maximized) this.WindowState = FormWindowState.Maximized; }
 
 
         #region Timers
@@ -81,7 +82,7 @@ namespace HotelMaster_Pro.UI
         #endregion
 
         #region Menu Strip Events
-        private async void exitToolStripMenuItem_Click(object sender, EventArgs e) 
+        private async void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to exit the application?", "Confirm Exit",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -98,7 +99,7 @@ namespace HotelMaster_Pro.UI
                 await SessionManager.EndSession();
                 this.Close();
             }
-                
+
         }
         private async void refreshToolStripMenuItem_Click(object sender, EventArgs e) { await LoadDashboardStats(); }
         #endregion
@@ -179,5 +180,11 @@ namespace HotelMaster_Pro.UI
         }
 
         #endregion
+
+        protected override void WndProc(ref Message m)
+        {
+            if (Functions.HandleWndProc(ref m)) return;
+            base.WndProc(ref m);
+        }
     }
 }
