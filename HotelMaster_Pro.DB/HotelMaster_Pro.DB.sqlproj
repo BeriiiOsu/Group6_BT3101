@@ -60,6 +60,7 @@
     <Folder Include="dbo\Tables" />
     <Folder Include="dbo\Scripts" />
     <Folder Include="dbo\StoredProcedure" />
+    <Folder Include="dbo\Indexes" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Users.sql" />
@@ -72,6 +73,17 @@
     <Build Include="dbo\Tables\ReservationServices.sql" />
     <Build Include="dbo\Tables\Billing.sql" />
     <Build Include="dbo\Tables\Payments.sql" />
+    <Build Include="dbo\StoredProcedure\sp_CreateReservation.sql" />
+    <Build Include="dbo\StoredProcedure\sp_CheckIn.sql" />
+    <Build Include="dbo\StoredProcedure\sp_CheckOut.sql" />
+    <Build Include="dbo\StoredProcedure\sp_AddServiceToReservation.sql" />
+    <Build Include="dbo\StoredProcedure\sp_ProcessPayment.sql" />
+    <Build Include="dbo\StoredProcedure\sp_GetRoomAvailability.sql" />
+    <Build Include="dbo\Indexes\IX_Reservations_GuestID.sql" />
+    <Build Include="dbo\Indexes\IX_Reservations_RoomID.sql" />
+    <Build Include="dbo\Indexes\IIX_Reservations_Status.sql" />
+    <Build Include="dbo\Indexes\IX_Rooms_Status.sql" />
+    <Build Include="dbo\Indexes\IX_Billing_ReservationID.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
