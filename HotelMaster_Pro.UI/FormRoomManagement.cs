@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
 namespace HotelMaster_Pro.UI
 {
     public partial class FormRoomManagement : Form
@@ -15,6 +16,16 @@ namespace HotelMaster_Pro.UI
         public FormRoomManagement()
         {
             InitializeComponent();
+        }
+
+        private void FormRoomManagement_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+            tabPage1.Name = "brr";
         }
     }
 }
