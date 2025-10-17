@@ -15,7 +15,6 @@ namespace HotelMaster_Pro.UI
         private int loginAttempts = 0;
         public UserModel currentUser { get; set; } = new UserModel();
         private UserController _userController;
-        private bool _isLoggingIn = false;
 
         public FormLogin()
         {
@@ -37,8 +36,6 @@ namespace HotelMaster_Pro.UI
 
         private async void btnLogin_Click(object sender, EventArgs e)
         {
-            if (_isLoggingIn) return; 
-            _isLoggingIn = true;
             string originalButtonText = btnLogin.Text;
             btnLogin.Enabled = false;
             btnLogin.Text = "Logging in...";

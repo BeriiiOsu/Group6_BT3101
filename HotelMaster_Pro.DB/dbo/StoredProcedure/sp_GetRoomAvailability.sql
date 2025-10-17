@@ -1,0 +1,25 @@
+﻿CREATE PROCEDURE [dbo].[sp_GetRoomAvailability]
+    @CheckInDate DATE,
+    @CheckOutDate DATE
+AS
+BEGIN
+    SELECT 
+        r.RoomID,
+        r.RoomNumber,
+        rt.RoomTypeName,
+        rt.PricePerNight,
+        rt.MaxOccupancy,
+        r.Status
+    FROM Rooms r
+    INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID
+    WHERE r.RoomID NOT IN (
+        SELECT RoomID FROM Reservations
+        WHERE Status IN ('Confirmed', 'CheckedIn')
+        AND (
+            (@CheckInDate BETWEEN CheckInDate AND CheckOutDate) OR
+            (@CheckOutDate BETWEEN CheckInDate AND CheckOutDate) OR
+            (CheckInDate BETWEEN @CheckInDate AND @CheckOutDate)
+        )
+    )
+    AND r.Status = 'Available';
+END
