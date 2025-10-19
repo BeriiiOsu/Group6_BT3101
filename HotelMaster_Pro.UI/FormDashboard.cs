@@ -15,6 +15,8 @@ namespace HotelMaster_Pro.UI
             InitializeComponent();
             footer.Values.Description = string.Empty;
             this.Resize += new EventHandler(FormDashboard_Resize);
+            refreshTimer.Interval = 120000;
+            refreshTimer.Tick += new EventHandler(refreshTimer_Tick);
         }
         private async void FormDashboard_Load(object sender, EventArgs e)
         {
@@ -42,7 +44,15 @@ namespace HotelMaster_Pro.UI
                 lblTotalGuest.Text = totalGuests.ToString() ?? "0";
             }
         }
-
+        private async void refreshTimer_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                refreshTimer.Stop();
+                await LoadDashboardStats();
+            }
+            finally { refreshTimer.Start(); }
+        }
         private void SetUpPermissions()
         {
             btnGuestManagement.Enabled = SessionManager.HasPermission("ManageGuests");
@@ -59,9 +69,7 @@ namespace HotelMaster_Pro.UI
             btnBilling.Visible = SessionManager.HasPermission("ViewBilling");
             btnServices.Visible = SessionManager.HasPermission("AddServices");
         }
-
         private void FormDashboard_Resize(object sender, EventArgs e) { if (this.WindowState != FormWindowState.Maximized) this.WindowState = FormWindowState.Maximized; }
-
 
         #region Timers
         private void tmp_Tick(object sender, EventArgs e)
@@ -71,7 +79,7 @@ namespace HotelMaster_Pro.UI
             this.TextExtra = $"Session: {SessionManager.GetSessionDuration()}";
             tmp.Start();
         }
-        private async void refreshTimer_Tick(object sender, EventArgs e)
+        private async void RefreshTimer_Tick(object sender, EventArgs e)
         {
             try
             {
@@ -106,78 +114,84 @@ namespace HotelMaster_Pro.UI
         #endregion
 
         #region Open Forms Methods
-        private void OpenGuestManagementForm()
+        private async Task OpenGuestManagementForm()
         {
             using (FormGuestManagement guestManagement = new FormGuestManagement())
             {
                 guestManagement.ShowDialog();
+                await LoadDashboardStats();
             }
         }
-        private void OpenRoomManagementForm()
+        private async Task OpenRoomManagementForm()
         {
             using (FormRoomManagement roomManagement = new FormRoomManagement())
             {
                 roomManagement.ShowDialog();
+                await LoadDashboardStats();
             }
         }
-        private void OpenReservationForm()
+        private async Task OpenReservationForm()
         {
             using (FormReservation reservation = new FormReservation())
             {
                 reservation.ShowDialog();
+                await LoadDashboardStats();
             }
         }
-        private void OpenCheckInAndOutForm()
+        private async Task OpenCheckInAndOutForm()
         {
             using (FormCheckInOut checkInAndOut = new FormCheckInOut())
             {
                 checkInAndOut.ShowDialog();
+                await LoadDashboardStats();
             }
         }
-        private void OpenBillingForm()
+        private async Task OpenBillingForm()
         {
             using (FormBillingPayments billing = new FormBillingPayments())
             {
                 billing.ShowDialog();
+                await LoadDashboardStats();
             }
         }
-        private void OpenServicesForm()
+        private async Task OpenServicesForm()
         {
             using (FormServices services = new FormServices())
             {
                 services.ShowDialog();
+                await LoadDashboardStats();
             }
         }
         #endregion
 
         #region Button Click Events
-        private void btnGuestManagement_Click(object sender, EventArgs e)
+        private async void btnGuestManagement_Click(object sender, EventArgs e)
         {
-            OpenGuestManagementForm();
+            await OpenGuestManagementForm();
         }
-        private void btnRoomManagement_Click(object sender, EventArgs e)
+        private async void btnRoomManagement_Click(object sender, EventArgs e)
         {
-            OpenRoomManagementForm();
-        }
-
-        private void btnReservation_Click(object sender, EventArgs e)
-        {
-            OpenReservationForm();
+            await OpenRoomManagementForm();
         }
 
-        private void btnInAndOut_Click(object sender, EventArgs e)
+        private async void btnReservation_Click(object sender, EventArgs e)
         {
-            OpenCheckInAndOutForm();
+            await OpenReservationForm();
         }
 
-        private void btnBilling_Click(object sender, EventArgs e)
+        private async void btnInAndOut_Click(object sender, EventArgs e)
         {
-            OpenBillingForm();
+            await OpenCheckInAndOutForm();
         }
 
-        private void btnServices_Click(object sender, EventArgs e)
+        private async void btnBilling_Click(object sender, EventArgs e)
         {
-            OpenServicesForm();
+            await OpenBillingForm();
+        }
+
+        private async void btnServices_Click(object sender, EventArgs e)
+        {
+            await OpenServicesForm();
         }
 
         #endregion
