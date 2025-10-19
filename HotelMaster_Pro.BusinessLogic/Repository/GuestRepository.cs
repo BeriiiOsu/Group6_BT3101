@@ -1,6 +1,6 @@
-﻿using HotelMaster_Pro.Common.Utilities;
+﻿using HotelMaster_Pro.BusinessLogic.Exceptions.GuestForm;
+using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
-using HotelMaster_Pro.UI.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -113,21 +113,17 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             using (var dbUtil = new DatabaseUtil())
             {
                 await dbUtil.BeginTransactionAsync();
+                await dbUtil.OpenConnectionAsync();
                 try
                 {
-                    //if you want to prevent deletion of guests with existing reservations, uncomment below
-                    //var checkQuery = "SELECT COUNT(*) FROM Reservations WHERE GuestID = @GuestID";
-                    //using (var checkCmd = new SqlCommand(checkQuery, conn, transaction))
-                    //{
-                    //    checkCmd.Parameters.AddWithValue("@GuestID", selectedGuestId);
-                    //    int reservationCount = (int)await checkCmd.ExecuteScalarAsync();
+                    StringBuilder checkQuery = new StringBuilder();
+                    checkQuery.Append("SELECT COUNT(*) FROM Reservations WHERE GuestID = @GuestID");
+                    SqlParameter[] parameter = new SqlParameter[] { new SqlParameter("@GuestID", SqlDbType.Int) { Value = selectedGuestId } };
 
-                    //    if (reservationCount > 0)
-                    //    {
-                    //        throw new DeleteGuestException($"Cannot delete guest because they have {reservationCount} reservation(s). Please delete or reassign them first.");
-                    //    }
-                    //}
+                    int reservationCount = (int)await dbUtil.ExecuteScalarAsync(checkQuery.ToString(), parameter);
 
+                    if (reservationCount > 0) throw new DeleteGuestException($"Cannot delete guest because they have {reservationCount} reservation(s). Please delete or reassign them first.");
+                    
                     var deleteQuery = "DELETE FROM Guests WHERE GuestID = @GuestID";
                     SqlParameter[] parameters = new SqlParameter[] { new SqlParameter("@GuestID", selectedGuestId) };
                     await dbUtil.ExecuteNonQueryAsync(deleteQuery.ToString(), parameters);
