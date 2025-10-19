@@ -81,9 +81,10 @@
     <Build Include="dbo\StoredProcedure\sp_GetRoomAvailability.sql" />
     <Build Include="dbo\Indexes\IX_Reservations_GuestID.sql" />
     <Build Include="dbo\Indexes\IX_Reservations_RoomID.sql" />
-    <Build Include="dbo\Indexes\IIX_Reservations_Status.sql" />
+    <Build Include="dbo\Indexes\IX_Reservations_Status.sql" />
     <Build Include="dbo\Indexes\IX_Rooms_Status.sql" />
     <Build Include="dbo\Indexes\IX_Billing_ReservationID.sql" />
+    <Build Include="dbo\StoredProcedure\sp_GetGuestsByFilter.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />

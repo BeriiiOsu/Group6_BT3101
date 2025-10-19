@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace HotelMaster_Pro.UI.Utils
+namespace HotelMaster_Pro.Common.Utilities
 {
     public static class Functions
     {
@@ -65,6 +66,32 @@ namespace HotelMaster_Pro.UI.Utils
                     break;
             }
             return false;
+        }
+        public static StringBuilder CopyToClipboard(DataGridView dgvGuestList)
+        {
+            if (dgvGuestList.CurrentRow == null) throw new InvalidOperationException("No row selected in DataGridView.");
+            var sb = new StringBuilder();
+            DataGridViewRow selectedRow = dgvGuestList.CurrentRow;
+
+            foreach (DataGridViewColumn column in dgvGuestList.Columns)
+            {
+                if (column.Visible)
+                {
+                    string headerText = column.HeaderText;
+                    object cellValue = selectedRow.Cells[column.Index].Value;
+                    string valueString = "";
+
+                    if (cellValue != null && cellValue != DBNull.Value)
+                    {
+                        if (column.ValueType == typeof(DateTime))
+                            valueString = Convert.ToDateTime(cellValue).ToString("MM/dd/yyyy");
+                        else
+                            valueString = cellValue.ToString();
+                    }
+                    sb.AppendLine($"{headerText}: {valueString}");
+                }
+            }
+            return sb;
         }
     }
 }

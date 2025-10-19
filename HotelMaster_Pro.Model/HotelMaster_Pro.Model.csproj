@@ -57,7 +57,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReservationModel.cs" />
     <Compile Include="RoomModel.cs" />
-    <Compile Include="RoomTypesModel.cs" />
+    <Compile Include="RoomTypeModel.cs" />
     <Compile Include="ServiceModel.cs" />
     <Compile Include="UserModel.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">

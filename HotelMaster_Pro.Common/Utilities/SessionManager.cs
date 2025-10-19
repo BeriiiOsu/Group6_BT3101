@@ -2,7 +2,7 @@
 using System;
 using System.Threading.Tasks;
 
-namespace HotelMaster_Pro.UI.Utils
+namespace HotelMaster_Pro.Common.Utilities
 {
     public class SessionManager
     {

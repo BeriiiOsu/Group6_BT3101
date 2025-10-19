@@ -1,12 +1,11 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.BusinessLogic.Exceptions;
+using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
-using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
 using System;
 using System.Diagnostics;
 using System.Windows.Forms;
-using System.Threading;
 
 namespace HotelMaster_Pro.UI
 {

@@ -2,6 +2,7 @@
 using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Model;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -12,7 +13,6 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
     {
         private GuestRepository _guestRepository;
         public GuestController() { _guestRepository = new GuestRepository(); }
-
         public async Task DeleteGuest(int selectedGuestId)
         {
             if (selectedGuestId <= 0)
@@ -21,7 +21,6 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             }
             await _guestRepository.DeleteGuest(selectedGuestId);
         }
-
         public async Task<DataTable> LoadGuests()
         {
             try
@@ -33,7 +32,6 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new Exception(ex.Message);
             }
         }
-
         public async Task<string> ValidateGuest(GuestModel guest)
         {
             if (string.IsNullOrWhiteSpace(guest.FirstName))
@@ -67,14 +65,12 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new PhoneNumberException("Phone country/region is required!");
             return await _guestRepository.SaveGuest(guest);
         }
-
         public async Task<DataTable> ValidateSearch(string v)
         {
             //if (string.IsNullOrWhiteSpace(v) || v.Length < 3)
             //    throw new SearchException("Search term must be at least 3 characters long.");
             return await _guestRepository.SearchGuest(v);
         }
-
         private bool IsValidEmail(string email)
         {
             try
@@ -86,6 +82,18 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             {
                 return false;
             }
+        }
+        public async Task<List<string>> GetDistinctGuestValues(string columnName)
+        {
+            var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
+            if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
+            return await _guestRepository.GetDistinctValues(columnName);
+        }
+        public async Task<DataTable> LoadGuestsByFilter(string columnName, string filterValue)
+        {
+            var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
+            if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
+            return await _guestRepository.GetGuestsFiltered(columnName, filterValue);
         }
     }
 }

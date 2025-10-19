@@ -128,9 +128,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Utils\Functions.cs" />
-    <Compile Include="Utils\Logs.cs" />
-    <Compile Include="Utils\SessionManager.cs" />
     <EmbeddedResource Include="FormDashboard.resx">
       <DependentUpon>FormDashboard.cs</DependentUpon>
     </EmbeddedResource>
@@ -142,6 +139,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormServices.resx">
       <DependentUpon>FormServices.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormRoomManagement.resx">
       <DependentUpon>FormRoomManagement.cs</DependentUpon>
     </EmbeddedResource>
@@ -168,6 +166,10 @@
     <ProjectReference Include="..\HotelMaster_Pro.BusinessLogic\HotelMaster_Pro.BusinessLogic.csproj">
       <Project>{2af5b521-0ab2-495a-ba75-2c46c1ee7094}</Project>
       <Name>HotelMaster_Pro.BusinessLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HotelMaster_Pro.Common\HotelMaster_Pro.Common.csproj">
+      <Project>{a2bcabb6-3225-4013-8297-65bb5fee51a7}</Project>
+      <Name>HotelMaster_Pro.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\HotelMaster_Pro.Model\HotelMaster_Pro.Model.csproj">
       <Project>{183ECCA1-17B3-4BF4-BEB2-B1F02C534F26}</Project>
