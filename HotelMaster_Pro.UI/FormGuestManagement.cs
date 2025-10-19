@@ -2,12 +2,13 @@
 using HotelMaster_Pro.BusinessLogic.Exceptions.GuestForm;
 using HotelMaster_Pro.Model;
 using HotelMaster_Pro.Model.Constants;
-using HotelMaster_Pro.UI.Utils;
+using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
 using System.Data;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text;
 
 namespace HotelMaster_Pro.UI
 {
@@ -23,17 +24,27 @@ namespace HotelMaster_Pro.UI
         {
             InitializeComponent();
         }
-
         private async void FormGuestManagement_Load(object sender, EventArgs e)
         {
             await LoadGuestList();
             SetupDataGridView();
             ClearForms();
             LoadGuestManagement();
+            SetupFilterControls();
             SetFormMode(false);
             //logs the activity
             if (dgvGuestList.Rows.Count > 0)
                 dgvGuestList_SelectionChanged(null, null);
+        }
+        private void SetupFilterControls()
+        {
+            cbFilterColumn.Items.Clear();
+            cbFilterColumn.Items.Add("Sex");
+            cbFilterColumn.Items.Add("PhoneCode");
+            cbFilterColumn.Items.Add("YearOfBirth");
+
+            cbFilterValue.Enabled = false;
+            btnClear.Enabled = false;
         }
         private async Task LoadGuestList()
         {
@@ -113,8 +124,60 @@ namespace HotelMaster_Pro.UI
                 DisplayGuestDetails(dgvGuestList.CurrentRow);
             }
         }
+        private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
+        }
+        private void dgvGuestList_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            KryptonDataGridView grid = sender as KryptonDataGridView;
+            if (e.RowIndex >= 0 && e.Button == MouseButtons.Right)
+            {
+                grid.ClearSelection();
+                grid.Rows[e.RowIndex].Selected = true;
 
+                DisplayGuestDetails(grid.Rows[e.RowIndex]);
+                cmsRightClick.Show(Cursor.Position);
+            }
+        }
+        private void DisplayGuestDetails(DataGridViewRow row)
+        {
+            if (row == null) return;
 
+            selectedGuestId = Convert.ToInt32(row.Cells["GuestID"].Value);
+            txtFirstName.Text = row.Cells["FirstName"].Value?.ToString() ?? "";
+            txtMiddleName.Text = row.Cells["MiddleName"].Value?.ToString() ?? "";
+            txtLastName.Text = row.Cells["LastName"].Value?.ToString() ?? "";
+
+            if (row.Cells["DateOfBirth"].Value != DBNull.Value)
+                dpDateBirth.Value = Convert.ToDateTime(row.Cells["DateOfBirth"].Value);
+            else
+                dpDateBirth.Value = DateTime.Today.AddYears(-25);
+
+            string sexValue = row.Cells["Sex"].Value?.ToString() ?? "";
+            cbSex.Text = sexValue.Trim();
+
+            txtPhone.Text = row.Cells["Phone"].Value?.ToString() ?? "";
+            string phonecode = row.Cells["PhoneCode"].Value?.ToString() ?? "";
+
+            for (int i = 0; i < cbPhone.Items.Count; i++)
+            {
+                if (cbPhone.Items[i].ToString().Contains(phonecode))
+                {
+                    cbPhone.SelectedIndex = i;
+                    break;
+                }
+            }
+
+            if (cbPhone.SelectedIndex == -1 && !string.IsNullOrEmpty(phonecode))
+            {
+                cbPhone.Items.Add(phonecode);
+                cbPhone.SelectedIndex = cbPhone.Items.Count - 1;
+            }
+            txtEmail.Text = row.Cells["Email"].Value?.ToString() ?? "";
+            txtAddress.Text = row.Cells["Address"].Value?.ToString() ?? "";
+        }
 
         #region Button Events
         private void btnClose_Click(object sender, EventArgs e) { this.Close(); }
@@ -244,10 +307,13 @@ namespace HotelMaster_Pro.UI
         private async void btnClear_Click(object sender, EventArgs e)
         {
             txtSearch.Clear();
+            cbFilterColumn.SelectedIndex = -1;
+            cbFilterValue.Items.Clear();
+            cbFilterValue.Text = string.Empty;
+            cbFilterValue.Enabled = false;
             await LoadGuestList();
         }
         #endregion
-
 
         #region Text Changed Events
         private void txtFirstName_TextChanged(object sender, EventArgs e) { lblFirstname.Visible = false; }
@@ -287,63 +353,7 @@ namespace HotelMaster_Pro.UI
 
         #endregion
 
-        private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
-                e.Handled = true;
-        }
-
-        private void dgvGuestList_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            KryptonDataGridView grid = sender as KryptonDataGridView;
-            if (e.RowIndex >= 0 && e.Button == MouseButtons.Right)
-            {
-                grid.ClearSelection();
-                grid.Rows[e.RowIndex].Selected = true;
-
-                DisplayGuestDetails(grid.Rows[e.RowIndex]);
-                cmsRightClick.Show(Cursor.Position);
-            }
-        }
-
-        private void DisplayGuestDetails(DataGridViewRow row)
-        {
-            if (row == null) return;
-
-            selectedGuestId = Convert.ToInt32(row.Cells["GuestID"].Value);
-            txtFirstName.Text = row.Cells["FirstName"].Value?.ToString() ?? "";
-            txtMiddleName.Text = row.Cells["MiddleName"].Value?.ToString() ?? "";
-            txtLastName.Text = row.Cells["LastName"].Value?.ToString() ?? "";
-
-            if (row.Cells["DateOfBirth"].Value != DBNull.Value)
-                dpDateBirth.Value = Convert.ToDateTime(row.Cells["DateOfBirth"].Value);
-            else
-                dpDateBirth.Value = DateTime.Today.AddYears(-25);
-
-            string sexValue = row.Cells["Sex"].Value?.ToString() ?? "";
-            cbSex.Text = sexValue.Trim();
-
-            txtPhone.Text = row.Cells["Phone"].Value?.ToString() ?? "";
-            string phonecode = row.Cells["PhoneCode"].Value?.ToString() ?? "";
-
-            for (int i = 0; i < cbPhone.Items.Count; i++)
-            {
-                if (cbPhone.Items[i].ToString().Contains(phonecode))
-                {
-                    cbPhone.SelectedIndex = i;
-                    break;
-                }
-            }
-
-            if (cbPhone.SelectedIndex == -1 && !string.IsNullOrEmpty(phonecode))
-            {
-                cbPhone.Items.Add(phonecode);
-                cbPhone.SelectedIndex = cbPhone.Items.Count - 1;
-            }
-            txtEmail.Text = row.Cells["Email"].Value?.ToString() ?? "";
-            txtAddress.Text = row.Cells["Address"].Value?.ToString() ?? "";
-        }
-
+        #region Context Menu Events
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (selectedGuestId == 0)
@@ -355,7 +365,6 @@ namespace HotelMaster_Pro.UI
             SetFormMode(true);
             txtFirstName.Focus();
         }
-
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (selectedGuestId == 0)
@@ -388,5 +397,72 @@ namespace HotelMaster_Pro.UI
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private async void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var sb = Functions.CopyToClipboard(dgvGuestList);
+                if (sb.Length > 0)
+                {
+                    Clipboard.SetText(sb.ToString());
+                    MessageBox.Show("Row data has been copied to the clipboard.", "Copy Successful",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show("Please select a row to copy.", "No Row Selected",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Copied guest '{txtFirstName.Text} {txtLastName.Text}' details to clipboard");
+            }
+        }
+        #endregion
+
+        #region SelectedIndexChanged
+        private async void cbFilterColumn_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbFilterColumn.SelectedItem == null)
+            {
+                cbFilterValue.Items.Clear();
+                cbFilterValue.Text = string.Empty;
+                cbFilterValue.Enabled = false;
+                return;
+            }
+            try
+            {
+                string selectedColumn = cbFilterColumn.SelectedItem.ToString();
+                var distinctValues = await guestController.GetDistinctGuestValues(selectedColumn);
+                cbFilterValue.Items.Clear();
+                cbFilterValue.Items.AddRange(distinctValues.ToArray());
+                cbFilterValue.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading filter values: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private async void cbFilterValue_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbFilterColumn.SelectedItem == null || cbFilterValue.SelectedItem == null)
+                return;
+
+            try
+            {
+                string column = cbFilterColumn.SelectedItem.ToString();
+                string value = cbFilterValue.SelectedItem.ToString();
+                DataTable filteredData = await guestController.LoadGuestsByFilter(column, value);
+                dgvGuestList.DataSource = filteredData;
+                lblRecords.Text = $"Filtered Records: {filteredData.Rows.Count}";
+                btnClear.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error applying filter: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        #endregion
     }
 }
