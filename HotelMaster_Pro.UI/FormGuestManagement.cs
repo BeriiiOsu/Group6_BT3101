@@ -1,14 +1,13 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.BusinessLogic.Exceptions.GuestForm;
+using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using HotelMaster_Pro.Model.Constants;
-using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
 using System.Data;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Text;
 
 namespace HotelMaster_Pro.UI
 {
@@ -181,7 +180,6 @@ namespace HotelMaster_Pro.UI
 
         #region Button Events
         private void btnClose_Click(object sender, EventArgs e) { this.Close(); }
-
         private void btnNew_Click(object sender, EventArgs e)
         {
             ClearForms();
@@ -230,7 +228,7 @@ namespace HotelMaster_Pro.UI
             }
             catch (FirstnameException ex)
             {
-                //logs the error
+                await Logs.LogErrorAsync($"Firstname validation error: {ex.Message}");
                 lblFirstname.Visible = true;
                 lblFirstname.Text = ex.Message;
                 txtFirstName.Focus();
@@ -238,6 +236,7 @@ namespace HotelMaster_Pro.UI
             }
             catch (LastnameException ex)
             {
+                await Logs.LogErrorAsync($"Lastname validation error: {ex.Message}");
                 lblLastname.Visible = true;
                 lblLastname.Text = ex.Message;
                 txtLastName.Focus();
@@ -245,6 +244,7 @@ namespace HotelMaster_Pro.UI
             }
             catch (AddressException ex)
             {
+                await Logs.LogErrorAsync($"Address validation error: {ex.Message}");
                 lblAddress.Visible = true;
                 lblAddress.Text = ex.Message;
                 txtAddress.Focus();
@@ -252,6 +252,7 @@ namespace HotelMaster_Pro.UI
             }
             catch (DateOfBirthException ex)
             {
+                await Logs.LogErrorAsync($"Date of Birth validation error: {ex.Message}");
                 lblDOB.Visible = true;
                 lblDOB.Text = ex.Message;
                 dpDateBirth.Focus();
@@ -259,6 +260,7 @@ namespace HotelMaster_Pro.UI
             }
             catch (EmailAddressException ex)
             {
+                await Logs.LogErrorAsync($"Email validation error: {ex.Message}");
                 lblEmail.Visible = true;
                 lblEmail.Text = ex.Message;
                 txtEmail.Focus();
@@ -266,6 +268,7 @@ namespace HotelMaster_Pro.UI
             }
             catch (GenderException ex)
             {
+                await Logs.LogErrorAsync($"Gender validation error: {ex.Message}");
                 lblSex.Visible = true;
                 lblSex.Text = ex.Message;
                 cbSex.Focus();
@@ -275,12 +278,14 @@ namespace HotelMaster_Pro.UI
             {
                 if (ex.Message.Equals("Phone number must contain only digits.") || ex.Message.Equals("Phone number is required!"))
                 {
+                    await Logs.LogErrorAsync($"Phone validation error: {ex.Message}");
                     lblPhone.Visible = true;
                     lblPhone.Text = ex.Message;
                     txtPhone.Focus();
                 }
                 else
                 {
+                    await Logs.LogErrorAsync($"Phone code validation error: {ex.Message}");
                     lblPhone.Visible = true;
                     lblPhone.Text = ex.Message;
                     cbPhone.Focus();
@@ -289,12 +294,12 @@ namespace HotelMaster_Pro.UI
             }
             catch (Exception ex)
             {
+                await Logs.LogErrorAsync($"Unexpected error saving guest: {ex.Message}");
                 Functions.Shake(this);
                 MessageBox.Show(ex.Message);
             }
 
         }
-
         private void btnCancel_Click(object sender, EventArgs e)
         {
             ClearForms();

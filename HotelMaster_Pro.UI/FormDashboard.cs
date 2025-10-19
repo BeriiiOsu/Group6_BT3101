@@ -1,5 +1,4 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
-using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
 using System;
 using System.Text;
@@ -16,7 +15,7 @@ namespace HotelMaster_Pro.UI
             footer.Values.Description = string.Empty;
             this.Resize += new EventHandler(FormDashboard_Resize);
             refreshTimer.Interval = 120000;
-            refreshTimer.Tick += new EventHandler(refreshTimer_Tick);
+            refreshTimer.Tick += new EventHandler(RefreshTimer_Tick);
         }
         private async void FormDashboard_Load(object sender, EventArgs e)
         {
@@ -28,7 +27,6 @@ namespace HotelMaster_Pro.UI
         {
             SetUpPermissions();
             await LoadDashboardStats();
-            tmp.Start();
             refreshTimer.Start();
             await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Accessed main dashboard");
         }
@@ -74,10 +72,10 @@ namespace HotelMaster_Pro.UI
         #region Timers
         private void tmp_Tick(object sender, EventArgs e)
         {
-            tmp.Stop();
+            refreshTimer.Stop();
             footer.Values.Heading = $"{DateTime.Now:dddd, dd MMMM yyyy, hh:mm:ss tt}";
             this.TextExtra = $"Session: {SessionManager.GetSessionDuration()}";
-            tmp.Start();
+            refreshTimer.Start();
         }
         private async void RefreshTimer_Tick(object sender, EventArgs e)
         {
