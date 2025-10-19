@@ -1,4 +1,4 @@
-﻿using HotelMaster_Pro.UI.Utils;
+﻿using HotelMaster_Pro.Common.Utilities;
 using System;
 using System.Threading.Tasks;
 using System.Windows.Forms;

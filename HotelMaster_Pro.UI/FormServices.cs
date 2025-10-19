@@ -1,5 +1,5 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
-using HotelMaster_Pro.UI.Utils;
+using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
 using System.Data;

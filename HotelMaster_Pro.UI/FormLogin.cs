@@ -1,7 +1,7 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.BusinessLogic.Exceptions;
 using HotelMaster_Pro.Model;
-using HotelMaster_Pro.UI.Utils;
+using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
 using System.Diagnostics;

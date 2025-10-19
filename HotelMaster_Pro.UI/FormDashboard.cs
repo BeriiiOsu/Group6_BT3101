@@ -1,4 +1,5 @@
-﻿using HotelMaster_Pro.UI.Utils;
+﻿using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.UI.Utils;
 using Krypton.Toolkit;
 using System;
 using System.Text;
