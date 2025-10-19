@@ -9,6 +9,11 @@ namespace HotelMaster_Pro.UI.Utils
 {
     public static class Functions
     {
+
+        private const int WM_NCLBUTTONDBLCLK = 0x00A3;
+        private const int WM_SYSCOMMAND = 0x0112;
+        private const int SC_MOVE = 0xF010;
+        private const int SC_RESTORE = 0xF120;
         public static void Shake(Form uiForm)
         {
             if (uiForm == null) return;
@@ -47,6 +52,19 @@ namespace HotelMaster_Pro.UI.Utils
 
             tmp.DefaultView.RowFilter = string.Join(" OR ", filters);
             gridView.ClearSelection();
+        }
+        public static bool HandleWndProc(ref Message m)
+        {
+            switch (m.Msg)
+            {
+                case WM_NCLBUTTONDBLCLK:
+                    return true;
+                case WM_SYSCOMMAND:
+                    int command = m.WParam.ToInt32() & 0xfff0;
+                    if (command == SC_MOVE || command == SC_RESTORE) return true;
+                    break;
+            }
+            return false;
         }
     }
 }
