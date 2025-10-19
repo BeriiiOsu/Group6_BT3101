@@ -121,7 +121,7 @@
             this.tabRooms.Margin = new System.Windows.Forms.Padding(2);
             this.tabRooms.Name = "tabRooms";
             this.tabRooms.SelectedIndex = 0;
-            this.tabRooms.Size = new System.Drawing.Size(1017, 412);
+            this.tabRooms.Size = new System.Drawing.Size(1019, 420);
             this.tabRooms.TabIndex = 0;
             // 
             // tabPage1
@@ -139,7 +139,7 @@
             this.tabPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(2);
-            this.tabPage1.Size = new System.Drawing.Size(1009, 386);
+            this.tabPage1.Size = new System.Drawing.Size(1011, 380);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Rooms";
             this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
@@ -378,7 +378,7 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.LightSlateGray;
-            this.label7.Location = new System.Drawing.Point(810, 306);
+            this.label7.Location = new System.Drawing.Point(812, 306);
             this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(151, 18);
@@ -403,7 +403,7 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.CornflowerBlue;
-            this.label6.Location = new System.Drawing.Point(704, 306);
+            this.label6.Location = new System.Drawing.Point(706, 306);
             this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(80, 18);
@@ -414,7 +414,7 @@
             // 
             this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.pictureBox1.Image = global::HotelMaster_Pro.UI.Properties.Resources.hotelicon;
-            this.pictureBox1.Location = new System.Drawing.Point(4, 324);
+            this.pictureBox1.Location = new System.Drawing.Point(4, 318);
             this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(56, 58);
@@ -428,7 +428,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.DarkSlateBlue;
-            this.label5.Location = new System.Drawing.Point(592, 306);
+            this.label5.Location = new System.Drawing.Point(594, 306);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(75, 18);
@@ -447,7 +447,7 @@
             this.tabPage2.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(2);
-            this.tabPage2.Size = new System.Drawing.Size(1009, 386);
+            this.tabPage2.Size = new System.Drawing.Size(1011, 394);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Room Types";
             // 
@@ -467,7 +467,7 @@
             // 
             this.pictureBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.pictureBox2.Image = global::HotelMaster_Pro.UI.Properties.Resources.hotelicon;
-            this.pictureBox2.Location = new System.Drawing.Point(942, 324);
+            this.pictureBox2.Location = new System.Drawing.Point(942, 332);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(56, 58);
@@ -776,7 +776,7 @@
             // kryptonButton7
             // 
             this.kryptonButton7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonButton7.Location = new System.Drawing.Point(942, 469);
+            this.kryptonButton7.Location = new System.Drawing.Point(944, 477);
             this.kryptonButton7.Margin = new System.Windows.Forms.Padding(2);
             this.kryptonButton7.Name = "kryptonButton7";
             this.kryptonButton7.PaletteMode = Krypton.Toolkit.PaletteMode.ProfessionalSystem;
@@ -793,7 +793,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1030, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1034, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 10;
             // 
@@ -812,7 +812,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1030, 493);
+            this.ClientSize = new System.Drawing.Size(1034, 509);
             this.CloseBox = false;
             this.Controls.Add(this.kryptonPanel1);
             this.Controls.Add(this.kryptonButton7);
