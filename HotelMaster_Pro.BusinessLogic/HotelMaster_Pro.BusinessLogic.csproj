@@ -97,6 +97,10 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <ProjectReference Include="..\HotelMaster_Pro.Common\HotelMaster_Pro.Common.csproj">
+      <Project>{a2bcabb6-3225-4013-8297-65bb5fee51a7}</Project>
+      <Name>HotelMaster_Pro.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HotelMaster_Pro.Model\HotelMaster_Pro.Model.csproj">
       <Project>{183ecca1-17b3-4bf4-beb2-b1f02c534f26}</Project>
       <Name>HotelMaster_Pro.Model</Name>
