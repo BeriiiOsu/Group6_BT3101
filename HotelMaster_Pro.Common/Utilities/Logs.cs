@@ -4,7 +4,8 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace HotelMaster_Pro.UI.Utils
+
+namespace HotelMaster_Pro.Common.Utilities
 {
     public static class Logs
     {
@@ -22,25 +23,13 @@ namespace HotelMaster_Pro.UI.Utils
             LogPath = fileName;
         }
 
-        public static Task LogInformationAsync(string message)
-        {
-            return WriteLogAsync("- INFO", message);
-        }
+        public static Task LogInformationAsync(string message) { return WriteLogAsync("- INFO", message); }
 
-        public static Task LogWarningAsync(string message)
-        {
-            return WriteLogAsync("- WARN", message);
-        }
+        public static Task LogWarningAsync(string message) { return WriteLogAsync("- WARN", message); }
 
-        public static Task LogErrorAsync(string message)
-        {
-            return WriteLogAsync("- ERROR", message);
-        }
+        public static Task LogErrorAsync(string message) { return WriteLogAsync("- ERROR", message); }
 
-        public static Task LogUserActivityAsync(string username, string activity)
-        {
-            return WriteLogAsync("USER_ACTIVITY", $"User: {username} - {activity}");
-        }
+        public static Task LogUserActivityAsync(string username, string activity) { return WriteLogAsync("USER_ACTIVITY", $"User: {username} - {activity}"); }
         private static async Task WriteLogAsync(string level, string message)
         {
             await LogSemaphore.WaitAsync();
@@ -62,6 +51,16 @@ namespace HotelMaster_Pro.UI.Utils
                 //prevents deadlocks
                 LogSemaphore.Release();
             }
+        }
+        public static async Task LogTransactionAsync(string operation, bool success, string details = "")
+        {
+            string status = success ? "SUCCESS" : "FAILED";
+            string message = $"Transaction [{operation}] - {status}";
+            if (!string.IsNullOrEmpty(details))
+            {
+                message += $" - {details}";
+            }
+            await WriteLogAsync("TRANSACTION", message);
         }
 
         public static void ClearOldLogs(int daysToKeep = 30)

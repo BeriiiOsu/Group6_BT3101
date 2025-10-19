@@ -5,7 +5,7 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace HotelMaster_Pro.UI.Utils
+namespace HotelMaster_Pro.Common.Utilities
 {
     public static class Functions
     {
