@@ -3,6 +3,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
+using HotelMaster_Pro.Common.Utilities;
 
 namespace HotelMaster_Pro.UI.Utils
 {
@@ -29,30 +30,27 @@ namespace HotelMaster_Pro.UI.Utils
                 if (_connection.State != ConnectionState.Open)
                 {
                     await _connection.OpenAsync();
-                    //Logs.LogInfo("Database connection opened successfully");
+                    await Logs.LogInformationAsync("Database connection opened successfully");
                 }
             }
             catch (Exception ex)
             {
-                //Logs.LogError("Failed to open database connection", ex);
+                await Logs.LogErrorAsync($"Failed to open database connection, Error: {ex.Message}");
                 throw;
             }
         }
 
-        public void CloseConnection()
+        public async void CloseConnection()
         {
             try
             {
                 if (_connection != null && _connection.State != ConnectionState.Closed)
                 {
                     _connection.Close();
-                    //Logs.LogInfo("Database connection closed");
+                    await Logs.LogInformationAsync("Database connection closed");
                 }
             }
-            catch (Exception ex)
-            {
-                //Logs.LogError("Error closing database connection", ex);
-            }
+            catch (Exception ex) { await Logs.LogErrorAsync($"Error closing database connection, Error: {ex.Message}"); }
         }
 
         public async Task BeginTransactionAsync()
@@ -64,48 +62,45 @@ namespace HotelMaster_Pro.UI.Utils
                     await OpenConnectionAsync();
                 }
                 _transaction = _connection.BeginTransaction();
-                //Logs.LogInfo("Database transaction started");
+                await Logs.LogInformationAsync("Database transaction started");
             }
             catch (Exception ex)
             {
-                //Logs.LogError("Failed to begin transaction", ex);
+                await Logs.LogErrorAsync($"Failed to begin transaction, Error: {ex.Message}");
                 throw;
             }
         }
 
-        public void CommitTransaction()
+        public async void CommitTransaction()
         {
             try
             {
                 if (_transaction != null)
                 {
                     _transaction.Commit();
-                    //Logs.LogTransaction("COMMIT", true);
+                    await Logs.LogTransactionAsync("COMMIT", true);
                     _transaction = null;
                 }
             }
             catch (Exception ex)
             {
-                //Logs.LogError("Failed to commit transaction", ex);
+                await Logs.LogErrorAsync($"Failed to commit transaction, Error: {ex.Message}");
                 throw;
             }
         }
 
-        public void RollbackTransaction()
+        public async void RollbackTransaction()
         {
             try
             {
                 if (_transaction != null)
                 {
                     _transaction.Rollback();
-                    //Logs.LogTransaction("ROLLBACK", true);
+                    await Logs.LogTransactionAsync("ROLLBACK", true);
                     _transaction = null;
                 }
             }
-            catch (Exception ex)
-            {
-                //Logs.LogError("Failed to rollback transaction", ex);
-            }
+            catch (Exception ex) { await Logs.LogErrorAsync($"Failed to rollback transaction, Error: {ex.Message}"); }
         }
 
         private SqlCommand CreateCommand(string commandText, CommandType commandType, SqlParameter[] parameters)
@@ -138,7 +133,7 @@ namespace HotelMaster_Pro.UI.Utils
             }
             catch (Exception ex)
             {
-                //Logs.LogError($"Error executing query: {query}", ex);
+                await Logs.LogErrorAsync($"Error executing query: {query}, Error: {ex.Message}");
                 throw;
             }
             return dataTable;
@@ -155,7 +150,7 @@ namespace HotelMaster_Pro.UI.Utils
             }
             catch (Exception ex)
             {
-                //Logs.LogError($"Error executing non-query: {query}", ex);
+                await Logs.LogErrorAsync($"Error executing non-query: {query}, Error: {ex.Message}");
                 throw;
             }
         }
@@ -171,7 +166,7 @@ namespace HotelMaster_Pro.UI.Utils
             }
             catch (Exception ex)
             {
-                //Logs.LogError($"Error executing scalar query: {query}", ex);
+                await Logs.LogErrorAsync($"Error executing scalar query: {query}, Error: {ex.Message}");
                 throw;
             }
         }
@@ -183,16 +178,13 @@ namespace HotelMaster_Pro.UI.Utils
             {
                 using (var command = CreateCommand(procedureName, CommandType.StoredProcedure, parameters))
                 {
-                    using (var reader = await command.ExecuteReaderAsync())
-                    {
-                        dataTable.Load(reader);
-                    }
+                    using (var reader = await command.ExecuteReaderAsync()) { dataTable.Load(reader); }
                 }
-                //Logs.LogInfo($"Stored procedure '{procedureName}' executed successfully");
+                await Logs.LogInformationAsync($"Stored procedure '{procedureName}' executed successfully");
             }
             catch (Exception ex)
             {
-                //Logs.LogError($"Error executing stored procedure: {procedureName}", ex);
+                await Logs.LogErrorAsync($"Error executing stored procedure: {procedureName}, Error: {ex.Message}");
                 throw;
             }
             return dataTable;
@@ -204,13 +196,13 @@ namespace HotelMaster_Pro.UI.Utils
             {
                 using (var command = CreateCommand(procedureName, CommandType.StoredProcedure, parameters))
                 {
+                    await Logs.LogInformationAsync($"Stored procedure '{procedureName}' executed successfully");
                     return await command.ExecuteNonQueryAsync();
                 }
-                //Logs.LogInfo($"Stored procedure '{procedureName}' executed successfully");
             }
             catch (Exception ex)
             {
-                //Logs.LogError($"Error executing stored procedure: {procedureName}", ex);
+                await Logs.LogErrorAsync($"Error executing stored procedure: {procedureName}, Error: {ex.Message}");
                 throw;
             }
         }
