@@ -1,9 +1,11 @@
-﻿using HotelMaster_Pro.Model;
+﻿using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using HotelMaster_Pro.UI.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -56,6 +58,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     catch (Exception)
                     {
                         dbUtil.RollbackTransaction();
+                        await Logs.LogErrorAsync("Error occurred while saving guest information.");
                         throw;
                     }
                 }
@@ -100,7 +103,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 }
                 catch (Exception)
                 {
-                    //logs the error
+                    await Logs.LogErrorAsync("Error occurred while searching for guests.");
                     throw;
                 }
             }
@@ -136,6 +139,39 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     dbUtil.RollbackTransaction();
                     throw;
                 }
+            }
+        }
+        public async Task<List<string>> GetDistinctValues(string columnName)
+        {
+            var values = new List<string>();
+            var query = new StringBuilder();
+
+            if (columnName == "YearOfBirth")
+                query.Append("SELECT DISTINCT CAST(YEAR(DateOfBirth) AS NVARCHAR(4)) AS YearOfBirth FROM Guests WHERE DateOfBirth IS NOT NULL ORDER BY YearOfBirth DESC");
+            else
+                query.Append($"SELECT DISTINCT {columnName} FROM Guests WHERE {columnName} IS NOT NULL AND {columnName} <> ''");
+
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                DataTable resultTable = await dbUtil.ExecuteQueryAsync(query.ToString());
+                return resultTable.AsEnumerable().Select(row => row[columnName].ToString()).ToList();
+            }
+        }
+        public async Task<DataTable> GetGuestsFiltered(string columnName, string filterValue)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                string procedureName = "sp_GetGuestsByFilter";
+
+                var parameters = new SqlParameter[]
+                {
+                new SqlParameter("@ColumnName", columnName),
+                new SqlParameter("@FilterValue", filterValue)
+                };
+
+                return await dbUtil.ExecuteStoredProcedureAsync(procedureName, parameters);
             }
         }
     }
