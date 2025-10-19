@@ -140,6 +140,8 @@
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormServices.resx">
+      <DependentUpon>FormServices.cs</DependentUpon>
     <EmbeddedResource Include="FormRoomManagement.resx">
       <DependentUpon>FormRoomManagement.cs</DependentUpon>
     </EmbeddedResource>

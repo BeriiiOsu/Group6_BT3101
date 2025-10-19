@@ -55,6 +55,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controller\GuestController.cs" />
+    <Compile Include="Controller\ServiceController.cs" />
     <Compile Include="Controller\UserController.cs" />
     <Compile Include="Database\DatabaseUtil.cs" />
     <Compile Include="Exceptions\GuestForm\AddressException.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Exceptions\LoginForm\InvalidUsernameException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\GuestRepository.cs" />
+    <Compile Include="Repository\ServiceRepository.cs" />
     <Compile Include="Repository\UserRepository.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
