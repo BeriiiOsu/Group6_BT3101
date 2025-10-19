@@ -3,9 +3,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
-using HotelMaster_Pro.Common.Utilities;
 
-namespace HotelMaster_Pro.UI.Utils
+namespace HotelMaster_Pro.Common.Utilities
 {
     public class DatabaseUtil : IDisposable
     {
