@@ -60,6 +60,9 @@
             this.btnClear = new Krypton.Toolkit.KryptonButton();
             this.txtSearch = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonGroupBox3 = new Krypton.Toolkit.KryptonGroupBox();
+            this.cbFilterValue = new Krypton.Toolkit.KryptonComboBox();
+            this.kryptonLabel9 = new Krypton.Toolkit.KryptonLabel();
+            this.cbFilterColumn = new Krypton.Toolkit.KryptonComboBox();
             this.dgvGuestList = new Krypton.Toolkit.KryptonDataGridView();
             this.lblRecords = new Krypton.Toolkit.KryptonLabel();
             this.kryptonGroupBox4 = new Krypton.Toolkit.KryptonGroupBox();
@@ -72,9 +75,6 @@
             this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.copyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cbFilterColumn = new Krypton.Toolkit.KryptonComboBox();
-            this.kryptonLabel9 = new Krypton.Toolkit.KryptonLabel();
-            this.cbFilterValue = new Krypton.Toolkit.KryptonComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).BeginInit();
@@ -87,6 +87,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3.Panel)).BeginInit();
             this.kryptonGroupBox3.Panel.SuspendLayout();
             this.kryptonGroupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cbFilterValue)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbFilterColumn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvGuestList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4.Panel)).BeginInit();
@@ -94,8 +96,6 @@
             this.kryptonGroupBox4.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             this.cmsRightClick.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cbFilterColumn)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cbFilterValue)).BeginInit();
             this.SuspendLayout();
             // 
             // kryptonPanel1
@@ -104,7 +104,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1501, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1505, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 0;
             // 
@@ -595,6 +595,44 @@
             this.kryptonGroupBox3.TabIndex = 3;
             this.kryptonGroupBox3.Values.Heading = "Guest List";
             // 
+            // cbFilterValue
+            // 
+            this.cbFilterValue.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbFilterValue.DropDownWidth = 129;
+            this.cbFilterValue.Location = new System.Drawing.Point(722, 10);
+            this.cbFilterValue.Name = "cbFilterValue";
+            this.cbFilterValue.Size = new System.Drawing.Size(136, 33);
+            this.cbFilterValue.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
+            this.cbFilterValue.StateCommon.ComboBox.Border.Rounding = 12F;
+            this.cbFilterValue.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbFilterValue.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.cbFilterValue.TabIndex = 32;
+            this.cbFilterValue.SelectedIndexChanged += new System.EventHandler(this.cbFilterValue_SelectedIndexChanged);
+            // 
+            // kryptonLabel9
+            // 
+            this.kryptonLabel9.Location = new System.Drawing.Point(520, 27);
+            this.kryptonLabel9.Name = "kryptonLabel9";
+            this.kryptonLabel9.Size = new System.Drawing.Size(54, 16);
+            this.kryptonLabel9.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonLabel9.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel9.TabIndex = 31;
+            this.kryptonLabel9.Values.Text = "Filter by:";
+            // 
+            // cbFilterColumn
+            // 
+            this.cbFilterColumn.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbFilterColumn.DropDownWidth = 129;
+            this.cbFilterColumn.Location = new System.Drawing.Point(580, 10);
+            this.cbFilterColumn.Name = "cbFilterColumn";
+            this.cbFilterColumn.Size = new System.Drawing.Size(136, 33);
+            this.cbFilterColumn.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
+            this.cbFilterColumn.StateCommon.ComboBox.Border.Rounding = 12F;
+            this.cbFilterColumn.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbFilterColumn.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.cbFilterColumn.TabIndex = 11;
+            this.cbFilterColumn.SelectedIndexChanged += new System.EventHandler(this.cbFilterColumn_SelectedIndexChanged);
+            // 
             // dgvGuestList
             // 
             this.dgvGuestList.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
@@ -759,50 +797,12 @@
             this.copyToolStripMenuItem.Text = "Copy";
             this.copyToolStripMenuItem.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
             // 
-            // cbFilterColumn
-            // 
-            this.cbFilterColumn.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbFilterColumn.DropDownWidth = 129;
-            this.cbFilterColumn.Location = new System.Drawing.Point(580, 10);
-            this.cbFilterColumn.Name = "cbFilterColumn";
-            this.cbFilterColumn.Size = new System.Drawing.Size(136, 33);
-            this.cbFilterColumn.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
-            this.cbFilterColumn.StateCommon.ComboBox.Border.Rounding = 12F;
-            this.cbFilterColumn.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterColumn.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.cbFilterColumn.TabIndex = 11;
-            this.cbFilterColumn.SelectedIndexChanged += new System.EventHandler(this.cbFilterColumn_SelectedIndexChanged);
-            // 
-            // kryptonLabel9
-            // 
-            this.kryptonLabel9.Location = new System.Drawing.Point(520, 27);
-            this.kryptonLabel9.Name = "kryptonLabel9";
-            this.kryptonLabel9.Size = new System.Drawing.Size(54, 16);
-            this.kryptonLabel9.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel9.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel9.TabIndex = 31;
-            this.kryptonLabel9.Values.Text = "Filter by:";
-            // 
-            // cbFilterValue
-            // 
-            this.cbFilterValue.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbFilterValue.DropDownWidth = 129;
-            this.cbFilterValue.Location = new System.Drawing.Point(722, 10);
-            this.cbFilterValue.Name = "cbFilterValue";
-            this.cbFilterValue.Size = new System.Drawing.Size(136, 33);
-            this.cbFilterValue.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
-            this.cbFilterValue.StateCommon.ComboBox.Border.Rounding = 12F;
-            this.cbFilterValue.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbFilterValue.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.cbFilterValue.TabIndex = 32;
-            this.cbFilterValue.SelectedIndexChanged += new System.EventHandler(this.cbFilterValue_SelectedIndexChanged);
-            // 
             // FormGuestManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1501, 678);
+            this.ClientSize = new System.Drawing.Size(1505, 678);
             this.CloseBox = false;
             this.Controls.Add(this.kryptonGroupBox4);
             this.Controls.Add(this.lblRecords);
@@ -833,6 +833,8 @@
             this.kryptonGroupBox3.Panel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3)).EndInit();
             this.kryptonGroupBox3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.cbFilterValue)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cbFilterColumn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvGuestList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4.Panel)).EndInit();
             this.kryptonGroupBox4.Panel.ResumeLayout(false);
@@ -840,8 +842,6 @@
             this.kryptonGroupBox4.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
             this.cmsRightClick.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.cbFilterColumn)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cbFilterValue)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
