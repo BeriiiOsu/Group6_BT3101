@@ -93,5 +93,48 @@ namespace HotelMaster_Pro.Common.Utilities
             }
             return sb;
         }
+        public static void AutoSizeColumnToFit(DataGridView dataGridView)
+        {
+            if (dataGridView == null || dataGridView.ColumnCount == 0) return;
+
+            foreach (DataGridViewColumn column in dataGridView.Columns)
+                if (column.Visible) column.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+
+            DataGridViewColumn lastVisibleColumn = null;
+            for (int i = dataGridView.Columns.Count - 1; i >= 0; i--)
+            {
+                if (dataGridView.Columns[i].Visible)
+                {
+                    lastVisibleColumn = dataGridView.Columns[i];
+                    break;
+                }
+            }
+
+            if (lastVisibleColumn != null)
+            {
+                lastVisibleColumn.FillWeight = 1;
+                lastVisibleColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
+        }
+        public static void RoomDataGridViewColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                StringBuilder status = new StringBuilder();
+                status.Append(row.Cells["Status"].Value?.ToString());
+                switch (status.ToString())
+                {
+                    case "Available":
+                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        break;
+                    case "Occupied":
+                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        break;
+                    case "Maintenance":
+                        row.DefaultCellStyle.BackColor = Color.LightSalmon;
+                        break;
+                }
+            }
+        }
     }
 }
