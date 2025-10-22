@@ -7,20 +7,19 @@ BEGIN
     SELECT
         GuestID,
         FirstName,
-        MiddleName,
         LastName,
         DateOfBirth,
-        Sex,
+        Gender,
         Phone,
-        PhoneCode,
+        EmergencyContact,
         Email,
         Address
     FROM
         Guests
     WHERE
         1 = CASE
-            WHEN @ColumnName = 'Sex' AND Sex = @FilterValue THEN 1
-            WHEN @ColumnName = 'PhoneCode' AND PhoneCode = @FilterValue THEN 1
+            WHEN @ColumnName = 'Gender' AND Gender = @FilterValue THEN 1
+            WHEN @ColumnName = 'Phone' AND Phone = @FilterValue THEN 1
             WHEN @ColumnName = 'YearOfBirth' AND YEAR(DateOfBirth) = TRY_CAST(@FilterValue AS INT) THEN 1
             ELSE 0
         END;
