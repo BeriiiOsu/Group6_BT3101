@@ -1,7 +1,6 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
