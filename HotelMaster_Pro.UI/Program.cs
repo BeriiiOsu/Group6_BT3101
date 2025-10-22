@@ -30,7 +30,7 @@ namespace HotelMaster_Pro.UI
                     using (var loginForm = new FormLogin())
                     {
                         if (loginForm.ShowDialog() == DialogResult.OK)
-                            using (var dashboard = new FormDashboard()) { dashboard.ShowDialog(); }
+                            using (var dashboard = new FormMain()) { dashboard.ShowDialog(); }
                         else
                             break;
                     }
