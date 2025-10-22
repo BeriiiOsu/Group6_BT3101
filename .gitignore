@@ -27,3 +27,4 @@
 *.htm
 /HotelMaster_Pro.Common/bin/Debug
 /HotelMaster_Pro.Common/obj/Debug
+/HotelMaster_Pro.Common/.vs
