@@ -63,6 +63,7 @@
     <Compile Include="Exceptions\GuestForm\DateOfBirthException.cs" />
     <Compile Include="Exceptions\GuestForm\DeleteGuestException.cs" />
     <Compile Include="Exceptions\GuestForm\EmailAddressException.cs" />
+    <Compile Include="Exceptions\GuestForm\EmergencyException.cs" />
     <Compile Include="Exceptions\GuestForm\FirstnameException.cs" />
     <Compile Include="Exceptions\GuestForm\GenderException.cs" />
     <Compile Include="Exceptions\GuestForm\LastnameException.cs" />
