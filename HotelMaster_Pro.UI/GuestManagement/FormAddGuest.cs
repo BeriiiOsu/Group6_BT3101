@@ -2,11 +2,8 @@
 using HotelMaster_Pro.BusinessLogic.Exceptions.GuestForm;
 using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
-using HotelMaster_Pro.Model.Constants;
 using Krypton.Toolkit;
 using System;
-using System.Data;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI.GuestManagement
@@ -31,28 +28,20 @@ namespace HotelMaster_Pro.UI.GuestManagement
         }
         private void LoadGuestManagement()
         {
-            cbSex.Items.AddRange(new string[] { "Male", "Female" });
-            cbPhone.SuspendLayout();
-            var countryList = CountryData.AllCountries
-                                .Select(country => $"{country.Name} {country.PhoneCode}")
-                                .ToArray();
-            cbPhone.Items.AddRange(countryList);
-            cbPhone.ResumeLayout();
-            cbPhone.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            cbGender.Items.AddRange(new string[] { "Male", "Female" });
             dpDateBirth.MaxDate = legalAge;
         }
 
         private void ClearForms()
         {
             txtFirstName.Clear();
-            txtMiddleName.Clear();
             txtLastName.Clear();
-            cbSex.SelectedIndex = -1;
+            cbGender.SelectedIndex = -1;
             dpDateBirth.Value = legalAge;
-            cbPhone.SelectedIndex = -1;
             txtPhone.Clear();
             txtEmail.Clear();
             txtAddress.Clear();
+            txtEmergency.Clear();
         }
 
         private void txtPhone_KeyPress(object sender, KeyPressEventArgs e) { if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar)) e.Handled = true; }
@@ -61,12 +50,10 @@ namespace HotelMaster_Pro.UI.GuestManagement
         {
             if (row == null) return;
             if(selectedGuestId == 0) throw new Exception();
-
             try
             {
                 selectedGuestId = Convert.ToInt32(row.Cells["GuestID"].Value);
                 txtFirstName.Text = row.Cells["FirstName"].Value?.ToString() ?? "";
-                txtMiddleName.Text = row.Cells["MiddleName"].Value?.ToString() ?? "";
                 txtLastName.Text = row.Cells["LastName"].Value?.ToString() ?? "";
 
                 if (row.Cells["DateOfBirth"].Value != DBNull.Value)
@@ -74,25 +61,15 @@ namespace HotelMaster_Pro.UI.GuestManagement
                 else
                     dpDateBirth.Value = DateTime.Today.AddYears(-25);
 
-                string sexValue = row.Cells["Sex"].Value?.ToString() ?? "";
+                string genderValue = (row.Cells["Gender"].Value?.ToString() ?? "").Trim();
+
+                if (genderValue == "M") cbGender.SelectedItem = "Male";
+                else if (genderValue == "F") cbGender.SelectedItem = "Female"; 
+                else cbGender.SelectedIndex = -1;
 
                 txtPhone.Text = row.Cells["Phone"].Value?.ToString() ?? "";
-                string phonecode = row.Cells["PhoneCode"].Value?.ToString() ?? "";
+                txtEmergency.Text = row.Cells["EmergencyContact"].Value?.ToString() ?? "";
 
-                for (int i = 0; i < cbPhone.Items.Count; i++)
-                {
-                    if (cbPhone.Items[i].ToString().Contains(phonecode))
-                    {
-                        cbPhone.SelectedIndex = i;
-                        break;
-                    }
-                }
-
-                if (cbPhone.SelectedIndex == -1 && !string.IsNullOrEmpty(phonecode))
-                {
-                    cbPhone.Items.Add(phonecode);
-                    cbPhone.SelectedIndex = cbPhone.Items.Count - 1;
-                }
                 txtEmail.Text = row.Cells["Email"].Value?.ToString() ?? "";
                 txtAddress.Text = row.Cells["Address"].Value?.ToString() ?? "";
             }
@@ -110,8 +87,8 @@ namespace HotelMaster_Pro.UI.GuestManagement
         private void txtAddress_TextChanged(object sender, EventArgs e) { lblAddress.Visible = false; }
         private void txtEmail_TextChanged(object sender, EventArgs e) { lblEmail.Visible = false; }
         private void cbSex_SelectedIndexChanged(object sender, EventArgs e) { lblSex.Visible = false; }
-        private void cbPhone_SelectedIndexChanged(object sender, EventArgs e) { lblPhone.Visible = false; }
         private void txtPhone_TextChanged(object sender, EventArgs e) { lblPhone.Visible = false; }
+        private void txtEmergency_TextChanged(object sender, EventArgs e) { lblEmergency.Visible = false; }
         #endregion
 
         #region Buttons
@@ -126,14 +103,13 @@ namespace HotelMaster_Pro.UI.GuestManagement
                 {
                     GuestId = selectedGuestId,
                     FirstName = txtFirstName.Text,
-                    MiddleName = txtMiddleName.Text,
                     LastName = txtLastName.Text,
                     DateOfBirth = dpDateBirth.Value,
-                    Sex = cbSex.Text,
+                    Gender = cbGender.Text,
                     Address = txtAddress.Text,
                     Email = txtEmail.Text,
-                    PhoneCode = cbPhone.Text,
-                    Phone = txtPhone.Text
+                    Phone = txtPhone.Text,
+                    EmergencyContact = txtEmergency.Text
                 });
                 if (result == "Added")
                 {
@@ -197,25 +173,23 @@ namespace HotelMaster_Pro.UI.GuestManagement
                 await Logs.LogErrorAsync($"Gender validation error: {ex.Message}");
                 lblSex.Visible = true;
                 lblSex.Text = ex.Message;
-                cbSex.Focus();
+                cbGender.Focus();
                 Functions.Shake(this);
             }
             catch (PhoneNumberException ex)
             {
-                if (ex.Message.Equals("Phone number is required!") || ex.Message.Equals("Phone number must contain only digits."))
-                {
-                    await Logs.LogErrorAsync($"Phone validation error: {ex.Message}");
-                    lblPhone.Visible = true;
-                    lblPhone.Text = ex.Message;
-                    txtPhone.Focus();
-                }
-                else
-                {
-                    await Logs.LogErrorAsync($"Phone code validation error: {ex.Message}");
-                    lblPhone.Visible = true;
-                    lblPhone.Text = ex.Message;
-                    cbPhone.Focus();
-                }
+                await Logs.LogErrorAsync($"Phone validation error: {ex.Message}");
+                lblPhone.Visible = true;
+                lblPhone.Text = ex.Message;
+                txtPhone.Focus();
+                Functions.Shake(this);
+            }
+            catch(EmergencyException ex)
+            {
+                await Logs.LogErrorAsync($"Emergency contact validation error: {ex.Message}");
+                lblEmergency.Visible = true;
+                lblEmergency.Text = ex.Message;
+                txtEmergency.Focus();
                 Functions.Shake(this);
             }
             catch (Exception ex)
@@ -229,5 +203,6 @@ namespace HotelMaster_Pro.UI.GuestManagement
         private void btnCancel_Click(object sender, EventArgs e) { this.Close(); }
         #endregion
 
+        
     }
 }
