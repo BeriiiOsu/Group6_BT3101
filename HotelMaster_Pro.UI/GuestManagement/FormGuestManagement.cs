@@ -20,6 +20,7 @@ namespace HotelMaster_Pro.UI
         }
         private async void FormGuestManagement_Load(object sender, EventArgs e)
         {
+            refreshTimer.Start();
             await LoadGuestList();
             SetupDataGridView();
             SetupFilterControls();
@@ -29,8 +30,8 @@ namespace HotelMaster_Pro.UI
         private void SetupFilterControls()
         {
             cbFilterColumn.Items.Clear();
-            cbFilterColumn.Items.Add("Sex");
-            cbFilterColumn.Items.Add("PhoneCode");
+            cbFilterColumn.Items.Add("Gender");
+            cbFilterColumn.Items.Add("Phone");
             cbFilterColumn.Items.Add("YearOfBirth");
 
             cbFilterValue.Enabled = false;
@@ -38,15 +39,9 @@ namespace HotelMaster_Pro.UI
         }
         private async Task LoadGuestList()
         {
-            //guestController = new GuestController();
-            //DataTable guestData = await guestController.LoadGuests();
-            //TotalRecords = guestData.Rows.Count;
-            //dgvGuestList.DataSource = guestData;
-            //lblRecords.Text = $"Total Records: {TotalRecords}";
-
             string searchTerm = txtSearch.Text.Trim();
             string filterColumn = cbFilterColumn.SelectedItem?.ToString();
-            string filterValue = cbFilterValue.SelectedItem?.ToString();
+            string filterValue = cbFilterValue.Text.Trim();
 
             btnClear.Enabled = !string.IsNullOrWhiteSpace(searchTerm) || !string.IsNullOrWhiteSpace(filterValue);
             try
@@ -80,9 +75,9 @@ namespace HotelMaster_Pro.UI
                 dgvGuestList.Columns["FirstName"].HeaderText = "First Name";
                 dgvGuestList.Columns["LastName"].HeaderText = "Last Name";
                 dgvGuestList.Columns["DateOfBirth"].HeaderText = "Date of Birth";
-                dgvGuestList.Columns["Sex"].HeaderText = "Sex";
+                dgvGuestList.Columns["Gender"].HeaderText = "Gender";
                 dgvGuestList.Columns["Phone"].HeaderText = "Phone";
-                dgvGuestList.Columns["PhoneCode"].HeaderText = "Phone Code";
+                dgvGuestList.Columns["EmergencyContact"].HeaderText = "Emergency Contact";
                 dgvGuestList.Columns["Email"].HeaderText = "Email";
                 dgvGuestList.Columns["Address"].HeaderText = "Address";
                 dgvGuestList.Columns["DateOfBirth"].DefaultCellStyle.Format = "MM/dd/yyyy";
@@ -204,6 +199,22 @@ namespace HotelMaster_Pro.UI
         #region SelectedIndexChanged
         private async void cbFilterColumn_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cbFilterValue.Items.Clear();
+            cbFilterValue.Text = string.Empty;
+
+            string selectedColumn = cbFilterColumn.SelectedItem?.ToString();
+            if (selectedColumn == "Gender")
+            {
+                cbFilterValue.DropDownStyle = ComboBoxStyle.DropDownList;
+                cbFilterValue.AutoCompleteMode = AutoCompleteMode.None;
+            }
+            else
+            {
+                cbFilterValue.DropDownStyle = ComboBoxStyle.DropDown;
+                cbFilterValue.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                cbFilterValue.AutoCompleteSource = AutoCompleteSource.ListItems;
+            }
+
             if (cbFilterColumn.SelectedItem == null)
             {
                 cbFilterValue.Items.Clear();
@@ -214,7 +225,6 @@ namespace HotelMaster_Pro.UI
             }
             try
             {
-                string selectedColumn = cbFilterColumn.SelectedItem.ToString();
                 var distinctValues = await guestController.GetDistinctGuestValues(selectedColumn);
                 cbFilterValue.Items.Clear();
                 cbFilterValue.Items.AddRange(distinctValues.ToArray());
@@ -222,10 +232,43 @@ namespace HotelMaster_Pro.UI
             }
             catch (Exception ex) { MessageBox.Show($"Error loading filter values: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
-        private async void cbFilterValue_SelectedIndexChanged(object sender, EventArgs e) { await LoadGuestList(); }
+        private async void cbFilterValue_SelectedIndexChanged(object sender, EventArgs e)  { await LoadGuestList(); }
+
 
         #endregion
 
-       
+        private void cbFilterValue_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                e.Handled = false;
+                return;
+            }
+
+            string selectedColumn = cbFilterColumn.Text;
+
+            if (selectedColumn == "Phone" || selectedColumn == "YearOfBirth")
+            {
+                // Numbers Only
+                if (!char.IsDigit(e.KeyChar)) e.Handled = true;
+            }
+            else if (selectedColumn == "Gender")
+            {
+                // Letters Only
+                if (!char.IsLetter(e.KeyChar)) e.Handled = true;
+            }   
+            else
+            {
+                // Allow letters, symbols, punctuation, etc., but block digits.
+                if (char.IsDigit(e.KeyChar)) e.Handled = true;
+            }
+        }
+
+        private async void refreshTimer_Tick(object sender, EventArgs e)
+        {
+            refreshTimer.Stop();
+            await LoadGuestList();
+            refreshTimer.Start();
+        }
     }
 }
