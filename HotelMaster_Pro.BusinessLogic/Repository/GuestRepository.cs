@@ -170,5 +170,15 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 return await dbUtil.ExecuteStoredProcedureAsync(procedureName, parameters);
             }
         }
+
+        public async Task<DataTable> GetGuestsByCustomFilter(string query, List<SqlParameter> parameters)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                SqlParameter[] sqlParameters = parameters.ToArray();
+                return await dbUtil.ExecuteQueryAsync(query, sqlParameters);
+            }
+        }
     }
 }
