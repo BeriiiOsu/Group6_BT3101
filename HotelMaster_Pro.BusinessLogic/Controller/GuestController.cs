@@ -48,8 +48,8 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (guest.DateOfBirth.Value > DateTime.Today.AddYears(-18))
                 throw new DateOfBirthException("Guest must be at least 18 years old.");
 
-            if (string.IsNullOrWhiteSpace(guest.Sex))
-                throw new GenderException("Sex must not be empty!");
+            if (string.IsNullOrWhiteSpace(guest.Gender))
+                throw new GenderException("Gender must not be empty!");
 
             if (string.IsNullOrWhiteSpace(guest.Address))
                 throw new AddressException("Address is required.");
@@ -63,13 +63,12 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (string.IsNullOrWhiteSpace(guest.Phone))
                 throw new PhoneNumberException("Phone number is required!");
 
-            if (string.IsNullOrWhiteSpace(guest.PhoneCode))
-                throw new PhoneNumberException("Phone country/region is required!");
+            if (guest.Phone.Length <= 10)
+                throw new PhoneNumberException("Phone number must be atleast 10 digits!");
+
+            if (string.IsNullOrWhiteSpace(guest.EmergencyContact))
+                throw new EmergencyException("Emergency contact is required.");
             return await _guestRepository.SaveGuest(guest);
-        }
-        public async Task<DataTable> ValidateSearch(string v)
-        {
-            return await _guestRepository.SearchGuest(v);
         }
         private bool IsValidEmail(string email)
         {
@@ -82,15 +81,9 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         }
         public async Task<List<string>> GetDistinctGuestValues(string columnName)
         {
-            var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
+            var allowedColumns = new List<string> { "Gender", "Phone", "YearOfBirth" };
             if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
             return await _guestRepository.GetDistinctValues(columnName);
-        }
-        public async Task<DataTable> LoadGuestsByFilter(string columnName, string filterValue)
-        {
-            var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
-            if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
-            return await _guestRepository.GetGuestsFiltered(columnName, filterValue);
         }
         public async Task<DataTable> GetFilteredGuest(string searchTerm, string filterColumn, string filterValue)
         {
@@ -107,8 +100,8 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 string safeColumnName = "";
                 switch (filterColumn)
                 {
-                    case "Sex":
-                        safeColumnName = "Sex";
+                    case "Gender":
+                        safeColumnName = "Gender";
                         parameters.Add(new SqlParameter("@FilterValue", filterValue));
                         break;
                     case "PhoneCode":
