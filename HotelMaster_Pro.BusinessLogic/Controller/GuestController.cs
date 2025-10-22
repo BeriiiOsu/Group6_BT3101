@@ -4,6 +4,8 @@ using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -67,8 +69,6 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         }
         public async Task<DataTable> ValidateSearch(string v)
         {
-            //if (string.IsNullOrWhiteSpace(v) || v.Length < 3)
-            //    throw new SearchException("Search term must be at least 3 characters long.");
             return await _guestRepository.SearchGuest(v);
         }
         private bool IsValidEmail(string email)
@@ -78,10 +78,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 var addr = new System.Net.Mail.MailAddress(email);
                 return addr.Address == email;
             }
-            catch
-            {
-                return false;
-            }
+            catch { return false; }
         }
         public async Task<List<string>> GetDistinctGuestValues(string columnName)
         {
@@ -94,6 +91,43 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
             if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
             return await _guestRepository.GetGuestsFiltered(columnName, filterValue);
+        }
+        public async Task<DataTable> GetFilteredGuest(string searchTerm, string filterColumn, string filterValue)
+        {
+            var query = new StringBuilder("SELECT * FROM Guests");
+            var conditions = new List<string>();
+            var parameters = new List<SqlParameter>();
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                conditions.Add("(FirstName LIKE @Search OR LastName LIKE @Search OR Email LIKE @Search OR Phone LIKE @Search)");
+                parameters.Add(new SqlParameter("@Search", $"%{searchTerm}%"));
+            }
+            if (!string.IsNullOrWhiteSpace(filterColumn) && !string.IsNullOrWhiteSpace(filterValue))
+            {
+                string safeColumnName = "";
+                switch (filterColumn)
+                {
+                    case "Sex":
+                        safeColumnName = "Sex";
+                        parameters.Add(new SqlParameter("@FilterValue", filterValue));
+                        break;
+                    case "PhoneCode":
+                        safeColumnName = "PhoneCode";
+                        parameters.Add(new SqlParameter("@FilterValue", filterValue));
+                        break;
+                    case "YearOfBirth":
+                        conditions.Add("YEAR(DateOfBirth) = @FilterValue");
+                        parameters.Add(new SqlParameter("@FilterValue", Convert.ToInt32(filterValue)));
+                        break;
+                }
+                if (!string.IsNullOrEmpty(safeColumnName)) conditions.Add($"{safeColumnName} = @FilterValue"); 
+            }
+            if (conditions.Count > 0)
+            {
+                query.Append(" WHERE ");
+                query.Append(string.Join(" AND ", conditions));
+            }
+            return await _guestRepository.GetGuestsByCustomFilter(query.ToString(), parameters);
         }
     }
 }
