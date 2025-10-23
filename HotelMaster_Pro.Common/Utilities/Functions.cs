@@ -98,7 +98,7 @@ namespace HotelMaster_Pro.Common.Utilities
             if (dataGridView == null || dataGridView.ColumnCount == 0) return;
 
             foreach (DataGridViewColumn column in dataGridView.Columns)
-                if (column.Visible) column.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                if (column.Visible) column.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
 
             DataGridViewColumn lastVisibleColumn = null;
             for (int i = dataGridView.Columns.Count - 1; i >= 0; i--)
