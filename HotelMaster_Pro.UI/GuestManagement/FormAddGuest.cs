@@ -23,8 +23,16 @@ namespace HotelMaster_Pro.UI.GuestManagement
         private void FormAddGuest_Load(object sender, EventArgs e)
         {
             LoadGuestManagement();
-            if (selectedGuestId > 0 && GuestDataRow != null) DisplayGuestDetails(this.GuestDataRow);
-            else ClearForms();
+            if (selectedGuestId > 0 && GuestDataRow != null)
+            {
+                lblHeaderGuest.Text = "Edit Guest";
+                DisplayGuestDetails(this.GuestDataRow);
+            }
+            else
+            {
+                lblHeaderGuest.Text = "Add Guest";
+                ClearForms();
+            }
         }
         private void LoadGuestManagement()
         {
@@ -115,17 +123,20 @@ namespace HotelMaster_Pro.UI.GuestManagement
                 {
                     //success
                     MessageBox.Show("Guest saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Added guest '{guest.FirstName} {guest.LastName}' (ID: {selectedGuestId})");
                     this.Close();
                 }
                 else if (result == "Updated")
                 {
                     //updated
                     MessageBox.Show("Guest updated successfully!", "Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Updated guest '{guest.FirstName} {guest.LastName}' (ID: {selectedGuestId})");
                     this.Close();
                 }
                 else
                 {
                     MessageBox.Show(result, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    await Logs.LogErrorAsync($"Guest validation error: {result}");
                 }
             }
             catch (FirstnameException ex)

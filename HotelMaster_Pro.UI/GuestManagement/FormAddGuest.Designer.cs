@@ -29,8 +29,11 @@
         private void InitializeComponent()
         {
             this.kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
-            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
+            this.lblHeaderGuest = new Krypton.Toolkit.KryptonLabel();
             this.kryptonGroupBox1 = new Krypton.Toolkit.KryptonGroupBox();
+            this.lblEmergency = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel7 = new Krypton.Toolkit.KryptonLabel();
+            this.txtEmergency = new Krypton.Toolkit.KryptonTextBox();
             this.lblSex = new Krypton.Toolkit.KryptonLabel();
             this.kryptonlabel = new Krypton.Toolkit.KryptonLabel();
             this.lblPhone = new Krypton.Toolkit.KryptonLabel();
@@ -56,9 +59,6 @@
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSave = new Krypton.Toolkit.KryptonButton();
             this.btnCancel = new Krypton.Toolkit.KryptonButton();
-            this.lblEmergency = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel7 = new Krypton.Toolkit.KryptonLabel();
-            this.txtEmergency = new Krypton.Toolkit.KryptonTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).BeginInit();
@@ -75,7 +75,7 @@
             // 
             // kryptonPanel1
             // 
-            this.kryptonPanel1.Controls.Add(this.kryptonLabel1);
+            this.kryptonPanel1.Controls.Add(this.lblHeaderGuest);
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
@@ -83,15 +83,15 @@
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 1;
             // 
-            // kryptonLabel1
+            // lblHeaderGuest
             // 
-            this.kryptonLabel1.Location = new System.Drawing.Point(12, 12);
-            this.kryptonLabel1.Name = "kryptonLabel1";
-            this.kryptonLabel1.Size = new System.Drawing.Size(96, 23);
-            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel1.TabIndex = 0;
-            this.kryptonLabel1.Values.Text = "Add Guest";
+            this.lblHeaderGuest.Location = new System.Drawing.Point(12, 12);
+            this.lblHeaderGuest.Name = "lblHeaderGuest";
+            this.lblHeaderGuest.Size = new System.Drawing.Size(96, 23);
+            this.lblHeaderGuest.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
+            this.lblHeaderGuest.StateCommon.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHeaderGuest.TabIndex = 0;
+            this.lblHeaderGuest.Values.Text = "Add Guest";
             // 
             // kryptonGroupBox1
             // 
@@ -134,6 +134,54 @@
             this.kryptonGroupBox1.TabIndex = 2;
             this.kryptonGroupBox1.Values.Description = "* Required";
             this.kryptonGroupBox1.Values.Heading = "Who\'s checking in?";
+            // 
+            // lblEmergency
+            // 
+            this.lblEmergency.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblEmergency.Location = new System.Drawing.Point(386, 419);
+            this.lblEmergency.Name = "lblEmergency";
+            this.lblEmergency.Size = new System.Drawing.Size(59, 16);
+            this.lblEmergency.StateCommon.LongText.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmergency.StateCommon.ShortText.Color1 = System.Drawing.Color.Red;
+            this.lblEmergency.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmergency.StateCommon.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Far;
+            this.lblEmergency.TabIndex = 33;
+            this.lblEmergency.Values.Text = "Required!";
+            this.lblEmergency.Visible = false;
+            // 
+            // kryptonLabel7
+            // 
+            this.kryptonLabel7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.kryptonLabel7.Location = new System.Drawing.Point(19, 419);
+            this.kryptonLabel7.Name = "kryptonLabel7";
+            this.kryptonLabel7.Size = new System.Drawing.Size(110, 16);
+            this.kryptonLabel7.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonLabel7.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel7.TabIndex = 32;
+            this.kryptonLabel7.Values.Text = "Emergency Contact";
+            // 
+            // txtEmergency
+            // 
+            this.txtEmergency.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtEmergency.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtEmergency.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.txtEmergency.Location = new System.Drawing.Point(19, 441);
+            this.txtEmergency.MaxLength = 15;
+            this.txtEmergency.Name = "txtEmergency";
+            this.txtEmergency.Size = new System.Drawing.Size(426, 38);
+            this.txtEmergency.StateActive.Border.Color1 = System.Drawing.Color.Black;
+            this.txtEmergency.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
+            this.txtEmergency.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
+            this.txtEmergency.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.txtEmergency.StateCommon.Border.Rounding = 8F;
+            this.txtEmergency.StateCommon.Border.Width = 1;
+            this.txtEmergency.StateCommon.Content.Color1 = System.Drawing.Color.Black;
+            this.txtEmergency.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtEmergency.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
+            this.txtEmergency.TabIndex = 9;
+            this.txtEmergency.TextChanged += new System.EventHandler(this.txtEmergency_TextChanged);
             // 
             // lblSex
             // 
@@ -266,7 +314,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.txtAddress.StateCommon.Border.Rounding = 8F;
             this.txtAddress.StateCommon.Border.Width = 1;
-            this.txtAddress.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
+            this.txtAddress.StateCommon.Content.Color1 = System.Drawing.Color.Black;
             this.txtAddress.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtAddress.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
             this.txtAddress.TabIndex = 8;
@@ -341,7 +389,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.txtPhone.StateCommon.Border.Rounding = 8F;
             this.txtPhone.StateCommon.Border.Width = 1;
-            this.txtPhone.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
+            this.txtPhone.StateCommon.Content.Color1 = System.Drawing.Color.Black;
             this.txtPhone.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtPhone.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
             this.txtPhone.TabIndex = 6;
@@ -365,7 +413,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.txtEmail.StateCommon.Border.Rounding = 8F;
             this.txtEmail.StateCommon.Border.Width = 1;
-            this.txtEmail.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
+            this.txtEmail.StateCommon.Content.Color1 = System.Drawing.Color.Black;
             this.txtEmail.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtEmail.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
             this.txtEmail.TabIndex = 7;
@@ -400,7 +448,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.txtLastName.StateCommon.Border.Rounding = 8F;
             this.txtLastName.StateCommon.Border.Width = 1;
-            this.txtLastName.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
+            this.txtLastName.StateCommon.Content.Color1 = System.Drawing.Color.Black;
             this.txtLastName.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtLastName.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
             this.txtLastName.TabIndex = 3;
@@ -435,7 +483,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.txtFirstName.StateCommon.Border.Rounding = 8F;
             this.txtFirstName.StateCommon.Border.Width = 1;
-            this.txtFirstName.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
+            this.txtFirstName.StateCommon.Content.Color1 = System.Drawing.Color.Black;
             this.txtFirstName.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtFirstName.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
             this.txtFirstName.TabIndex = 0;
@@ -517,54 +565,6 @@
             this.btnCancel.Values.Text = "Cancel";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // lblEmergency
-            // 
-            this.lblEmergency.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblEmergency.Location = new System.Drawing.Point(386, 419);
-            this.lblEmergency.Name = "lblEmergency";
-            this.lblEmergency.Size = new System.Drawing.Size(59, 16);
-            this.lblEmergency.StateCommon.LongText.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmergency.StateCommon.ShortText.Color1 = System.Drawing.Color.Red;
-            this.lblEmergency.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmergency.StateCommon.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Far;
-            this.lblEmergency.TabIndex = 33;
-            this.lblEmergency.Values.Text = "Required!";
-            this.lblEmergency.Visible = false;
-            // 
-            // kryptonLabel7
-            // 
-            this.kryptonLabel7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel7.Location = new System.Drawing.Point(19, 419);
-            this.kryptonLabel7.Name = "kryptonLabel7";
-            this.kryptonLabel7.Size = new System.Drawing.Size(110, 16);
-            this.kryptonLabel7.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel7.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel7.TabIndex = 32;
-            this.kryptonLabel7.Values.Text = "Emergency Contact";
-            // 
-            // txtEmergency
-            // 
-            this.txtEmergency.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtEmergency.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmergency.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.txtEmergency.Location = new System.Drawing.Point(19, 441);
-            this.txtEmergency.MaxLength = 15;
-            this.txtEmergency.Name = "txtEmergency";
-            this.txtEmergency.Size = new System.Drawing.Size(426, 38);
-            this.txtEmergency.StateActive.Border.Color1 = System.Drawing.Color.Black;
-            this.txtEmergency.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.txtEmergency.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
-            this.txtEmergency.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.txtEmergency.StateCommon.Border.Rounding = 8F;
-            this.txtEmergency.StateCommon.Border.Width = 1;
-            this.txtEmergency.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
-            this.txtEmergency.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtEmergency.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.txtEmergency.TabIndex = 9;
-            this.txtEmergency.TextChanged += new System.EventHandler(this.txtEmergency_TextChanged);
-            // 
             // FormAddGuest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -605,7 +605,7 @@
         #endregion
 
         private Krypton.Toolkit.KryptonPanel kryptonPanel1;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel1;
+        private Krypton.Toolkit.KryptonLabel lblHeaderGuest;
         private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox1;
         private Krypton.Toolkit.KryptonLabel lblSex;
         private Krypton.Toolkit.KryptonLabel kryptonlabel;
