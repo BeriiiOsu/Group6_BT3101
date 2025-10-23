@@ -12,11 +12,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
         public async Task<DataTable> GetAllRooms()
         {
             var query = new StringBuilder();
-            query.Append("SELECT r.RoomID, r.RoomNumber, rt.RoomTypeName,\n");
-            query.Append("rt.PricePerNight, rt.MaxOccupancy, r.Status\n");
-            query.Append("FROM Rooms r\n");
-            query.Append("INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID\n");
-            query.Append("ORDER BY r.RoomNumber");
+            query.Append("SELECT * FROM vw_GetAllRoomDetails");
 
             using (var dbUtil = new DatabaseUtil()) 
             {
@@ -130,6 +126,26 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 };
 
                 return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
+            }
+        }
+
+        public async Task<DataTable> SearchRoomsAsync(string searchTxt)
+        {
+            using(var dbUtil = new DatabaseUtil())
+            {
+                var query = new StringBuilder();
+                query.Append("SELECT * FROM vw_GetAllRoomDetails ");
+
+                query.Append("WHERE RoomNumber LIKE @searchTerm ");
+                query.Append("   OR Status LIKE @searchTerm");
+
+                SqlParameter[] param = new SqlParameter[]
+                {
+                    new SqlParameter("@searchTerm", $"%{searchTxt}%")
+                };
+
+                await dbUtil.OpenConnectionAsync();
+                return await dbUtil.ExecuteQueryAsync(query.ToString(), param);
             }
         }
     }
