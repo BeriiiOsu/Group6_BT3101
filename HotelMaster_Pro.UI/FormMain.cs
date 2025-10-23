@@ -1,56 +1,30 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI
 {
-    public partial class FormDashboard : KryptonForm
+    public partial class FormMain : KryptonForm
     {
-        public FormDashboard()
+        private KryptonForm currentForm = null;
+        public FormMain()
         {
             InitializeComponent();
             footer.Values.Description = string.Empty;
             this.Resize += new EventHandler(FormDashboard_Resize);
-            refreshTimer.Interval = 120000;
-            refreshTimer.Tick += new EventHandler(RefreshTimer_Tick);
         }
-        private async void FormDashboard_Load(object sender, EventArgs e)
+        private void FormDashboard_Load(object sender, EventArgs e)
         {
+            tmp.Start();
+            refreshToolStripMenuItem.Visible = true;
             footer.Values.Description = $"Welcome, {SessionManager.CurrentUser.fullname}!";
             this.Text = $"HotelMaster Pro - Dashboard ({SessionManager.CurrentUser.role})";
-            await StartUp();
-        }
-        private async Task StartUp()
-        {
             SetUpPermissions();
-            await LoadDashboardStats();
-            refreshTimer.Start();
-            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Accessed main dashboard");
+            OpenChildForm(new FormDashboardStats());
         }
-        private async Task LoadDashboardStats()
-        {
-            using (var dbUtil = new DatabaseUtil())
-            {
-                await dbUtil.OpenConnectionAsync();
-
-                var queryGuest = new StringBuilder();
-                queryGuest.Append("SELECT COUNT(*) FROM Guests");
-                object totalGuests = await dbUtil.ExecuteScalarAsync(queryGuest.ToString());
-                lblTotalGuest.Text = totalGuests.ToString() ?? "0";
-            }
-        }
-        private async void refreshTimer_Tick(object sender, EventArgs e)
-        {
-            try
-            {
-                refreshTimer.Stop();
-                await LoadDashboardStats();
-            }
-            finally { refreshTimer.Start(); }
-        }
+        
         private void SetUpPermissions()
         {
             btnGuestManagement.Enabled = SessionManager.HasPermission("ManageGuests");
@@ -59,6 +33,7 @@ namespace HotelMaster_Pro.UI
             btnInAndOut.Enabled = SessionManager.HasPermission("CheckInOut");
             btnBilling.Enabled = SessionManager.HasPermission("ViewBilling");
             btnServices.Enabled = SessionManager.HasPermission("AddServices");
+            archiveToolStripMenuItem.Enabled = SessionManager.HasPermission("ViewArchives");
 
             btnGuestManagement.Visible = SessionManager.HasPermission("ManageGuests");
             btnRoomManagement.Visible = SessionManager.HasPermission("ManageRooms");
@@ -66,25 +41,34 @@ namespace HotelMaster_Pro.UI
             btnInAndOut.Visible = SessionManager.HasPermission("CheckInOut");
             btnBilling.Visible = SessionManager.HasPermission("ViewBilling");
             btnServices.Visible = SessionManager.HasPermission("AddServices");
+            archiveToolStripMenuItem.Visible = SessionManager.HasPermission("ViewArchives");
         }
         private void FormDashboard_Resize(object sender, EventArgs e) { if (this.WindowState != FormWindowState.Maximized) this.WindowState = FormWindowState.Maximized; }
+
+        private void OpenChildForm(KryptonForm childForm)
+        {
+            if (currentForm != null) currentForm.Close();
+
+            refreshToolStripMenuItem.Visible = !(currentForm is FormDashboardStats);
+            
+            currentForm = childForm;
+            childForm.TopLevel = false;
+            childForm.FormBorderStyle = FormBorderStyle.None;
+            childForm.Dock = DockStyle.Fill;
+            this.panelMain.Controls.Add(childForm);
+            this.panelMain.Tag = childForm;
+            childForm.BringToFront();
+            childForm.Show();
+        }
+
 
         #region Timers
         private void tmp_Tick(object sender, EventArgs e)
         {
-            refreshTimer.Stop();
+            tmp.Stop();
             footer.Values.Heading = $"{DateTime.Now:dddd, dd MMMM yyyy, hh:mm:ss tt}";
             this.TextExtra = $"Session: {SessionManager.GetSessionDuration()}";
-            refreshTimer.Start();
-        }
-        private async void RefreshTimer_Tick(object sender, EventArgs e)
-        {
-            try
-            {
-                refreshTimer.Stop();
-                await LoadDashboardStats();
-            }
-            finally { refreshTimer.Start(); }
+            tmp.Start();
         }
         #endregion
 
@@ -108,32 +92,41 @@ namespace HotelMaster_Pro.UI
             }
 
         }
-        private async void refreshToolStripMenuItem_Click(object sender, EventArgs e) { await LoadDashboardStats(); }
+        private async void refreshToolStripMenuItem_Click(object sender, EventArgs e) 
+        { 
+            FormDashboardStats dashboard = new FormDashboardStats();
+            await dashboard.LoadDashboardStats();
+        }
+
+        private void archiveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
         #endregion
 
         #region Open Forms Methods
-        private async Task OpenGuestManagementForm()
+        private void OpenGuestManagementForm() 
         {
-            using (FormGuestManagement guestManagement = new FormGuestManagement())
-            {
-                guestManagement.ShowDialog();
-                await LoadDashboardStats();
-            }
+            btnGuestManagement.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormGuestManagement());
+            this.Cursor = Cursors.Default;
+            btnGuestManagement.Enabled = true;
         }
-        private async Task OpenRoomManagementForm()
-        {
-            using (FormRoomManagement roomManagement = new FormRoomManagement())
-            {
-                roomManagement.ShowDialog();
-                await LoadDashboardStats();
-            }
+        private void OpenRoomManagementForm() 
+        {  
+            btnRoomManagement.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormRoomManagement()); 
+            this.Cursor = Cursors.Default;
+            btnRoomManagement.Enabled = true;
         }
         private async Task OpenReservationForm()
         {
             using (FormReservation reservation = new FormReservation())
             {
                 reservation.ShowDialog();
-                await LoadDashboardStats();
+                //await LoadDashboardStats();
             }
         }
         private async Task OpenCheckInAndOutForm()
@@ -141,7 +134,7 @@ namespace HotelMaster_Pro.UI
             using (FormCheckInOut checkInAndOut = new FormCheckInOut())
             {
                 checkInAndOut.ShowDialog();
-                await LoadDashboardStats();
+                //await LoadDashboardStats();
             }
         }
         private async Task OpenBillingForm()
@@ -149,7 +142,7 @@ namespace HotelMaster_Pro.UI
             using (FormBillingPayments billing = new FormBillingPayments())
             {
                 billing.ShowDialog();
-                await LoadDashboardStats();
+                //await LoadDashboardStats();
             }
         }
         private async Task OpenServicesForm()
@@ -157,19 +150,23 @@ namespace HotelMaster_Pro.UI
             using (FormServices services = new FormServices())
             {
                 services.ShowDialog();
-                await LoadDashboardStats();
+               // await LoadDashboardStats();
             }
         }
         #endregion
 
         #region Button Click Events
-        private async void btnGuestManagement_Click(object sender, EventArgs e)
+        private void btnDashboard_Click(object sender, EventArgs e)
         {
-            await OpenGuestManagementForm();
+            OpenChildForm(new FormDashboardStats());
         }
-        private async void btnRoomManagement_Click(object sender, EventArgs e)
+        private void btnGuestManagement_Click(object sender, EventArgs e)
         {
-            await OpenRoomManagementForm();
+            OpenGuestManagementForm();
+        }
+        private void btnRoomManagement_Click(object sender, EventArgs e)
+        {
+            OpenRoomManagementForm();
         }
 
         private async void btnReservation_Click(object sender, EventArgs e)
@@ -191,7 +188,7 @@ namespace HotelMaster_Pro.UI
         {
             await OpenServicesForm();
         }
-
+        
         #endregion
 
         protected override void WndProc(ref Message m)

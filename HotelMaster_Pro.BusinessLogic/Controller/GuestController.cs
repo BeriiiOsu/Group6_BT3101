@@ -4,6 +4,8 @@ using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -46,8 +48,8 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (guest.DateOfBirth.Value > DateTime.Today.AddYears(-18))
                 throw new DateOfBirthException("Guest must be at least 18 years old.");
 
-            if (string.IsNullOrWhiteSpace(guest.Sex))
-                throw new GenderException("Sex must not be empty!");
+            if (string.IsNullOrWhiteSpace(guest.Gender))
+                throw new GenderException("Gender must not be empty!");
 
             if (string.IsNullOrWhiteSpace(guest.Address))
                 throw new AddressException("Address is required.");
@@ -61,15 +63,12 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (string.IsNullOrWhiteSpace(guest.Phone))
                 throw new PhoneNumberException("Phone number is required!");
 
-            if (string.IsNullOrWhiteSpace(guest.PhoneCode))
-                throw new PhoneNumberException("Phone country/region is required!");
+            if (guest.Phone.Length <= 10)
+                throw new PhoneNumberException("Phone number must be atleast 10 digits!");
+
+            if (string.IsNullOrWhiteSpace(guest.EmergencyContact))
+                throw new EmergencyException("Emergency contact is required.");
             return await _guestRepository.SaveGuest(guest);
-        }
-        public async Task<DataTable> ValidateSearch(string v)
-        {
-            //if (string.IsNullOrWhiteSpace(v) || v.Length < 3)
-            //    throw new SearchException("Search term must be at least 3 characters long.");
-            return await _guestRepository.SearchGuest(v);
         }
         private bool IsValidEmail(string email)
         {
@@ -78,22 +77,50 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 var addr = new System.Net.Mail.MailAddress(email);
                 return addr.Address == email;
             }
-            catch
-            {
-                return false;
-            }
+            catch { return false; }
         }
         public async Task<List<string>> GetDistinctGuestValues(string columnName)
         {
-            var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
+            var allowedColumns = new List<string> { "Gender", "Phone", "YearOfBirth" };
             if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
             return await _guestRepository.GetDistinctValues(columnName);
         }
-        public async Task<DataTable> LoadGuestsByFilter(string columnName, string filterValue)
+        public async Task<DataTable> GetFilteredGuest(string searchTerm, string filterColumn, string filterValue)
         {
-            var allowedColumns = new List<string> { "Sex", "PhoneCode", "YearOfBirth" };
-            if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
-            return await _guestRepository.GetGuestsFiltered(columnName, filterValue);
+            var query = new StringBuilder("SELECT * FROM Guests");
+            var conditions = new List<string>();
+            var parameters = new List<SqlParameter>();
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                conditions.Add("(FirstName LIKE @Search OR LastName LIKE @Search OR Email LIKE @Search OR Phone LIKE @Search)");
+                parameters.Add(new SqlParameter("@Search", $"%{searchTerm}%"));
+            }
+            if (!string.IsNullOrWhiteSpace(filterColumn) && !string.IsNullOrWhiteSpace(filterValue))
+            {
+                string safeColumnName = "";
+                switch (filterColumn)
+                {
+                    case "Gender":
+                        safeColumnName = "Gender";
+                        parameters.Add(new SqlParameter("@FilterValue", filterValue));
+                        break;
+                    case "PhoneCode":
+                        safeColumnName = "PhoneCode";
+                        parameters.Add(new SqlParameter("@FilterValue", filterValue));
+                        break;
+                    case "YearOfBirth":
+                        conditions.Add("YEAR(DateOfBirth) = @FilterValue");
+                        parameters.Add(new SqlParameter("@FilterValue", Convert.ToInt32(filterValue)));
+                        break;
+                }
+                if (!string.IsNullOrEmpty(safeColumnName)) conditions.Add($"{safeColumnName} = @FilterValue"); 
+            }
+            if (conditions.Count > 0)
+            {
+                query.Append(" WHERE ");
+                query.Append(string.Join(" AND ", conditions));
+            }
+            return await _guestRepository.GetGuestsByCustomFilter(query.ToString(), parameters);
         }
     }
 }

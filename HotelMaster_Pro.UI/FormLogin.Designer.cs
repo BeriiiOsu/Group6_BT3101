@@ -37,11 +37,13 @@
             this.btnCancel = new Krypton.Toolkit.KryptonButton();
             this.lblInvalidUsername = new Krypton.Toolkit.KryptonLabel();
             this.lblInvalidPassword = new Krypton.Toolkit.KryptonLabel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // lblUsernameEmail
             // 
-            this.lblUsernameEmail.Location = new System.Drawing.Point(58, 40);
+            this.lblUsernameEmail.Location = new System.Drawing.Point(50, 213);
             this.lblUsernameEmail.Name = "lblUsernameEmail";
             this.lblUsernameEmail.Size = new System.Drawing.Size(75, 21);
             this.lblUsernameEmail.StateCommon.ShortText.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(124)))), ((int)(((byte)(140)))));
@@ -53,7 +55,7 @@
             // 
             this.txtUsername.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtUsername.Location = new System.Drawing.Point(58, 65);
+            this.txtUsername.Location = new System.Drawing.Point(50, 238);
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(316, 38);
             this.txtUsername.StateActive.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(204)))));
@@ -72,7 +74,7 @@
             // 
             // lblPassword
             // 
-            this.lblPassword.Location = new System.Drawing.Point(58, 110);
+            this.lblPassword.Location = new System.Drawing.Point(50, 283);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(72, 21);
             this.lblPassword.StateCommon.ShortText.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(124)))), ((int)(((byte)(140)))));
@@ -84,7 +86,7 @@
             // 
             this.txtPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPassword.Location = new System.Drawing.Point(58, 135);
+            this.txtPassword.Location = new System.Drawing.Point(50, 308);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(316, 38);
             this.txtPassword.StateActive.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(204)))));
@@ -103,7 +105,7 @@
             // 
             // chkShowPassword
             // 
-            this.chkShowPassword.Location = new System.Drawing.Point(58, 179);
+            this.chkShowPassword.Location = new System.Drawing.Point(50, 352);
             this.chkShowPassword.Name = "chkShowPassword";
             this.chkShowPassword.Size = new System.Drawing.Size(108, 20);
             this.chkShowPassword.StateCommon.ShortText.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(107)))), ((int)(((byte)(124)))), ((int)(((byte)(140)))));
@@ -114,8 +116,8 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLogin.Location = new System.Drawing.Point(192, 186);
+            this.btnLogin.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnLogin.Location = new System.Drawing.Point(184, 386);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(204)))));
             this.btnLogin.Size = new System.Drawing.Size(88, 35);
@@ -137,8 +139,8 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCancel.Location = new System.Drawing.Point(286, 186);
+            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnCancel.Location = new System.Drawing.Point(278, 386);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(88, 35);
             this.btnCancel.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
@@ -161,7 +163,7 @@
             // lblInvalidUsername
             // 
             this.lblInvalidUsername.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblInvalidUsername.Location = new System.Drawing.Point(254, 40);
+            this.lblInvalidUsername.Location = new System.Drawing.Point(246, 213);
             this.lblInvalidUsername.Name = "lblInvalidUsername";
             this.lblInvalidUsername.Size = new System.Drawing.Size(120, 19);
             this.lblInvalidUsername.StateCommon.ShortText.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(48)))), ((int)(((byte)(37)))));
@@ -173,7 +175,7 @@
             // lblInvalidPassword
             // 
             this.lblInvalidPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblInvalidPassword.Location = new System.Drawing.Point(255, 110);
+            this.lblInvalidPassword.Location = new System.Drawing.Point(247, 283);
             this.lblInvalidPassword.Name = "lblInvalidPassword";
             this.lblInvalidPassword.Size = new System.Drawing.Size(117, 19);
             this.lblInvalidPassword.StateCommon.ShortText.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(48)))), ((int)(((byte)(37)))));
@@ -182,14 +184,26 @@
             this.lblInvalidPassword.Values.Text = "Password is required!";
             this.lblInvalidPassword.Visible = false;
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::HotelMaster_Pro.UI.Properties.Resources.hotelicon;
+            this.pictureBox1.Location = new System.Drawing.Point(121, 15);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(172, 172);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 9;
+            this.pictureBox1.TabStop = false;
+            // 
             // FormLogin
             // 
             this.AcceptButton = this.btnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(418, 279);
+            this.ClientSize = new System.Drawing.Size(416, 433);
             this.ControlBox = false;
+            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.lblInvalidPassword);
             this.Controls.Add(this.lblInvalidUsername);
             this.Controls.Add(this.lblUsernameEmail);
@@ -211,8 +225,8 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.StateCommon.Border.Rounding = 12F;
-            this.Text = "Login";
             this.Load += new System.EventHandler(this.LoginForm_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -229,6 +243,7 @@
         private Krypton.Toolkit.KryptonButton btnCancel;
         private Krypton.Toolkit.KryptonLabel lblInvalidUsername;
         private Krypton.Toolkit.KryptonLabel lblInvalidPassword;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 

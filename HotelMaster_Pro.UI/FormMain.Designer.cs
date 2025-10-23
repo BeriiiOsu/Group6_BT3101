@@ -1,6 +1,6 @@
 ﻿namespace HotelMaster_Pro.UI
 {
-    partial class FormDashboard
+    partial class FormMain
     {
         /// <summary>
         /// Required designer variable.
@@ -29,10 +29,11 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDashboard));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             this.footer = new Krypton.Toolkit.KryptonHeader();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.archiveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.refreshToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -40,56 +41,30 @@
             this.kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.btnDashboard = new Krypton.Toolkit.KryptonButton();
             this.btnGuestManagement = new Krypton.Toolkit.KryptonButton();
             this.btnRoomManagement = new Krypton.Toolkit.KryptonButton();
             this.btnReservation = new Krypton.Toolkit.KryptonButton();
             this.btnInAndOut = new Krypton.Toolkit.KryptonButton();
             this.btnBilling = new Krypton.Toolkit.KryptonButton();
             this.btnServices = new Krypton.Toolkit.KryptonButton();
-            this.kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
-            this.kryptonGroupBox1 = new Krypton.Toolkit.KryptonGroupBox();
-            this.kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
-            this.kryptonLabel9 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonMonthCalendar2 = new Krypton.Toolkit.KryptonMonthCalendar();
-            this.kryptonLabel7 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel8 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel6 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
-            this.lblTotalGuest = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonGroupBox4 = new Krypton.Toolkit.KryptonGroupBox();
-            this.kryptonDataGridView4 = new Krypton.Toolkit.KryptonDataGridView();
-            this.refreshTimer = new System.Windows.Forms.Timer(this.components);
             this.tmp = new System.Windows.Forms.Timer(this.components);
+            this.panelMain = new Krypton.Toolkit.KryptonPanel();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
-            this.kryptonPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1.Panel)).BeginInit();
-            this.kryptonGroupBox1.Panel.SuspendLayout();
-            this.kryptonGroupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4.Panel)).BeginInit();
-            this.kryptonGroupBox4.Panel.SuspendLayout();
-            this.kryptonGroupBox4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelMain)).BeginInit();
             this.SuspendLayout();
             // 
             // footer
             // 
             this.footer.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.footer.Location = new System.Drawing.Point(0, 670);
+            this.footer.Location = new System.Drawing.Point(0, 727);
             this.footer.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.footer.Name = "footer";
-            this.footer.Size = new System.Drawing.Size(1497, 31);
+            this.footer.Size = new System.Drawing.Size(1515, 31);
             this.footer.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.footer.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.footer.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
@@ -106,7 +81,8 @@
             this.fileToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1497, 24);
+            this.menuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
+            this.menuStrip1.Size = new System.Drawing.Size(1515, 24);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -115,15 +91,23 @@
             this.fileToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.fileToolStripMenuItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.archiveToolStripMenuItem,
             this.refreshToolStripMenuItem,
             this.toolStripSeparator1,
             this.logoutToolStripMenuItem,
             this.exitToolStripMenuItem});
             this.fileToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.fileToolStripMenuItem.ForeColor = System.Drawing.Color.Black;
+            this.fileToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
-            this.fileToolStripMenuItem.Size = new System.Drawing.Size(38, 20);
-            this.fileToolStripMenuItem.Text = "&File";
+            this.fileToolStripMenuItem.Size = new System.Drawing.Size(51, 20);
+            this.fileToolStripMenuItem.Text = "&Menu";
+            // 
+            // archiveToolStripMenuItem
+            // 
+            this.archiveToolStripMenuItem.Name = "archiveToolStripMenuItem";
+            this.archiveToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.archiveToolStripMenuItem.Text = "Archive";
+            this.archiveToolStripMenuItem.Click += new System.EventHandler(this.archiveToolStripMenuItem_Click);
             // 
             // refreshToolStripMenuItem
             // 
@@ -160,7 +144,7 @@
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 24);
             this.kryptonPanel1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(215, 646);
+            this.kryptonPanel1.Size = new System.Drawing.Size(215, 703);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.kryptonPanel1.TabIndex = 2;
             // 
@@ -168,6 +152,7 @@
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
             this.flowLayoutPanel1.Controls.Add(this.pictureBox1);
+            this.flowLayoutPanel1.Controls.Add(this.btnDashboard);
             this.flowLayoutPanel1.Controls.Add(this.btnGuestManagement);
             this.flowLayoutPanel1.Controls.Add(this.btnRoomManagement);
             this.flowLayoutPanel1.Controls.Add(this.btnReservation);
@@ -180,7 +165,7 @@
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(25);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(215, 646);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(215, 703);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // pictureBox1
@@ -195,10 +180,39 @@
             this.pictureBox1.TabIndex = 6;
             this.pictureBox1.TabStop = false;
             // 
+            // btnDashboard
+            // 
+            this.btnDashboard.Location = new System.Drawing.Point(27, 179);
+            this.btnDashboard.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnDashboard.Name = "btnDashboard";
+            this.btnDashboard.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.btnDashboard.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnDashboard.Size = new System.Drawing.Size(155, 52);
+            this.btnDashboard.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.btnDashboard.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnDashboard.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnDashboard.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.btnDashboard.StateCommon.Border.Rounding = 20F;
+            this.btnDashboard.StateCommon.Border.Width = 1;
+            this.btnDashboard.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnDashboard.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDashboard.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
+            this.btnDashboard.StatePressed.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
+            this.btnDashboard.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnDashboard.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
+            this.btnDashboard.StateTracking.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
+            this.btnDashboard.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnDashboard.TabIndex = 7;
+            this.btnDashboard.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnDashboard.Values.Text = "Dashboard";
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
+            // 
             // btnGuestManagement
             // 
-            this.btnGuestManagement.Location = new System.Drawing.Point(27, 179);
-            this.btnGuestManagement.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.btnGuestManagement.Location = new System.Drawing.Point(27, 249);
+            this.btnGuestManagement.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnGuestManagement.Name = "btnGuestManagement";
             this.btnGuestManagement.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.btnGuestManagement.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
@@ -226,7 +240,7 @@
             // 
             // btnRoomManagement
             // 
-            this.btnRoomManagement.Location = new System.Drawing.Point(27, 249);
+            this.btnRoomManagement.Location = new System.Drawing.Point(27, 319);
             this.btnRoomManagement.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnRoomManagement.Name = "btnRoomManagement";
             this.btnRoomManagement.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -255,7 +269,7 @@
             // 
             // btnReservation
             // 
-            this.btnReservation.Location = new System.Drawing.Point(27, 319);
+            this.btnReservation.Location = new System.Drawing.Point(27, 389);
             this.btnReservation.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnReservation.Name = "btnReservation";
             this.btnReservation.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -284,7 +298,7 @@
             // 
             // btnInAndOut
             // 
-            this.btnInAndOut.Location = new System.Drawing.Point(27, 389);
+            this.btnInAndOut.Location = new System.Drawing.Point(27, 459);
             this.btnInAndOut.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnInAndOut.Name = "btnInAndOut";
             this.btnInAndOut.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -313,7 +327,7 @@
             // 
             // btnBilling
             // 
-            this.btnBilling.Location = new System.Drawing.Point(27, 459);
+            this.btnBilling.Location = new System.Drawing.Point(27, 529);
             this.btnBilling.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnBilling.Name = "btnBilling";
             this.btnBilling.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -342,7 +356,7 @@
             // 
             // btnServices
             // 
-            this.btnServices.Location = new System.Drawing.Point(27, 529);
+            this.btnServices.Location = new System.Drawing.Point(27, 599);
             this.btnServices.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnServices.Name = "btnServices";
             this.btnServices.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -369,221 +383,27 @@
             this.btnServices.Values.Text = "Services";
             this.btnServices.Click += new System.EventHandler(this.btnServices_Click);
             // 
-            // kryptonPanel2
-            // 
-            this.kryptonPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonPanel2.Controls.Add(this.kryptonGroupBox1);
-            this.kryptonPanel2.Controls.Add(this.kryptonGroupBox4);
-            this.kryptonPanel2.Location = new System.Drawing.Point(222, 28);
-            this.kryptonPanel2.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.kryptonPanel2.Name = "kryptonPanel2";
-            this.kryptonPanel2.Size = new System.Drawing.Size(1252, 642);
-            this.kryptonPanel2.StateCommon.Color1 = System.Drawing.Color.Transparent;
-            this.kryptonPanel2.TabIndex = 3;
-            // 
-            // kryptonGroupBox1
-            // 
-            this.kryptonGroupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonGroupBox1.Location = new System.Drawing.Point(5, 3);
-            this.kryptonGroupBox1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            // 
-            // kryptonGroupBox1.Panel
-            // 
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonDataGridView1);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel9);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel2);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonMonthCalendar2);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel7);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel8);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel5);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel6);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel3);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel4);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.lblTotalGuest);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel1);
-            this.kryptonGroupBox1.Size = new System.Drawing.Size(1237, 261);
-            this.kryptonGroupBox1.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
-            this.kryptonGroupBox1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox1.StateCommon.Border.Rounding = 12F;
-            this.kryptonGroupBox1.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox1.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonGroupBox1.TabIndex = 9;
-            this.kryptonGroupBox1.Values.Heading = "Dashboard Statistics";
-            // 
-            // kryptonDataGridView1
-            // 
-            this.kryptonDataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.kryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.kryptonDataGridView1.Location = new System.Drawing.Point(478, 41);
-            this.kryptonDataGridView1.Name = "kryptonDataGridView1";
-            this.kryptonDataGridView1.Size = new System.Drawing.Size(427, 182);
-            this.kryptonDataGridView1.TabIndex = 14;
-            // 
-            // kryptonLabel9
-            // 
-            this.kryptonLabel9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel9.Location = new System.Drawing.Point(936, 13);
-            this.kryptonLabel9.Name = "kryptonLabel9";
-            this.kryptonLabel9.Size = new System.Drawing.Size(153, 22);
-            this.kryptonLabel9.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel9.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel9.TabIndex = 13;
-            this.kryptonLabel9.Values.Text = "Occupied Rooms:";
-            // 
-            // kryptonLabel2
-            // 
-            this.kryptonLabel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel2.Location = new System.Drawing.Point(478, 13);
-            this.kryptonLabel2.Name = "kryptonLabel2";
-            this.kryptonLabel2.Size = new System.Drawing.Size(150, 22);
-            this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel2.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel2.TabIndex = 12;
-            this.kryptonLabel2.Values.Text = "Available Rooms:";
-            // 
-            // kryptonMonthCalendar2
-            // 
-            this.kryptonMonthCalendar2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonMonthCalendar2.Location = new System.Drawing.Point(936, 41);
-            this.kryptonMonthCalendar2.Name = "kryptonMonthCalendar2";
-            this.kryptonMonthCalendar2.Size = new System.Drawing.Size(230, 182);
-            this.kryptonMonthCalendar2.TabIndex = 11;
-            // 
-            // kryptonLabel7
-            // 
-            this.kryptonLabel7.Location = new System.Drawing.Point(193, 49);
-            this.kryptonLabel7.Name = "kryptonLabel7";
-            this.kryptonLabel7.Size = new System.Drawing.Size(21, 22);
-            this.kryptonLabel7.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.kryptonLabel7.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel7.TabIndex = 7;
-            this.kryptonLabel7.Values.Text = "0";
-            // 
-            // kryptonLabel8
-            // 
-            this.kryptonLabel8.Location = new System.Drawing.Point(184, 21);
-            this.kryptonLabel8.Name = "kryptonLabel8";
-            this.kryptonLabel8.Size = new System.Drawing.Size(190, 22);
-            this.kryptonLabel8.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel8.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel8.TabIndex = 6;
-            this.kryptonLabel8.Values.Text = "Pending Reservations:";
-            // 
-            // kryptonLabel5
-            // 
-            this.kryptonLabel5.Location = new System.Drawing.Point(193, 161);
-            this.kryptonLabel5.Name = "kryptonLabel5";
-            this.kryptonLabel5.Size = new System.Drawing.Size(21, 22);
-            this.kryptonLabel5.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.kryptonLabel5.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel5.TabIndex = 5;
-            this.kryptonLabel5.Values.Text = "0";
-            // 
-            // kryptonLabel6
-            // 
-            this.kryptonLabel6.Location = new System.Drawing.Point(184, 133);
-            this.kryptonLabel6.Name = "kryptonLabel6";
-            this.kryptonLabel6.Size = new System.Drawing.Size(173, 22);
-            this.kryptonLabel6.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel6.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel6.TabIndex = 4;
-            this.kryptonLabel6.Values.Text = "Today\'s Check-outs:";
-            // 
-            // kryptonLabel3
-            // 
-            this.kryptonLabel3.Location = new System.Drawing.Point(25, 161);
-            this.kryptonLabel3.Name = "kryptonLabel3";
-            this.kryptonLabel3.Size = new System.Drawing.Size(21, 22);
-            this.kryptonLabel3.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.kryptonLabel3.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel3.TabIndex = 3;
-            this.kryptonLabel3.Values.Text = "0";
-            // 
-            // kryptonLabel4
-            // 
-            this.kryptonLabel4.Location = new System.Drawing.Point(16, 133);
-            this.kryptonLabel4.Name = "kryptonLabel4";
-            this.kryptonLabel4.Size = new System.Drawing.Size(162, 22);
-            this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel4.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel4.TabIndex = 2;
-            this.kryptonLabel4.Values.Text = "Today\'s Check-ins:";
-            // 
-            // lblTotalGuest
-            // 
-            this.lblTotalGuest.Location = new System.Drawing.Point(25, 49);
-            this.lblTotalGuest.Name = "lblTotalGuest";
-            this.lblTotalGuest.Size = new System.Drawing.Size(21, 22);
-            this.lblTotalGuest.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.lblTotalGuest.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalGuest.TabIndex = 1;
-            this.lblTotalGuest.Values.Text = "0";
-            // 
-            // kryptonLabel1
-            // 
-            this.kryptonLabel1.Location = new System.Drawing.Point(16, 21);
-            this.kryptonLabel1.Name = "kryptonLabel1";
-            this.kryptonLabel1.Size = new System.Drawing.Size(128, 22);
-            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel1.TabIndex = 0;
-            this.kryptonLabel1.Values.Text = "Total Guest(s):";
-            // 
-            // kryptonGroupBox4
-            // 
-            this.kryptonGroupBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonGroupBox4.Location = new System.Drawing.Point(5, 270);
-            this.kryptonGroupBox4.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            // 
-            // kryptonGroupBox4.Panel
-            // 
-            this.kryptonGroupBox4.Panel.Controls.Add(this.kryptonDataGridView4);
-            this.kryptonGroupBox4.Size = new System.Drawing.Size(1242, 366);
-            this.kryptonGroupBox4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
-            this.kryptonGroupBox4.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox4.StateCommon.Border.Rounding = 12F;
-            this.kryptonGroupBox4.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox4.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonGroupBox4.TabIndex = 8;
-            this.kryptonGroupBox4.Values.Heading = "Recent Reservation";
-            // 
-            // kryptonDataGridView4
-            // 
-            this.kryptonDataGridView4.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.kryptonDataGridView4.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.kryptonDataGridView4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.kryptonDataGridView4.Location = new System.Drawing.Point(0, 0);
-            this.kryptonDataGridView4.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.kryptonDataGridView4.Name = "kryptonDataGridView4";
-            this.kryptonDataGridView4.Size = new System.Drawing.Size(1232, 341);
-            this.kryptonDataGridView4.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
-            this.kryptonDataGridView4.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
-            this.kryptonDataGridView4.TabIndex = 0;
-            // 
-            // refreshTimer
-            // 
-            this.refreshTimer.Enabled = true;
-            this.refreshTimer.Interval = 120000;
-            this.refreshTimer.Tick += new System.EventHandler(this.refreshTimer_Tick);
-            // 
             // tmp
             // 
             this.tmp.Tick += new System.EventHandler(this.tmp_Tick);
             // 
-            // FormDashboard
+            // panelMain
+            // 
+            this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelMain.Location = new System.Drawing.Point(215, 24);
+            this.panelMain.Name = "panelMain";
+            this.panelMain.Size = new System.Drawing.Size(1300, 703);
+            this.panelMain.StateCommon.Color1 = System.Drawing.Color.Transparent;
+            this.panelMain.TabIndex = 3;
+            // 
+            // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1497, 701);
+            this.ClientSize = new System.Drawing.Size(1515, 758);
             this.CloseBox = false;
-            this.Controls.Add(this.kryptonPanel2);
+            this.Controls.Add(this.panelMain);
             this.Controls.Add(this.kryptonPanel1);
             this.Controls.Add(this.footer);
             this.Controls.Add(this.menuStrip1);
@@ -594,7 +414,7 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(1353, 623);
-            this.Name = "FormDashboard";
+            this.Name = "FormMain";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
@@ -616,19 +436,7 @@
             this.kryptonPanel1.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).EndInit();
-            this.kryptonPanel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1.Panel)).EndInit();
-            this.kryptonGroupBox1.Panel.ResumeLayout(false);
-            this.kryptonGroupBox1.Panel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).EndInit();
-            this.kryptonGroupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4.Panel)).EndInit();
-            this.kryptonGroupBox4.Panel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox4)).EndInit();
-            this.kryptonGroupBox4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonDataGridView4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelMain)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -651,24 +459,10 @@
         private Krypton.Toolkit.KryptonButton btnBilling;
         private Krypton.Toolkit.KryptonButton btnServices;
         private Krypton.Toolkit.KryptonButton btnGuestManagement;
-        private Krypton.Toolkit.KryptonPanel kryptonPanel2;
-        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox1;
-        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox4;
-        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView4;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel3;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel4;
-        private Krypton.Toolkit.KryptonLabel lblTotalGuest;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel1;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel7;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel8;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel5;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel6;
-        private Krypton.Toolkit.KryptonMonthCalendar kryptonMonthCalendar2;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel9;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel2;
-        private System.Windows.Forms.Timer refreshTimer;
-        private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
         private System.Windows.Forms.Timer tmp;
+        private System.Windows.Forms.ToolStripMenuItem archiveToolStripMenuItem;
+        private Krypton.Toolkit.KryptonPanel panelMain;
+        private Krypton.Toolkit.KryptonButton btnDashboard;
     }
 }

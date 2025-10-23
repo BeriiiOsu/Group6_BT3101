@@ -66,5 +66,12 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new Exception("Error saving room details.", ex);
             }
         }
+
+        public async Task<DataTable> SearchRooms(string searchTxt)
+        {
+            _roomRepository = new RoomRepository();
+            return await _roomRepository.SearchRoomsAsync(searchTxt);
+            
+        }
     }
 }

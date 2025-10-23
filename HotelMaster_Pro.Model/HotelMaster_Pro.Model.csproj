@@ -50,7 +50,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BillingModel.cs" />
-    <Compile Include="Constants\CountryData.cs" />
     <Compile Include="CountryInfoModel.cs" />
     <Compile Include="GuestModel.cs" />
     <Compile Include="PaymentModel.cs" />

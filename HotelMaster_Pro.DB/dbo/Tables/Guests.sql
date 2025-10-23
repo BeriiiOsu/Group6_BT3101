@@ -2,12 +2,11 @@
 (
 	GuestID INT IDENTITY(1,1) PRIMARY KEY,
     FirstName VARCHAR(50) NOT NULL,
-	MiddleName VARCHAR(50),
     LastName VARCHAR(50) NOT NULL,
-    DateOfBirth DATE,
-    Sex CHAR(10) CHECK (Sex IN ('Male', 'Female')),
-	[Address] VARCHAR(100),
-    Email VARCHAR(50),
-	PhoneCode VARCHAR(50),
-    Phone VARCHAR(50)
+    DateOfBirth DATE NOT NULL,
+    Gender CHAR(10) CHECK (Gender IN ('M', 'F')) NOT NULL,
+    Phone VARCHAR(15) NOT NULL UNIQUE,
+    Email VARCHAR(50) NOT NULL UNIQUE,
+	[Address] VARCHAR(100) NOT NULL,
+	EmergencyContact VARCHAR(50)
 )

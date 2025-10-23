@@ -27,26 +27,25 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         var sqlParameters = new List<SqlParameter>
                         {
                             new SqlParameter("@FirstName", guest.FirstName.Trim()),
-                            new SqlParameter("@MiddleName", string.IsNullOrWhiteSpace(guest.MiddleName) ? (object)DBNull.Value : guest.MiddleName.Trim()),
                             new SqlParameter("@LastName", guest.LastName.Trim()),
                             new SqlParameter("@DateOfBirth", guest.DateOfBirth.Value),
-                            new SqlParameter("@Sex", guest.Sex.Trim()),
+                            new SqlParameter("@Gender", guest.Gender.Trim().Equals("Male") ? "M" : "F"),
                             new SqlParameter("@Address", guest.Address.Trim()),
                             new SqlParameter("@Email", guest.Email.Trim()),
-                            new SqlParameter("@PhoneCode", guest.PhoneCode.Trim()),
+                            new SqlParameter("@EmergencyContact", guest.EmergencyContact.Trim()),
                             new SqlParameter("@Phone", guest.Phone.Trim())
                         };
 
                         if (guest.GuestId == 0)
                         {
-                            query.Append("INSERT INTO Guests (FirstName, MiddleName, LastName, DateOfBirth, Sex, Address, Email, PhoneCode, Phone) ");
-                            query.Append("VALUES (@FirstName, @MiddleName, @LastName, @DateOfBirth, @Sex, @Address, @Email, @PhoneCode, @Phone);");
+                            query.Append("INSERT INTO Guests (FirstName, LastName, DateOfBirth, Gender, Address, Email, EmergencyContact, Phone) ");
+                            query.Append("VALUES (@FirstName, @LastName, @DateOfBirth, @Gender, @Address, @Email, @EmergencyContact, @Phone);");
                             result = "Added";
                         }
                         else
                         {
-                            query.Append("UPDATE Guests SET FirstName = @FirstName, MiddleName = @MiddleName, LastName = @LastName, ");
-                            query.Append("DateOfBirth = @DateOfBirth, Sex = @Sex, Phone = @Phone, Email = @Email, Address = @Address, PhoneCode = @PhoneCode ");
+                            query.Append("UPDATE Guests SET FirstName = @FirstName, LastName = @LastName, ");
+                            query.Append("DateOfBirth = @DateOfBirth, Gender = @Gender, Phone = @Phone, Email = @Email, Address = @Address, EmergencyContact = @EmergencyContact ");
                             query.Append("WHERE GuestID = @GuestID");
                             sqlParameters.Add(new SqlParameter("@GuestID", guest.GuestId));
                             result = "Updated";
@@ -71,49 +70,19 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 await dbUtil.OpenConnectionAsync();
 
                 var query = new StringBuilder();
-                query.Append("SELECT GuestID, FirstName, MiddleName, LastName, DateOfBirth, Sex, ");
-                query.Append("Address, Email, PhoneCode, Phone ");
+                query.Append("SELECT GuestID, FirstName, LastName, DateOfBirth, Gender, ");
+                query.Append("Address, Email, EmergencyContact, Phone ");
                 query.Append("FROM Guests ORDER BY LastName, FirstName");
 
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
-            }
-        }
-        public async Task<DataTable> SearchGuest(string searchTerm)
-        {
-            using (var dbUtil = new DatabaseUtil())
-            {
-                await dbUtil.OpenConnectionAsync();
-                try
-                {
-                    var query = new StringBuilder();
-                    query = new StringBuilder();
-                    query.Append("SELECT GuestID, FirstName, MiddleName, LastName, DateOfBirth, Sex, ");
-                    query.Append("Phone, Email, Address, PhoneCode ");
-                    query.Append("FROM Guests ");
-                    query.Append("WHERE FirstName LIKE @Search OR LastName LIKE @Search OR Phone LIKE @Search OR Email LIKE @Search ");
-                    query.Append("ORDER BY FirstName, LastName");
-
-                    var parameters = new SqlParameter[]
-                    {
-                        new SqlParameter("@Search", "%" + searchTerm + "%")
-                    };
-
-                    return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
-
-                }
-                catch (Exception)
-                {
-                    await Logs.LogErrorAsync("Error occurred while searching for guests.");
-                    throw;
-                }
             }
         }
         public async Task DeleteGuest(int selectedGuestId)
         {
             using (var dbUtil = new DatabaseUtil())
             {
-                await dbUtil.BeginTransactionAsync();
                 await dbUtil.OpenConnectionAsync();
+                await dbUtil.BeginTransactionAsync();
                 try
                 {
                     StringBuilder checkQuery = new StringBuilder();
@@ -168,6 +137,16 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 };
 
                 return await dbUtil.ExecuteStoredProcedureAsync(procedureName, parameters);
+            }
+        }
+
+        public async Task<DataTable> GetGuestsByCustomFilter(string query, List<SqlParameter> parameters)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                SqlParameter[] sqlParameters = parameters.ToArray();
+                return await dbUtil.ExecuteQueryAsync(query, sqlParameters);
             }
         }
     }
