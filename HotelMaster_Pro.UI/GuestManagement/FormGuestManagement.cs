@@ -135,8 +135,7 @@ namespace HotelMaster_Pro.UI
             frmAddGuest.GuestDataRow = dgvGuestList.CurrentRow;
             frmAddGuest.ShowDialog();
             await LoadGuestList();
-            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username,
-                $"Edited guest '{dgvGuestList.CurrentRow.Cells["FirstName"].Value} {dgvGuestList.CurrentRow.Cells["LastName"].Value}' (ID: {selectedGuestId})");
+            
         }
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
