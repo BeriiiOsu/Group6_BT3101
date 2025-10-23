@@ -61,6 +61,7 @@
     <Folder Include="dbo\Scripts" />
     <Folder Include="dbo\StoredProcedure" />
     <Folder Include="dbo\Indexes" />
+    <Folder Include="dbo\Views" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Users.sql" />
@@ -85,6 +86,10 @@
     <Build Include="dbo\Indexes\IX_Rooms_Status.sql" />
     <Build Include="dbo\Indexes\IX_Billing_ReservationID.sql" />
     <Build Include="dbo\StoredProcedure\sp_GetGuestsByFilter.sql" />
+    <Build Include="dbo\Views\vw_AvailableRooms.sql" />
+    <Build Include="dbo\Views\vw_GuestReservationDetails.sql" />
+    <Build Include="dbo\Views\vw_BillingSummary.sql" />
+    <Build Include="dbo\Views\vw_GetAllRoomDetails.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
