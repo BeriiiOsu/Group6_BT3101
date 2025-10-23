@@ -1,6 +1,7 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
+using System.Globalization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -34,11 +35,10 @@ namespace HotelMaster_Pro.UI
 
                 //Room Availability Count
                 var queryRooms = new StringBuilder();
-                queryRooms.Append("SELECT * FROM Rooms WHERE Status = 'Available'");
+                queryRooms.Append("SELECT * FROM vw_AvailableRooms");
                 var availableRoomsTable = await dbUtil.ExecuteQueryAsync(queryRooms.ToString());
 
                 dgvAvailableRooms.DataSource = availableRoomsTable;
-                Functions.AutoSizeColumnToFit(dgvAvailableRooms);
                 SetUpAvailableRooms();
             }
             this.Cursor = Cursors.Default;
@@ -51,11 +51,22 @@ namespace HotelMaster_Pro.UI
             if (dgvAvailableRooms.Columns.Count > 0)
             {
                 dgvAvailableRooms.Columns["RoomID"].Visible = false;
-                dgvAvailableRooms.Columns["RoomTypeID"].Visible = false;
+                //dgvAvailableRooms.Columns["RoomTypeID"].Visible = false;
                 dgvAvailableRooms.Columns["RoomNumber"].HeaderText = "Room Number";
+                dgvAvailableRooms.Columns["RoomTypeName"].HeaderText = "Room Type";
+
+                //dgvAvailableRooms.Columns["Description"].HeaderText = "Room Description";
+                dgvAvailableRooms.Columns["Description"].Visible = false;
+
+                dgvAvailableRooms.Columns["PricePerNight"].HeaderText = "Price Per Night";
+                dgvAvailableRooms.Columns["PricePerNight"].DefaultCellStyle.Format = "C2";
+                dgvAvailableRooms.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
+
+                dgvAvailableRooms.Columns["MaxOccupancy"].HeaderText = "Max Occupancy";
                 dgvAvailableRooms.Columns["Status"].HeaderText = "Room Status";
             }
             Functions.RoomDataGridViewColorSetter(dgvAvailableRooms);
+            Functions.AutoSizeColumnToFit(dgvAvailableRooms);
         }
 
         private async void refreshTimer_Tick(object sender, EventArgs e)
@@ -73,5 +84,9 @@ namespace HotelMaster_Pro.UI
             refreshTimer.Start();
             await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Accessed main dashboard");
         }
+
+        private void dgvAvailableRooms_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e) { Functions.RoomDataGridViewColorSetter(dgvAvailableRooms); }
+
+        private void dgvAvailableRooms_CellToolTipTextNeeded(object sender, DataGridViewCellToolTipTextNeededEventArgs e) { if (e.RowIndex > -1) e.ToolTipText = dgvAvailableRooms.Rows[e.RowIndex].Cells["Description"].Value.ToString(); }
     }
 }
