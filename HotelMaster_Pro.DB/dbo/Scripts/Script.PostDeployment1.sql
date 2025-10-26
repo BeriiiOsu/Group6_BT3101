@@ -10,12 +10,12 @@ Post-Deployment Script Template
 --------------------------------------------------------------------------------------
 */
 INSERT INTO Users (Username, Password, FullName, Role, IsActive) VALUES
-('GaryAdmin', 'admin123', 'System Administrator', 'Admin', 1),
-('PatrickAdmin', 'admin123', 'System Administrator', 'Admin', 1),
-('ChrisAdmin', 'admin123', 'System Administrator', 'Admin', 1),
-('Garyfrontdesk', 'front123', 'Gary Aguilar', 'FrontDesk', 1),
-('Patrickfrontdesk', 'front123', 'John Patrick Admana', 'FrontDesk', 1),
-('Chrisfrontdesk', 'front123', 'Christine Sandoval', 'FrontDesk', 1);
+('GaryAdmin', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
+('PatrickAdmin', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
+('ChrisAdmin', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
+('Garyfrontdesk', '24apQePBGsENIQ3QUcpbJQ==', 'Gary Aguilar', 'FrontDesk', 1),
+('Patrickfrontdesk', '24apQePBGsENIQ3QUcpbJQ==', 'John Patrick Admana', 'FrontDesk', 1),
+('Chrisfrontdesk', '24apQePBGsENIQ3QUcpbJQ==', 'Christine Sandoval', 'FrontDesk', 1);
 
 INSERT INTO [dbo].[Guests] (FirstName, LastName, DateOfBirth, Gender, Phone, Email, [Address], EmergencyContact)
 VALUES

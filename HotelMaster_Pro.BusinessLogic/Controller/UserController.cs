@@ -1,5 +1,6 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Exceptions;
 using HotelMaster_Pro.BusinessLogic.Repository;
+using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
@@ -52,7 +53,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new InvalidUsernameException();
             if (string.IsNullOrWhiteSpace(password))
                 throw new InvalidPasswordException();
-            return CheckUser(await userRepository.ValidateUser(username, password));
+            return CheckUser(await userRepository.ValidateUser(username, EncryptionHelper.EncryptPassword(password)));
         }
     }
 }

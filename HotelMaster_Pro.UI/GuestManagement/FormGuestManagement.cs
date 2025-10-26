@@ -201,18 +201,11 @@ namespace HotelMaster_Pro.UI
             cbFilterValue.Items.Clear();
             cbFilterValue.Text = string.Empty;
 
+            cbFilterValue.DropDownStyle = ComboBoxStyle.DropDown;
+            cbFilterValue.AutoCompleteMode = AutoCompleteMode.None;
+            cbFilterValue.AutoCompleteSource = AutoCompleteSource.None;
+
             string selectedColumn = cbFilterColumn.SelectedItem?.ToString();
-            if (selectedColumn == "Gender")
-            {
-                cbFilterValue.DropDownStyle = ComboBoxStyle.DropDownList;
-                cbFilterValue.AutoCompleteMode = AutoCompleteMode.None;
-            }
-            else
-            {
-                cbFilterValue.DropDownStyle = ComboBoxStyle.DropDown;
-                cbFilterValue.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-                cbFilterValue.AutoCompleteSource = AutoCompleteSource.ListItems;
-            }
 
             if (cbFilterColumn.SelectedItem == null)
             {
@@ -222,12 +215,20 @@ namespace HotelMaster_Pro.UI
                 await LoadGuestList();
                 return;
             }
+
             try
             {
                 var distinctValues = await guestController.GetDistinctGuestValues(selectedColumn);
                 cbFilterValue.Items.Clear();
                 cbFilterValue.Items.AddRange(distinctValues.ToArray());
                 cbFilterValue.Enabled = true;
+
+                if (selectedColumn == "Gender") { cbFilterValue.DropDownStyle = ComboBoxStyle.DropDownList; }
+                else
+                {
+                    cbFilterValue.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    cbFilterValue.AutoCompleteSource = AutoCompleteSource.ListItems;
+                }
             }
             catch (Exception ex) { MessageBox.Show($"Error loading filter values: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
