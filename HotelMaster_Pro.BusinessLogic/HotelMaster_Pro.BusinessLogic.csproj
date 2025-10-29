@@ -77,6 +77,9 @@
     <Compile Include="Exceptions\RoomTypeForm\InvalidOccupancyValueException.cs" />
     <Compile Include="Exceptions\RoomTypeForm\InvalidPriceValueException.cs" />
     <Compile Include="Exceptions\RoomTypeForm\InvalidRoomTypeException.cs" />
+    <Compile Include="Exceptions\ServiceForm\ServiceNameEmptyException.cs" />
+    <Compile Include="Exceptions\ServiceForm\ServiceNullException.cs" />
+    <Compile Include="Exceptions\ServiceForm\ServicePriceInvalidException.cs" />
     <Compile Include="Exceptions\UserForm\DeleteUserException.cs" />
     <Compile Include="Exceptions\UserForm\UserInvalidFullnameException.cs" />
     <Compile Include="Exceptions\UserForm\UserInvalidPasswordException.cs" />
