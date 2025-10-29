@@ -1,10 +1,12 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Exceptions;
+using HotelMaster_Pro.BusinessLogic.Exceptions.UserForm;
 using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Threading.Tasks;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
@@ -54,6 +56,38 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (string.IsNullOrWhiteSpace(password))
                 throw new InvalidPasswordException();
             return CheckUser(await userRepository.ValidateUser(username, EncryptionHelper.EncryptPassword(password)));
+        }
+
+        public bool ValidateAddUser(UserModel newUser, string text)
+        {
+            UserRepository userRepository = new UserRepository();
+            if (newUser == null) throw new UserNullException();
+            if(string.IsNullOrWhiteSpace(newUser.username)) throw new UserInvalidUsernameException();
+            if(string.IsNullOrWhiteSpace(newUser.fullname)) throw new UserInvalidFullnameException();
+            if(string.IsNullOrWhiteSpace(newUser.role)) throw new UserInvalidRoleException();
+            if(string.IsNullOrWhiteSpace(text)) throw new UserInvalidPasswordException();
+            if (text.Length <= 7) throw new UserInvalidPasswordException("Password must be 8 characters long!");
+            return true;
+        }
+
+        public async Task<string> SaveUser(UserModel newUser, string text)
+        {
+            return await userRepository.SaveUser(newUser, EncryptionHelper.EncryptPassword(text));
+        }
+
+        public async Task<DataTable> GetSearchGuest(string searchTerm)
+        {
+            if(string.IsNullOrWhiteSpace(searchTerm)) return await userRepository.GetAllUsers(); 
+            else return await userRepository.SearchUsers(searchTerm); 
+        }
+
+        public async Task DeleteUser(int selectedUserId)
+        {
+            if (selectedUserId <= 0)
+            {
+                throw new DeleteUserException("Invalid User ID provided.");
+            }
+            await userRepository.DeleteUser(selectedUserId);
         }
     }
 }
