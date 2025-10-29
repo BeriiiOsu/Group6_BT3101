@@ -66,7 +66,7 @@
   <ItemGroup>
     <Build Include="dbo\Tables\Users.sql" />
     <Build Include="dbo\Tables\Guests.sql" />
-    <Build Include="dbo\StoredProcedure\sp_AuthenticateUser.sql" />
+    <Build Include="dbo\StoredProcedure\usp_AuthenticateUser.sql" />
     <Build Include="dbo\Tables\RoomTypes.sql" />
     <Build Include="dbo\Tables\Rooms.sql" />
     <Build Include="dbo\Tables\Reservations.sql" />
@@ -74,22 +74,24 @@
     <Build Include="dbo\Tables\ReservationServices.sql" />
     <Build Include="dbo\Tables\Billing.sql" />
     <Build Include="dbo\Tables\Payments.sql" />
-    <Build Include="dbo\StoredProcedure\sp_CreateReservation.sql" />
-    <Build Include="dbo\StoredProcedure\sp_CheckIn.sql" />
-    <Build Include="dbo\StoredProcedure\sp_CheckOut.sql" />
-    <Build Include="dbo\StoredProcedure\sp_AddServiceToReservation.sql" />
-    <Build Include="dbo\StoredProcedure\sp_ProcessPayment.sql" />
-    <Build Include="dbo\StoredProcedure\sp_GetRoomAvailability.sql" />
+    <Build Include="dbo\StoredProcedure\usp_CreateReservation.sql" />
+    <Build Include="dbo\StoredProcedure\usp_CheckIn.sql" />
+    <Build Include="dbo\StoredProcedure\usp_CheckOut.sql" />
+    <Build Include="dbo\StoredProcedure\usp_AddServiceToReservation.sql" />
+    <Build Include="dbo\StoredProcedure\usp_ProcessPayment.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetRoomAvailability.sql" />
     <Build Include="dbo\Indexes\IX_Reservations_GuestID.sql" />
     <Build Include="dbo\Indexes\IX_Reservations_RoomID.sql" />
     <Build Include="dbo\Indexes\IX_Reservations_Status.sql" />
     <Build Include="dbo\Indexes\IX_Rooms_Status.sql" />
     <Build Include="dbo\Indexes\IX_Billing_ReservationID.sql" />
-    <Build Include="dbo\StoredProcedure\sp_GetGuestsByFilter.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetGuestsByFilter.sql" />
     <Build Include="dbo\Views\vw_AvailableRooms.sql" />
     <Build Include="dbo\Views\vw_GuestReservationDetails.sql" />
     <Build Include="dbo\Views\vw_BillingSummary.sql" />
     <Build Include="dbo\Views\vw_GetAllRoomDetails.sql" />
+    <Build Include="dbo\StoredProcedure\usp_AddUser.sql" />
+    <Build Include="dbo\StoredProcedure\usp_UpdateUser.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
