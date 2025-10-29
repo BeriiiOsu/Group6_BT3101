@@ -148,49 +148,28 @@ namespace HotelMaster_Pro.UI
                 //await LoadDashboardStats();
             }
         }
-        private async Task OpenServicesForm()
+        private void OpenServicesForm()
         {
-            using (FormServices services = new FormServices())
-            {
-                services.ShowDialog();
-               // await LoadDashboardStats();
-            }
+            btnServices.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormServices());
+            this.Cursor = Cursors.Default;
+            btnServices.Enabled = true;
         }
         #endregion
 
         #region Button Click Events
-        private void btnDashboard_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new FormDashboardStats());
-        }
-        private void btnGuestManagement_Click(object sender, EventArgs e)
-        {
-            OpenGuestManagementForm();
-        }
-        private void btnRoomManagement_Click(object sender, EventArgs e)
-        {
-            OpenRoomManagementForm();
-        }
+        private void btnDashboard_Click(object sender, EventArgs e) { OpenChildForm(new FormDashboardStats()); }
+        private void btnGuestManagement_Click(object sender, EventArgs e) { OpenGuestManagementForm(); }
+        private void btnRoomManagement_Click(object sender, EventArgs e) { OpenRoomManagementForm(); }
 
-        private async void btnReservation_Click(object sender, EventArgs e)
-        {
-            await OpenReservationForm();
-        }
+        private async void btnReservation_Click(object sender, EventArgs e) { await OpenReservationForm(); }
 
-        private async void btnInAndOut_Click(object sender, EventArgs e)
-        {
-            await OpenCheckInAndOutForm();
-        }
+        private async void btnInAndOut_Click(object sender, EventArgs e) { await OpenCheckInAndOutForm(); }
 
-        private async void btnBilling_Click(object sender, EventArgs e)
-        {
-            await OpenBillingForm();
-        }
+        private async void btnBilling_Click(object sender, EventArgs e) { await OpenBillingForm(); }
 
-        private async void btnServices_Click(object sender, EventArgs e)
-        {
-            await OpenServicesForm();
-        }
+        private void btnServices_Click(object sender, EventArgs e) { OpenServicesForm(); }
         
         #endregion
 
