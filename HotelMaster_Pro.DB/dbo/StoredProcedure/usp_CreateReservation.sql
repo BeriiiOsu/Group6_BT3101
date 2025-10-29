@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [dbo].[sp_CreateReservation]
+﻿CREATE PROCEDURE [dbo].[usp_CreateReservation]
     @GuestID INT,
     @RoomID INT,
     @CheckInDate DATE,
