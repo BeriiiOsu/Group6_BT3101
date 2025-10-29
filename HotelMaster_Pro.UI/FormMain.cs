@@ -1,4 +1,5 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.UI.User;
 using Krypton.Toolkit;
 using System;
 using System.Threading.Tasks;
@@ -34,6 +35,7 @@ namespace HotelMaster_Pro.UI
             btnBilling.Enabled = SessionManager.HasPermission("ViewBilling");
             btnServices.Enabled = SessionManager.HasPermission("AddServices");
             archiveToolStripMenuItem.Enabled = SessionManager.HasPermission("ViewArchives");
+            addUserToolStripMenuItem.Enabled = SessionManager.HasPermission("ManageUsers");
 
             btnGuestManagement.Visible = SessionManager.HasPermission("ManageGuests");
             btnRoomManagement.Visible = SessionManager.HasPermission("ManageRooms");
@@ -42,6 +44,7 @@ namespace HotelMaster_Pro.UI
             btnBilling.Visible = SessionManager.HasPermission("ViewBilling");
             btnServices.Visible = SessionManager.HasPermission("AddServices");
             archiveToolStripMenuItem.Visible = SessionManager.HasPermission("ViewArchives");
+            addUserToolStripMenuItem.Visible = SessionManager.HasPermission("ManageUsers");
         }
         private void FormDashboard_Resize(object sender, EventArgs e) { if (this.WindowState != FormWindowState.Maximized) this.WindowState = FormWindowState.Maximized; }
 
@@ -195,6 +198,12 @@ namespace HotelMaster_Pro.UI
         {
             if (Functions.HandleWndProc(ref m)) return;
             base.WndProc(ref m);
+        }
+
+        private void addUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormManageUser formManageUser = new FormManageUser();
+            formManageUser.ShowDialog();
         }
     }
 }
