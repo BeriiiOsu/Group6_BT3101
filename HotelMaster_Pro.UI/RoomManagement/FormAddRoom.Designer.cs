@@ -165,9 +165,9 @@
             this.label3.Location = new System.Drawing.Point(35, 128);
             this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(54, 17);
+            this.label3.Size = new System.Drawing.Size(64, 17);
             this.label3.TabIndex = 18;
-            this.label3.Text = "Status:";
+            this.label3.Text = "Status: *";
             // 
             // label2
             // 
@@ -177,9 +177,9 @@
             this.label2.Location = new System.Drawing.Point(35, 77);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(87, 17);
+            this.label2.Size = new System.Drawing.Size(97, 17);
             this.label2.TabIndex = 17;
-            this.label2.Text = "Room Type:";
+            this.label2.Text = "Room Type: *";
             // 
             // label1
             // 
@@ -189,9 +189,9 @@
             this.label1.Location = new System.Drawing.Point(35, 31);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(108, 17);
+            this.label1.Size = new System.Drawing.Size(118, 17);
             this.label1.TabIndex = 16;
-            this.label1.Text = "Room Number:";
+            this.label1.Text = "Room Number: *";
             // 
             // kryptonGroupBox1
             // 
