@@ -102,6 +102,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 catch (Exception)
                 {
                     dbUtil.RollbackTransaction();
+                    await Logs.LogErrorAsync($"Error occurred while deleting guest with ID: {selectedGuestId}.");
                     throw;
                 }
             }
@@ -128,7 +129,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             using (var dbUtil = new DatabaseUtil())
             {
                 await dbUtil.OpenConnectionAsync();
-                string procedureName = "sp_GetGuestsByFilter";
+                string procedureName = "usp_GetGuestsByFilter";
 
                 var parameters = new SqlParameter[]
                 {

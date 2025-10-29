@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [dbo].[sp_GetRoomAvailability]
+﻿CREATE PROCEDURE [dbo].[usp_GetRoomAvailability]
     @CheckInDate DATE,
     @CheckOutDate DATE
 AS

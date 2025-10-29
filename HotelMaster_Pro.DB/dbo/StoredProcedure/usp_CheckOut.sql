@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [dbo].[sp_CheckOut]
+﻿CREATE PROCEDURE [dbo].[usp_CheckOut]
     @ReservationID INT
 AS
 BEGIN

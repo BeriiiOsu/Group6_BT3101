@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE sp_GetGuestsByFilter
+﻿CREATE PROCEDURE [dbo].[usp_GetGuestsByFilter]
     @ColumnName NVARCHAR(128),
     @FilterValue NVARCHAR(255)
 AS

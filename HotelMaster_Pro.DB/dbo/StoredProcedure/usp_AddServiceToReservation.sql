@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [dbo].[sp_AddServiceToReservation]
+﻿CREATE PROCEDURE [dbo].[usp_AddServiceToReservation]
     @ReservationID INT,
     @ServiceID INT,
     @ServiceDate DATE,

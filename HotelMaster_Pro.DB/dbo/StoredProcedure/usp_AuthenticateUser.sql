@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [dbo].[sp_AuthenticateUser]
+﻿CREATE PROCEDURE [dbo].[usp_AuthenticateUser]
     @Username VARCHAR(50),
     @Password VARCHAR(255)
 AS

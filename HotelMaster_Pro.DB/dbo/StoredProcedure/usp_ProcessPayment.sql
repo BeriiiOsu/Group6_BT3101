@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [dbo].[sp_ProcessPayment]
+﻿CREATE PROCEDURE [dbo].[usp_ProcessPayment]
     @BillingID INT,
     @AmountPaid DECIMAL(10, 2),
     @PaymentMethod VARCHAR(20)
