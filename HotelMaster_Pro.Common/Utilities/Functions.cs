@@ -136,5 +136,22 @@ namespace HotelMaster_Pro.Common.Utilities
                 }
             }
         }
+        public static void UserDataGridViewColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                StringBuilder status = new StringBuilder();
+                status.Append(row.Cells["IsActive"].Value?.ToString());
+                switch (status.ToString())
+                {
+                    case "True":
+                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        break;
+                    case "False":
+                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        break;
+                }
+            }
+        }
     }
 }
