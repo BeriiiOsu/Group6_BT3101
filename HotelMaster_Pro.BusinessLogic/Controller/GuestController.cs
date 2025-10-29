@@ -104,8 +104,8 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                         safeColumnName = "Gender";
                         parameters.Add(new SqlParameter("@FilterValue", filterValue));
                         break;
-                    case "PhoneCode":
-                        safeColumnName = "PhoneCode";
+                    case "Phone":
+                        safeColumnName = "Phone";
                         parameters.Add(new SqlParameter("@FilterValue", filterValue));
                         break;
                     case "YearOfBirth":
