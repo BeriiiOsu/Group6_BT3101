@@ -95,6 +95,7 @@ namespace HotelMaster_Pro.UI.RoomManagement
                 MessageBox.Show(ex.Message, "Validation Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 await Logs.LogErrorAsync("Room Validation Error: " + ex.Message);
+                Functions.Shake(this);
             }
             catch (InvalidRoomIdException ex)
             {
@@ -102,12 +103,14 @@ namespace HotelMaster_Pro.UI.RoomManagement
                 MessageBox.Show(ex.Message, "Validation Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 await Logs.LogErrorAsync("Room Validation Error: " + ex.Message);
+                Functions.Shake(this);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error saving room details.", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 await Logs.LogErrorAsync("Error saving room details: " + ex.Message);
+                Functions.Shake(this);
             }
         }
 

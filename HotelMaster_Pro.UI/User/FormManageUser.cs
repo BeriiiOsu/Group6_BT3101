@@ -37,7 +37,7 @@ namespace HotelMaster_Pro.UI.User
             {
                 UserController userController = new UserController();
 
-                var resultData = await userController.GetSearchGuest(searchTerm);
+                var resultData = await userController.GetSearchUser(searchTerm);
                 dgvUserList.DataSource = resultData;
 
                 TotalUsers = resultData.Rows.Count;

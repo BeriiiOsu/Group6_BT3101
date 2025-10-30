@@ -116,14 +116,14 @@ INSERT INTO Rooms (RoomNumber, RoomTypeID, Status) VALUES
 ('605', 6, 'Available');
 
 INSERT INTO Services (ServiceName, Description, Price) VALUES
-('Room Service', 'In-room dining service', 25.00),
-('Laundry', 'Laundry and dry cleaning service', 15.00),
-('Mini Bar', 'In-room refreshments', 30.00),
-('Gym Access', '24-hour fitness center access', 15.00),
-('Spa Treatment', 'Relaxing spa and massage services', 80.00),
-('Airport Transfer', 'Transportation to/from airport', 50.00),
-('Breakfast', 'Continental breakfast', 20.00),
-('Lunch', 'Lunch service', 35.00),
-('Dinner', 'Dinner service', 45.00),
-('Wi-Fi Premium', 'High-speed internet access', 10.00),
-('Parking', 'Secure parking service', 15.00);
+('Room Service', 'In-room dining service', 1467.50),
+('Laundry', 'Laundry and dry cleaning service', 880.50),
+('Mini Bar', 'In-room refreshments', 1761.00),
+('Gym Access', '24-hour fitness center access', 880.50),
+('Spa Treatment', 'Relaxing spa and massage services', 4696.00),
+('Airport Transfer', 'Transportation to/from airport', 2935.00),
+('Breakfast', 'Continental breakfast', 1174.00),
+('Lunch', 'Lunch service', 2054.50),
+('Dinner', 'Dinner service', 2641.50),
+('Wi-Fi Premium', 'High-speed internet access', 587.00),
+('Parking', 'Secure parking service', 880.50);

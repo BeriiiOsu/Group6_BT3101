@@ -243,6 +243,7 @@ namespace HotelMaster_Pro.UI
             formRT.selectedRoomTypeId = selectedRoomTypeId;
             formRT.ShowDialog();
             await LoadRoomTypes();
+            await LoadRooms();
         }
 
         private async void deleteRT_Click(object sender, EventArgs e)

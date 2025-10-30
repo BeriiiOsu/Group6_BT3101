@@ -75,7 +75,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             return await userRepository.SaveUser(newUser, EncryptionHelper.EncryptPassword(text));
         }
 
-        public async Task<DataTable> GetSearchGuest(string searchTerm)
+        public async Task<DataTable> GetSearchUser(string searchTerm)
         {
             if(string.IsNullOrWhiteSpace(searchTerm)) return await userRepository.GetAllUsers(); 
             else return await userRepository.SearchUsers(searchTerm); 
