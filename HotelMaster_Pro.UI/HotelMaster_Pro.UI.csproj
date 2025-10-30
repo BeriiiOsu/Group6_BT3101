@@ -121,6 +121,18 @@
     <Compile Include="FormReservation.Designer.cs">
       <DependentUpon>FormReservation.cs</DependentUpon>
     </Compile>
+    <Compile Include="GuestManagement\FormReservationDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuestManagement\FormReservationDetails.Designer.cs">
+      <DependentUpon>FormReservationDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GuestManagement\FormReservationLists.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GuestManagement\FormReservationLists.Designer.cs">
+      <DependentUpon>FormReservationLists.cs</DependentUpon>
+    </Compile>
     <Compile Include="RoomManagement\FormAddRoom.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -181,6 +193,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormServices.resx">
       <DependentUpon>FormServices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuestManagement\FormReservationDetails.resx">
+      <DependentUpon>FormReservationDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuestManagement\FormReservationLists.resx">
+      <DependentUpon>FormReservationLists.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RoomManagement\FormAddRoom.resx">
       <DependentUpon>FormAddRoom.cs</DependentUpon>
