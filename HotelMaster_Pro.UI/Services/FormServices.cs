@@ -95,7 +95,7 @@ namespace HotelMaster_Pro.UI
                 return;
             }
             string serviceName = dgvServices.CurrentRow.Cells["ServiceName"].Value.ToString();
-            if (MessageBox.Show($"Are you sure you want to edit the service '{serviceName}'?", "Confirm Edit",
+            if (MessageBox.Show($"Are you sure you want to delete the service '{serviceName}'?", "Confirm Delete",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
             {
                 return;
