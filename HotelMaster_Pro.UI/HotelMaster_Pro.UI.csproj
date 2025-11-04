@@ -115,7 +115,7 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormReservation.cs">
+    <Compile Include="Reservations\FormReservationDetails.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormReservation.Designer.cs">
