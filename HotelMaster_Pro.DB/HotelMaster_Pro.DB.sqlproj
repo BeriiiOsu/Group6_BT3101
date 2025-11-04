@@ -94,6 +94,9 @@
     <Build Include="dbo\StoredProcedure\usp_UpdateUser.sql" />
     <Build Include="dbo\StoredProcedure\usp_AddService.sql" />
     <Build Include="dbo\StoredProcedure\usp_UpdateService.sql" />
+    <Build Include="dbo\Views\vw_GetAllReservations.sql" />
+    <Build Include="dbo\Views\vw_LoadRecentReservations.sql" />
+    <Build Include="dbo\Views\vw_ReservationCalendar.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
