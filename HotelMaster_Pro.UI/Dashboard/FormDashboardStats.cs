@@ -1,7 +1,13 @@
-﻿using HotelMaster_Pro.Common.Utilities;
+﻿using HotelMaster_Pro.BusinessLogic.Controller;
+using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -10,6 +16,7 @@ namespace HotelMaster_Pro.UI
 {
     public partial class FormDashboardStats : KryptonForm
     {
+        private Dictionary<DateTime, List<string>> dateRoomInfo;
         public FormDashboardStats()
         {
             InitializeComponent();
@@ -23,26 +30,136 @@ namespace HotelMaster_Pro.UI
         internal async Task LoadDashboardStats()
         {
             this.Cursor = Cursors.WaitCursor;
-            using (var dbUtil = new DatabaseUtil())
-            {
-                await dbUtil.OpenConnectionAsync();
 
-                //Guests Count
-                var queryGuest = new StringBuilder();
-                queryGuest.Append("SELECT COUNT(*) FROM Guests");
-                object totalGuests = await dbUtil.ExecuteScalarAsync(queryGuest.ToString());
-                lblTotalGuest.Text = totalGuests.ToString() ?? "0";
+            DashboardController dc = new DashboardController();
 
-                //Room Availability Count
-                var queryRooms = new StringBuilder();
-                queryRooms.Append("SELECT * FROM vw_AvailableRooms");
-                var availableRoomsTable = await dbUtil.ExecuteQueryAsync(queryRooms.ToString());
+            //Guests Count
+            lblTotalGuest.Text = (await dc.GetGuestCount()).ToString();
 
-                dgvAvailableRooms.DataSource = availableRoomsTable;
-                SetUpAvailableRooms();
-            }
+            // Pending Reservations Count
+            lblPendingReservations.Text = (await dc.GetPendingReservationsCount()).ToString();
+
+            // Today's Check-ins
+            lblTodayCheckIn.Text = (await dc.GetTodayCheckInsCount()).ToString();
+
+            // Today's Check-outs
+            lblTodayCheckOut.Text = (await dc.GetTodayCheckOutsCount()).ToString();
+
+            //Room Availability Count
+            dgvAvailableRooms.DataSource = await dc.GetAvailableRooms();
+            SetUpAvailableRooms();
+
+            // Load Recent Reservations
+            await LoadRecentReservations();
+
+            // Load Calendar with Occupied Rooms
+            await LoadReservationCalendar();
             this.Cursor = Cursors.Default;
         }
+
+        private async Task LoadReservationCalendar()
+        {
+            try
+            {
+                DashboardController dc = new DashboardController();
+
+                DataTable reservations = await dc.LoadReservationCalendar();
+
+                cdOccupiedRooms.BoldedDates = null;
+                List<DateTime> boldDates = new List<DateTime>();
+                dateRoomInfo = new Dictionary<DateTime, List<string>>();
+
+                foreach (DataRow row in reservations.Rows)
+                {
+                    DateTime checkIn = Convert.ToDateTime(row["CheckInDate"]);
+                    DateTime checkOut = Convert.ToDateTime(row["CheckOutDate"]);
+                    string roomNumber = row["RoomNumber"].ToString();
+                    string guestName = row["GuestName"].ToString();
+                    string status = row["Status"].ToString();
+
+                    for (DateTime date = checkIn.Date; date < checkOut.Date; date = date.AddDays(1))
+                    {
+                        if (!boldDates.Contains(date))
+                            boldDates.Add(date);
+
+                        if (!dateRoomInfo.ContainsKey(date))
+                            dateRoomInfo[date] = new List<string>();
+
+                        dateRoomInfo[date].Add($"Room {roomNumber} - {guestName} ({status})");
+                    }
+                }
+                cdOccupiedRooms.BoldedDates = boldDates.ToArray();
+                await LoadOccupiedRoomsForDate(DateTime.Today);
+
+                await Logs.LogInformationAsync($"Loaded {reservations.Rows.Count} reservations into calendar");
+            }
+            catch (Exception ex) { await Logs.LogErrorAsync($"Error loading reservation calendar: {ex.Message}"); }
+
+        }
+
+        private async Task LoadOccupiedRoomsForDate(DateTime selectedDate)
+        {
+            DashboardController dc = new DashboardController();
+            DataTable occupiedRooms = await dc.LoadOccupiedRoomsForDate(selectedDate);
+
+            dgvOccupiedRooms.DataSource = occupiedRooms;
+
+            lblSelectedDate.Text = $"Occupancy for {selectedDate:MMMM dd, yyyy}";
+            lblOccupancyCount.Text = $"{occupiedRooms.Rows.Count} room(s) occupied";
+            SetupOccupiedRoomsGrid();
+        }
+
+        private void SetupOccupiedRoomsGrid()
+        {
+            dgvOccupiedRooms.ReadOnly = true;
+            dgvOccupiedRooms.AllowUserToAddRows = false;
+            if (dgvOccupiedRooms.Columns.Count > 0)
+            {
+                dgvOccupiedRooms.Columns["ReservationID"].Visible = false;
+                dgvOccupiedRooms.Columns["RoomNumber"].HeaderText = "Room #";
+                dgvOccupiedRooms.Columns["RoomTypeName"].HeaderText = "Type";
+                dgvOccupiedRooms.Columns["GuestName"].HeaderText = "Guest";
+                dgvOccupiedRooms.Columns["Status"].HeaderText = "Status";
+                dgvOccupiedRooms.Columns["CheckInDate"].HeaderText = "Check In";
+                dgvOccupiedRooms.Columns["CheckInDate"].DefaultCellStyle.Format = "MMM dd";
+                dgvOccupiedRooms.Columns["CheckOutDate"].HeaderText = "Check Out";
+                dgvOccupiedRooms.Columns["CheckOutDate"].DefaultCellStyle.Format = "MMM dd";
+                dgvOccupiedRooms.Columns["Nights"].HeaderText = "Nights";
+
+                Functions.OccupiedRoomsGridColorSetter(dgvOccupiedRooms);
+                Functions.AutoSizeColumnToFitEqually(dgvOccupiedRooms);
+            }
+        }
+
+        private async Task LoadRecentReservations()
+        {
+            DashboardController dc = new DashboardController();
+            dgvRecentReservations.DataSource = await dc.LoadRecentReservations();
+            SetupRecentReservationsGrid();
+        }
+
+        private void SetupRecentReservationsGrid()
+        {
+            dgvRecentReservations.ReadOnly = true;
+            dgvRecentReservations.AllowUserToAddRows = false;
+            if (dgvRecentReservations.Columns.Count > 0)
+            {
+                dgvRecentReservations.Columns["ReservationID"].HeaderText = "ID";
+                dgvRecentReservations.Columns["GuestName"].HeaderText = "Guest Name";
+                dgvRecentReservations.Columns["RoomNumber"].HeaderText = "Room";
+                dgvRecentReservations.Columns["RoomTypeName"].HeaderText = "Room Type";
+                dgvRecentReservations.Columns["CheckInDate"].HeaderText = "Check In";
+                dgvRecentReservations.Columns["CheckInDate"].DefaultCellStyle.Format = "MMM dd, yyyy";
+                dgvRecentReservations.Columns["CheckOutDate"].HeaderText = "Check Out";
+                dgvRecentReservations.Columns["CheckOutDate"].DefaultCellStyle.Format = "MMM dd, yyyy";
+                dgvRecentReservations.Columns["Status"].HeaderText = "Status";
+                dgvRecentReservations.Columns["Nights"].HeaderText = "Nights";
+
+                Functions.ReservationDataGridViewColorSetter(dgvRecentReservations);
+                Functions.AutoSizeColumnToFitEqually(dgvRecentReservations);
+            }
+        }
+
 
         private void SetUpAvailableRooms()
         {
@@ -75,6 +192,8 @@ namespace HotelMaster_Pro.UI
             {
                 refreshTimer.Stop();
                 await LoadDashboardStats();
+                await LoadReservationCalendar();
+                await LoadRecentReservations();
             }
             finally { refreshTimer.Start(); }
         }
@@ -88,5 +207,9 @@ namespace HotelMaster_Pro.UI
         private void dgvAvailableRooms_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e) { Functions.RoomDataGridViewColorSetter(dgvAvailableRooms); }
 
         private void dgvAvailableRooms_CellToolTipTextNeeded(object sender, DataGridViewCellToolTipTextNeededEventArgs e) { if (e.RowIndex > -1) e.ToolTipText = dgvAvailableRooms.Rows[e.RowIndex].Cells["Description"].Value.ToString(); }
+
+        private async void cdOccupiedRooms_DateChanged(object sender, DateRangeEventArgs e) { await LoadOccupiedRoomsForDate(e.Start.Date); }
+        
+
     }
 }
