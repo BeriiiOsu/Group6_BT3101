@@ -60,7 +60,7 @@ namespace HotelMaster_Pro.UI
                 dgvRoomDetails.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
 
                 Functions.RoomDataGridViewColorSetter(dgvRoomDetails);
-                Functions.AutoSizeColumnToFit(dgvRoomDetails);
+                Functions.AutoSizeColumnToFitEqually(dgvRoomDetails);
             }
         }
 
