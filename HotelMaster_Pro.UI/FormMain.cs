@@ -3,6 +3,7 @@ using HotelMaster_Pro.UI.User;
 using Krypton.Toolkit;
 using System;
 using System.Threading.Tasks;
+using HotelMaster_Pro.UI.Reservations;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI
@@ -19,7 +20,6 @@ namespace HotelMaster_Pro.UI
         private void FormDashboard_Load(object sender, EventArgs e)
         {
             tmp.Start();
-            refreshToolStripMenuItem.Visible = true;
             footer.Values.Description = $"Welcome, {SessionManager.CurrentUser.fullname}!";
             this.Text = $"HotelMaster Pro - Dashboard ({SessionManager.CurrentUser.role})";
             SetUpPermissions();
@@ -34,7 +34,6 @@ namespace HotelMaster_Pro.UI
             btnInAndOut.Enabled = SessionManager.HasPermission("CheckInOut");
             btnBilling.Enabled = SessionManager.HasPermission("ViewBilling");
             btnServices.Enabled = SessionManager.HasPermission("AddServices");
-            archiveToolStripMenuItem.Enabled = SessionManager.HasPermission("ViewArchives");
             addUserToolStripMenuItem.Enabled = SessionManager.HasPermission("ManageUsers");
 
             btnGuestManagement.Visible = SessionManager.HasPermission("ManageGuests");
@@ -43,7 +42,6 @@ namespace HotelMaster_Pro.UI
             btnInAndOut.Visible = SessionManager.HasPermission("CheckInOut");
             btnBilling.Visible = SessionManager.HasPermission("ViewBilling");
             btnServices.Visible = SessionManager.HasPermission("AddServices");
-            archiveToolStripMenuItem.Visible = SessionManager.HasPermission("ViewArchives");
             addUserToolStripMenuItem.Visible = SessionManager.HasPermission("ManageUsers");
         }
         private void FormDashboard_Resize(object sender, EventArgs e) { if (this.WindowState != FormWindowState.Maximized) this.WindowState = FormWindowState.Maximized; }
@@ -51,8 +49,6 @@ namespace HotelMaster_Pro.UI
         private void OpenChildForm(KryptonForm childForm)
         {
             if (currentForm != null) currentForm.Close();
-
-            refreshToolStripMenuItem.Visible = !(currentForm is FormDashboardStats);
             
             currentForm = childForm;
             childForm.TopLevel = false;
@@ -100,11 +96,6 @@ namespace HotelMaster_Pro.UI
             FormDashboardStats dashboard = new FormDashboardStats();
             await dashboard.LoadDashboardStats();
         }
-
-        private void archiveToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
         #endregion
 
         #region Open Forms Methods
@@ -124,13 +115,13 @@ namespace HotelMaster_Pro.UI
             this.Cursor = Cursors.Default;
             btnRoomManagement.Enabled = true;
         }
-        private async Task OpenReservationForm()
+        private void OpenReservationForm()
         {
-            using (FormReservation reservation = new FormReservation())
-            {
-                reservation.ShowDialog();
-                //await LoadDashboardStats();
-            }
+            btnReservation.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormReservation());
+            this.Cursor = Cursors.Default;
+            btnReservation.Enabled = true;
         }
         private async Task OpenCheckInAndOutForm()
         {
@@ -163,7 +154,7 @@ namespace HotelMaster_Pro.UI
         private void btnGuestManagement_Click(object sender, EventArgs e) { OpenGuestManagementForm(); }
         private void btnRoomManagement_Click(object sender, EventArgs e) { OpenRoomManagementForm(); }
 
-        private async void btnReservation_Click(object sender, EventArgs e) { await OpenReservationForm(); }
+        private async void btnReservation_Click(object sender, EventArgs e) { OpenReservationForm(); }
 
         private async void btnInAndOut_Click(object sender, EventArgs e) { await OpenCheckInAndOutForm(); }
 
@@ -176,13 +167,18 @@ namespace HotelMaster_Pro.UI
         protected override void WndProc(ref Message m)
         {
             if (Functions.HandleWndProc(ref m)) return;
-            base.WndProc(ref m);
+            base.WndProc(ref m);    
         }
 
         private void addUserToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormManageUser formManageUser = new FormManageUser();
             formManageUser.ShowDialog();
+        }
+
+        private void archiveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
