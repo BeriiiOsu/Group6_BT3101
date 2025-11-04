@@ -81,6 +81,8 @@ namespace HotelMaster_Pro.UI
                 dgvGuestList.Columns["Email"].HeaderText = "Email";
                 dgvGuestList.Columns["Address"].HeaderText = "Address";
                 dgvGuestList.Columns["DateOfBirth"].DefaultCellStyle.Format = "MM/dd/yyyy";
+
+                Functions.AutoSizeColumnToFitEqually(dgvGuestList);
             }
         }
         private void dgvGuestList_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
