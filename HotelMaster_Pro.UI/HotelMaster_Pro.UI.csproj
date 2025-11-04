@@ -115,23 +115,23 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="Reservations\FormReservationDetails.cs">
+    <Compile Include="Reservations\FormEditReservations.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormReservation.Designer.cs">
+    <Compile Include="Reservations\FormEditReservations.Designer.cs">
+      <DependentUpon>FormEditReservations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reservations\FormAddReservations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\FormAddReservations.Designer.cs">
+      <DependentUpon>FormAddReservations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reservations\FormReservation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\FormReservation.Designer.cs">
       <DependentUpon>FormReservation.cs</DependentUpon>
-    </Compile>
-    <Compile Include="GuestManagement\FormReservationDetails.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="GuestManagement\FormReservationDetails.Designer.cs">
-      <DependentUpon>FormReservationDetails.cs</DependentUpon>
-    </Compile>
-    <Compile Include="GuestManagement\FormReservationLists.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="GuestManagement\FormReservationLists.Designer.cs">
-      <DependentUpon>FormReservationLists.cs</DependentUpon>
     </Compile>
     <Compile Include="RoomManagement\FormAddRoom.cs">
       <SubType>Form</SubType>
@@ -197,17 +197,20 @@
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\FormAddReservations.resx">
+      <DependentUpon>FormAddReservations.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Services\FormAddService.resx">
       <DependentUpon>FormAddService.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Services\FormServices.resx">
       <DependentUpon>FormServices.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="GuestManagement\FormReservationDetails.resx">
-      <DependentUpon>FormReservationDetails.cs</DependentUpon>
+    <EmbeddedResource Include="Reservations\FormEditReservations.resx">
+      <DependentUpon>FormEditReservations.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="GuestManagement\FormReservationLists.resx">
-      <DependentUpon>FormReservationLists.cs</DependentUpon>
+    <EmbeddedResource Include="Reservations\FormReservation.resx">
+      <DependentUpon>FormReservation.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RoomManagement\FormAddRoom.resx">
       <DependentUpon>FormAddRoom.cs</DependentUpon>
