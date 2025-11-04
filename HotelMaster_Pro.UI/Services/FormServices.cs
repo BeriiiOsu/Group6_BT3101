@@ -65,11 +65,13 @@ namespace HotelMaster_Pro.UI
                 dgvServices.Columns["Price"].DefaultCellStyle.Format = "C2";
                 dgvServices.Columns["Price"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
                 dgvServices.Columns["Price"].DisplayIndex = 1;
-                dgvServices.Columns["Price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+                //dgvServices.Columns["Price"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
 
                 dgvServices.Columns["Description"].HeaderText = "Description";
                 dgvServices.Columns["Description"].DisplayIndex = 2;
-                dgvServices.Columns["Description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                //dgvServices.Columns["Description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+
+                Functions.AutoSizeColumnToFitEqually(dgvServices);
             }
         }
 
