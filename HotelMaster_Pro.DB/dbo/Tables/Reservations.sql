@@ -3,8 +3,8 @@
     ReservationID INT IDENTITY(1,1) PRIMARY KEY,
     GuestID INT FOREIGN KEY REFERENCES Guests(GuestID),
     RoomID INT FOREIGN KEY REFERENCES Rooms(RoomID),
-    CheckInDate DATE NOT NULL,
-    CheckOutDate DATE NOT NULL,
+    CheckInDate DATETIME NOT NULL,
+    CheckOutDate DATETIME NOT NULL,
     [Status] VARCHAR(20) CHECK (Status IN ('Pending', 'Confirmed', 'Cancelled', 'CheckedIn', 'CheckedOut')) DEFAULT 'Pending',
     CreatedDate DATETIME DEFAULT GETDATE(),
     CreatedBy INT FOREIGN KEY REFERENCES Users(UserID)
