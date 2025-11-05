@@ -97,7 +97,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 
                 var parameters = new SqlParameter[]
                 {
-                        new System.Data.SqlClient.SqlParameter("@SelectedDate", selectedDate.Date)
+                        new SqlParameter("@SelectedDate", selectedDate.Date)
                 };
                 return await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), parameters);
             }
