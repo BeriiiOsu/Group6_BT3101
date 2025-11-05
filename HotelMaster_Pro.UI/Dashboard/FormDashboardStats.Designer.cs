@@ -79,7 +79,7 @@
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel2.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.kryptonPanel2.Name = "kryptonPanel2";
-            this.kryptonPanel2.Size = new System.Drawing.Size(1334, 519);
+            this.kryptonPanel2.Size = new System.Drawing.Size(1310, 493);
             this.kryptonPanel2.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel2.TabIndex = 4;
             // 
@@ -102,7 +102,7 @@
             this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel4);
             this.kryptonGroupBox1.Panel.Controls.Add(this.lblTotalGuest);
             this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel1);
-            this.kryptonGroupBox1.Size = new System.Drawing.Size(1334, 519);
+            this.kryptonGroupBox1.Size = new System.Drawing.Size(1310, 493);
             this.kryptonGroupBox1.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.kryptonGroupBox1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox1.StateCommon.Border.Rounding = 12F;
@@ -121,7 +121,7 @@
             // kryptonGroupBox3.Panel
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvAvailableRooms);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(220, 233);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(196, 233);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -137,7 +137,7 @@
             this.dgvAvailableRooms.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvAvailableRooms.Location = new System.Drawing.Point(0, 0);
             this.dgvAvailableRooms.Name = "dgvAvailableRooms";
-            this.dgvAvailableRooms.Size = new System.Drawing.Size(210, 208);
+            this.dgvAvailableRooms.Size = new System.Drawing.Size(186, 208);
             this.dgvAvailableRooms.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvAvailableRooms.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvAvailableRooms.StateCommon.DataCell.Back.Color1 = System.Drawing.Color.White;
@@ -151,7 +151,7 @@
             // 
             this.kryptonGroupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonGroupBox2.Location = new System.Drawing.Point(608, 7);
+            this.kryptonGroupBox2.Location = new System.Drawing.Point(584, 7);
             this.kryptonGroupBox2.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             // 
             // kryptonGroupBox2.Panel
@@ -160,7 +160,7 @@
             this.kryptonGroupBox2.Panel.Controls.Add(this.lblOccupancyCount);
             this.kryptonGroupBox2.Panel.Controls.Add(this.lblSelectedDate);
             this.kryptonGroupBox2.Panel.Controls.Add(this.cdOccupiedRooms);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(702, 484);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(702, 458);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -176,7 +176,7 @@
             this.dgvOccupiedRooms.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvOccupiedRooms.Location = new System.Drawing.Point(0, 220);
             this.dgvOccupiedRooms.Name = "dgvOccupiedRooms";
-            this.dgvOccupiedRooms.Size = new System.Drawing.Size(692, 239);
+            this.dgvOccupiedRooms.Size = new System.Drawing.Size(692, 213);
             this.dgvOccupiedRooms.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvOccupiedRooms.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvOccupiedRooms.StateCommon.DataCell.Back.Color1 = System.Drawing.Color.White;
@@ -229,7 +229,7 @@
             // kryptonGroupBox4.Panel
             // 
             this.kryptonGroupBox4.Panel.Controls.Add(this.dgvRecentReservations);
-            this.kryptonGroupBox4.Size = new System.Drawing.Size(583, 245);
+            this.kryptonGroupBox4.Size = new System.Drawing.Size(559, 219);
             this.kryptonGroupBox4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox4.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox4.StateCommon.Border.Rounding = 12F;
@@ -246,13 +246,14 @@
             this.dgvRecentReservations.Location = new System.Drawing.Point(0, 0);
             this.dgvRecentReservations.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.dgvRecentReservations.Name = "dgvRecentReservations";
-            this.dgvRecentReservations.Size = new System.Drawing.Size(573, 220);
+            this.dgvRecentReservations.Size = new System.Drawing.Size(549, 194);
             this.dgvRecentReservations.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRecentReservations.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRecentReservations.StateCommon.DataCell.Back.Color1 = System.Drawing.Color.White;
             this.dgvRecentReservations.StateCommon.DataCell.Content.Color1 = System.Drawing.Color.Black;
             this.dgvRecentReservations.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvRecentReservations.TabIndex = 0;
+            this.dgvRecentReservations.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvRecentReservations_ColumnHeaderMouseClick);
             // 
             // lblPendingReservations
             // 
@@ -345,7 +346,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1334, 519);
+            this.ClientSize = new System.Drawing.Size(1310, 493);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;

@@ -140,14 +140,15 @@ namespace HotelMaster_Pro.UI
             dgvRecentReservations.AllowUserToAddRows = false;
             if (dgvRecentReservations.Columns.Count > 0)
             {
-                dgvRecentReservations.Columns["ReservationID"].HeaderText = "ID";
+                //dgvRecentReservations.Columns["ReservationID"].HeaderText = "ID";
+                dgvRecentReservations.Columns["ReservationID"].Visible = false;
                 dgvRecentReservations.Columns["GuestName"].HeaderText = "Guest Name";
                 dgvRecentReservations.Columns["RoomNumber"].HeaderText = "Room";
                 dgvRecentReservations.Columns["RoomTypeName"].HeaderText = "Room Type";
                 dgvRecentReservations.Columns["CheckInDate"].HeaderText = "Check In";
-                dgvRecentReservations.Columns["CheckInDate"].DefaultCellStyle.Format = "MMM dd, yyyy";
+                dgvRecentReservations.Columns["CheckInDate"].DefaultCellStyle.Format = "MMMM dd, yyyy hh:mm tt";
                 dgvRecentReservations.Columns["CheckOutDate"].HeaderText = "Check Out";
-                dgvRecentReservations.Columns["CheckOutDate"].DefaultCellStyle.Format = "MMM dd, yyyy";
+                dgvRecentReservations.Columns["CheckOutDate"].DefaultCellStyle.Format = "MMMM dd, yyyy hh:mm tt";
                 dgvRecentReservations.Columns["Status"].HeaderText = "Status";
                 dgvRecentReservations.Columns["Nights"].HeaderText = "Nights";
 
@@ -205,7 +206,7 @@ namespace HotelMaster_Pro.UI
         private void dgvAvailableRooms_CellToolTipTextNeeded(object sender, DataGridViewCellToolTipTextNeededEventArgs e) { if (e.RowIndex > -1) e.ToolTipText = dgvAvailableRooms.Rows[e.RowIndex].Cells["Description"].Value.ToString(); }
 
         private async void cdOccupiedRooms_DateChanged(object sender, DateRangeEventArgs e) { await LoadOccupiedRoomsForDate(e.Start.Date); }
-        
 
+        private void dgvRecentReservations_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e) { Functions.ReservationDataGridViewColorSetter(dgvRecentReservations); }
     }
 }
