@@ -1,6 +1,6 @@
 ﻿CREATE VIEW [dbo].[vw_LoadRecentReservations]
 	AS 
-    SELECT TOP 10
+    SELECT TOP 15
          r.ReservationID,
          g.FirstName + ' ' + g.LastName AS GuestName,
          rm.RoomNumber,
