@@ -97,6 +97,7 @@
     <Build Include="dbo\Views\vw_GetAllReservations.sql" />
     <Build Include="dbo\Views\vw_LoadRecentReservations.sql" />
     <Build Include="dbo\Views\vw_ReservationCalendar.sql" />
+    <Build Include="dbo\StoredProcedure\usp_LoadOccupiedRoomsForDate.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
