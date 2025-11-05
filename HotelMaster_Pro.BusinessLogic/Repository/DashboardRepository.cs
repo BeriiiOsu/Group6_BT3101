@@ -1,6 +1,7 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -69,20 +70,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append(@"
-                        SELECT TOP 10
-                            r.ReservationID,
-                            g.FirstName + ' ' + g.LastName AS GuestName,
-                            rm.RoomNumber,
-                            rt.RoomTypeName,
-                            r.CheckInDate,
-                            r.CheckOutDate,
-                            r.Status,
-                            DATEDIFF(DAY, r.CheckInDate, r.CheckOutDate) AS Nights
-                        FROM Reservations r
-                        INNER JOIN Guests g ON r.GuestID = g.GuestID
-                        INNER JOIN Rooms rm ON r.RoomID = rm.RoomID
-                        INNER JOIN RoomTypes rt ON rm.RoomTypeID = rt.RoomTypeID");
+                query.Append("SELECT * FROM vw_LoadRecentReservations");
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
@@ -105,30 +93,13 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 await dbUtil.OpenConnectionAsync();
 
                 var query = new StringBuilder();
-                query.Append(@"
-                        SELECT r.ReservationID,
-                               rm.RoomNumber,
-                               rt.RoomTypeName,
-                               g.FirstName + ' ' + g.LastName AS GuestName,
-                               r.Status,
-                               r.CheckInDate,
-                               r.CheckOutDate,
-                               DATEDIFF(DAY, r.CheckInDate, r.CheckOutDate) AS Nights
-                        FROM Reservations r
-                        INNER JOIN Rooms rm ON r.RoomID = rm.RoomID
-                        INNER JOIN RoomTypes rt ON rm.RoomTypeID = rt.RoomTypeID
-                        INNER JOIN Guests g ON r.GuestID = g.GuestID
-                        WHERE @SelectedDate >= CAST(r.CheckInDate AS DATE)
-                          AND @SelectedDate < CAST(r.CheckOutDate AS DATE)
-                          AND r.Status IN ('Confirmed', 'CheckedIn', 'Checked-In', 'Pending')
-                        ORDER BY rm.RoomNumber");
+                query.Append("usp_LoadOccupiedRoomsForDate");
 
-                var parameters = new System.Data.SqlClient.SqlParameter[]
+                var parameters = new SqlParameter[]
                 {
                         new System.Data.SqlClient.SqlParameter("@SelectedDate", selectedDate.Date)
                 };
-
-                return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
+                return await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), parameters);
             }
         }
     }
