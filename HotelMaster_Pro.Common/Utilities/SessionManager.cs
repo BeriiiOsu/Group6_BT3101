@@ -56,6 +56,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 case "ManageUsers":
                 case "ProcessPayments":
                 case "ViewReports":
+                case "ViewCreatedBy":
                     return CurrentUser.role == "Admin";
                 default:
                     return false;
