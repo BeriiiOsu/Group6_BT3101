@@ -102,5 +102,20 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 return await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), parameters);
             }
         }
+
+        public async Task<DataTable> GetAvailableRoomsForDate(DateTime selectedDate)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                var query = new StringBuilder();
+                query.Append("usp_GetAvailableRoomsForDate");
+                var parameters = new SqlParameter[]
+                {
+                        new SqlParameter("@SelectedDate", selectedDate.Date)
+                };
+                return await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), parameters);
+            }
+        }
     }
 }
