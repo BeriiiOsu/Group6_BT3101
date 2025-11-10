@@ -57,9 +57,6 @@
             this.kryptonGroupBox8 = new Krypton.Toolkit.KryptonGroupBox();
             this.label2 = new System.Windows.Forms.Label();
             this.lblAvailable = new System.Windows.Forms.Label();
-            this.kryptonGroupBox9 = new Krypton.Toolkit.KryptonGroupBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.lblOccupied = new System.Windows.Forms.Label();
             this.kryptonGroupBox10 = new Krypton.Toolkit.KryptonGroupBox();
             this.label4 = new System.Windows.Forms.Label();
             this.lblMaintenance = new System.Windows.Forms.Label();
@@ -100,10 +97,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox8.Panel)).BeginInit();
             this.kryptonGroupBox8.Panel.SuspendLayout();
             this.kryptonGroupBox8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox9)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox9.Panel)).BeginInit();
-            this.kryptonGroupBox9.Panel.SuspendLayout();
-            this.kryptonGroupBox9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox10.Panel)).BeginInit();
             this.kryptonGroupBox10.Panel.SuspendLayout();
@@ -123,7 +116,7 @@
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvRoomDetails);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(590, 313);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(575, 264);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -145,7 +138,7 @@
             this.dgvRoomDetails.Name = "dgvRoomDetails";
             this.dgvRoomDetails.RowHeadersWidth = 51;
             this.dgvRoomDetails.RowTemplate.Height = 24;
-            this.dgvRoomDetails.Size = new System.Drawing.Size(580, 283);
+            this.dgvRoomDetails.Size = new System.Drawing.Size(565, 234);
             this.dgvRoomDetails.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRoomDetails.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRoomDetails.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -161,7 +154,7 @@
             // kryptonGroupBox3.Panel
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvRoomTypeList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(498, 313);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(489, 264);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -183,7 +176,7 @@
             this.dgvRoomTypeList.Name = "dgvRoomTypeList";
             this.dgvRoomTypeList.RowHeadersWidth = 51;
             this.dgvRoomTypeList.RowTemplate.Height = 24;
-            this.dgvRoomTypeList.Size = new System.Drawing.Size(488, 283);
+            this.dgvRoomTypeList.Size = new System.Drawing.Size(479, 234);
             this.dgvRoomTypeList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRoomTypeList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRoomTypeList.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -196,7 +189,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1113, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1089, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 10;
             // 
@@ -338,7 +331,7 @@
             // btnAddRoomType
             // 
             this.btnAddRoomType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddRoomType.Location = new System.Drawing.Point(981, 11);
+            this.btnAddRoomType.Location = new System.Drawing.Point(957, 11);
             this.btnAddRoomType.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddRoomType.Name = "btnAddRoomType";
             this.btnAddRoomType.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
@@ -362,9 +355,9 @@
             this.panelFooter.Controls.Add(this.txtSearch);
             this.panelFooter.Controls.Add(this.btnNew);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 498);
+            this.panelFooter.Location = new System.Drawing.Point(0, 449);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1113, 60);
+            this.panelFooter.Size = new System.Drawing.Size(1089, 60);
             this.panelFooter.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.panelFooter.TabIndex = 44;
             // 
@@ -375,7 +368,7 @@
             this.panelMain.Location = new System.Drawing.Point(0, 175);
             this.panelMain.Name = "panelMain";
             this.panelMain.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
-            this.panelMain.Size = new System.Drawing.Size(1113, 323);
+            this.panelMain.Size = new System.Drawing.Size(1089, 274);
             this.panelMain.TabIndex = 45;
             // 
             // kryptonSplitContainer1
@@ -391,13 +384,13 @@
             // kryptonSplitContainer1.Panel2
             // 
             this.kryptonSplitContainer1.Panel2.Controls.Add(this.kryptonGroupBox3);
-            this.kryptonSplitContainer1.Size = new System.Drawing.Size(1093, 313);
-            this.kryptonSplitContainer1.SplitterDistance = 590;
+            this.kryptonSplitContainer1.Size = new System.Drawing.Size(1069, 264);
+            this.kryptonSplitContainer1.SplitterDistance = 575;
             this.kryptonSplitContainer1.TabIndex = 0;
             // 
             // kryptonGroupBox7
             // 
-            this.kryptonGroupBox7.Location = new System.Drawing.Point(809, 6);
+            this.kryptonGroupBox7.Location = new System.Drawing.Point(610, 6);
             this.kryptonGroupBox7.Margin = new System.Windows.Forms.Padding(3, 3, 20, 3);
             // 
             // kryptonGroupBox7.Panel
@@ -444,7 +437,7 @@
             // 
             // kryptonGroupBox8
             // 
-            this.kryptonGroupBox8.Location = new System.Drawing.Point(610, 6);
+            this.kryptonGroupBox8.Location = new System.Drawing.Point(411, 6);
             this.kryptonGroupBox8.Margin = new System.Windows.Forms.Padding(3, 3, 20, 3);
             // 
             // kryptonGroupBox8.Panel
@@ -488,53 +481,6 @@
             this.lblAvailable.TabIndex = 5;
             this.lblAvailable.Text = "0";
             this.lblAvailable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // kryptonGroupBox9
-            // 
-            this.kryptonGroupBox9.Location = new System.Drawing.Point(411, 6);
-            this.kryptonGroupBox9.Margin = new System.Windows.Forms.Padding(3, 3, 20, 3);
-            // 
-            // kryptonGroupBox9.Panel
-            // 
-            this.kryptonGroupBox9.Panel.Controls.Add(this.label3);
-            this.kryptonGroupBox9.Panel.Controls.Add(this.lblOccupied);
-            this.kryptonGroupBox9.Size = new System.Drawing.Size(176, 105);
-            this.kryptonGroupBox9.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
-            this.kryptonGroupBox9.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox9.StateCommon.Border.Rounding = 12F;
-            this.kryptonGroupBox9.StateCommon.Border.Width = 1;
-            this.kryptonGroupBox9.StateCommon.Content.LongText.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox9.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonGroupBox9.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonGroupBox9.TabIndex = 36;
-            this.kryptonGroupBox9.Values.Heading = "";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(2, 9);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(80, 18);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Occupied:";
-            // 
-            // lblOccupied
-            // 
-            this.lblOccupied.AutoSize = true;
-            this.lblOccupied.BackColor = System.Drawing.Color.Transparent;
-            this.lblOccupied.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOccupied.ForeColor = System.Drawing.Color.White;
-            this.lblOccupied.Location = new System.Drawing.Point(76, 46);
-            this.lblOccupied.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblOccupied.Name = "lblOccupied";
-            this.lblOccupied.Size = new System.Drawing.Size(22, 24);
-            this.lblOccupied.TabIndex = 7;
-            this.lblOccupied.Text = "0";
-            this.lblOccupied.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // kryptonGroupBox10
             // 
@@ -635,14 +581,13 @@
             this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.Controls.Add(this.kryptonGroupBox11);
             this.flowLayoutPanel1.Controls.Add(this.kryptonGroupBox10);
-            this.flowLayoutPanel1.Controls.Add(this.kryptonGroupBox9);
             this.flowLayoutPanel1.Controls.Add(this.kryptonGroupBox8);
             this.flowLayoutPanel1.Controls.Add(this.kryptonGroupBox7);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 48);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(10, 3, 10, 3);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(1113, 127);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(1089, 127);
             this.flowLayoutPanel1.TabIndex = 43;
             this.flowLayoutPanel1.WrapContents = false;
             // 
@@ -651,14 +596,14 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1113, 558);
-            this.CloseBox = false;
+            this.ClientSize = new System.Drawing.Size(1097, 520);
             this.ControlBox = false;
             this.Controls.Add(this.panelMain);
             this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Location = new System.Drawing.Point(0, 0);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -703,11 +648,6 @@
             this.kryptonGroupBox8.Panel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox8)).EndInit();
             this.kryptonGroupBox8.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox9.Panel)).EndInit();
-            this.kryptonGroupBox9.Panel.ResumeLayout(false);
-            this.kryptonGroupBox9.Panel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox9)).EndInit();
-            this.kryptonGroupBox9.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox10.Panel)).EndInit();
             this.kryptonGroupBox10.Panel.ResumeLayout(false);
             this.kryptonGroupBox10.Panel.PerformLayout();
@@ -752,9 +692,6 @@
         private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox8;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblAvailable;
-        private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox9;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label lblOccupied;
         private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox10;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label lblMaintenance;
