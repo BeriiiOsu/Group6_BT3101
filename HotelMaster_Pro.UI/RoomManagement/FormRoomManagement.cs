@@ -60,7 +60,7 @@ namespace HotelMaster_Pro.UI
                 dgvRoomDetails.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
 
                 Functions.RoomDataGridViewColorSetter(dgvRoomDetails);
-                Functions.AutoSizeColumnToFit(dgvRoomDetails);
+                Functions.AutoSizeColumnToFitEqually(dgvRoomDetails);
             }
         }
 
@@ -103,19 +103,17 @@ namespace HotelMaster_Pro.UI
                 
                 lblTotalRooms.Text = $"{roomsTable.Rows.Count}";
 
-                int available = 0, occupied = 0, maintenance = 0;
+                int available = 0, maintenance = 0;
                 foreach (DataRow row in roomsTable.Rows)
                 {
                     switch (row["Status"].ToString())
                     {
                         case "Available": available++; break;
-                        case "Occupied": occupied++; break;
                         case "Maintenance": maintenance++; break;
                     }
                 }
 
                 lblAvailable.Text = $"{available}";
-                lblOccupied.Text = $"{occupied}";
                 lblMaintenance.Text = $"{maintenance}";
             }
             catch (Exception ex)

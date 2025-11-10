@@ -97,8 +97,12 @@ namespace HotelMaster_Pro.Common.Utilities
         {
             if (dataGridView == null || dataGridView.ColumnCount == 0) return;
 
+            dataGridView.AllowUserToResizeColumns = true;
+
             foreach (DataGridViewColumn column in dataGridView.Columns)
+            {
                 if (column.Visible) column.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells;
+            }
 
             DataGridViewColumn lastVisibleColumn = null;
             for (int i = dataGridView.Columns.Count - 1; i >= 0; i--)
@@ -112,8 +116,8 @@ namespace HotelMaster_Pro.Common.Utilities
 
             if (lastVisibleColumn != null)
             {
-                lastVisibleColumn.FillWeight = 1;
                 lastVisibleColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                lastVisibleColumn.MinimumWidth = 100;
             }
         }
         public static void RoomDataGridViewColorSetter(DataGridView dgv)
@@ -136,6 +140,105 @@ namespace HotelMaster_Pro.Common.Utilities
                 }
             }
         }
+        public static void ReservationDataGridViewColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                StringBuilder status = new StringBuilder();
+                status.Append(row.Cells["Status"].Value?.ToString());
+                switch (status.ToString())
+                {
+                    case "Pending":
+                        row.DefaultCellStyle.BackColor = Color.LightYellow;
+                        break;
+                    case "Confirmed":
+                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        break;
+                    case "CheckedIn":
+                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        break;
+                    case "Cancelled":
+                        row.DefaultCellStyle.BackColor = Color.Pink;
+                        break;
+                    case "CheckedOut":
+                        row.DefaultCellStyle.BackColor = Color.LightGray;
+                        break;
+                }
+            }
+        }
+        public static void AutoSizeColumnToFitEqually(DataGridView dataGridView, int minColumnWidth = 80)
+        {
+            if (dataGridView == null || dataGridView.ColumnCount == 0) return;
+
+            dataGridView.AllowUserToResizeColumns = false;
+            dataGridView.ScrollBars = ScrollBars.Vertical;
+
+            int visibleColumnCount = 0;
+            foreach (DataGridViewColumn column in dataGridView.Columns)
+            {
+                if (column.Visible)
+                    visibleColumnCount++;
+            }
+
+            if (visibleColumnCount == 0) return;
+
+            int availableWidth = dataGridView.ClientSize.Width;
+
+            if (dataGridView.RowCount > 0)
+            {
+                int totalHeight = dataGridView.ColumnHeadersHeight +
+                                 (dataGridView.RowCount * dataGridView.RowTemplate.Height);
+                if (totalHeight > dataGridView.ClientSize.Height)
+                    availableWidth -= SystemInformation.VerticalScrollBarWidth;
+            }
+
+            int columnWidth = Math.Max(minColumnWidth, availableWidth / visibleColumnCount);
+
+            foreach (DataGridViewColumn column in dataGridView.Columns)
+            {
+                if (column.Visible)
+                {
+                    column.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                    column.Width = columnWidth;
+                    column.Resizable = DataGridViewTriState.False;
+                }
+            }
+
+            dataGridView.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+        }
+        public static void AutoSizeColumnToFitEquallyResizable(DataGridView dataGridView, int minColumnWidth = 80)
+        {
+            if (dataGridView == null || dataGridView.ColumnCount == 0) return;
+
+            dataGridView.AllowUserToResizeColumns = true;
+            dataGridView.ScrollBars = ScrollBars.Both;
+
+            int visibleColumnCount = 0;
+            foreach (DataGridViewColumn column in dataGridView.Columns)
+            {
+                if (column.Visible)
+                    visibleColumnCount++;
+            }
+
+            if (visibleColumnCount == 0) return;
+
+            int fillWeight = 100 / visibleColumnCount;
+
+            foreach (DataGridViewColumn column in dataGridView.Columns)
+            {
+                if (column.Visible)
+                {
+                    column.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                    column.FillWeight = fillWeight;
+                    column.MinimumWidth = minColumnWidth;
+                    column.Resizable = DataGridViewTriState.True;
+                }
+            }
+
+            dataGridView.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+        }
         public static void UserDataGridViewColorSetter(DataGridView dgv)
         {
             foreach (DataGridViewRow row in dgv.Rows)
@@ -150,6 +253,73 @@ namespace HotelMaster_Pro.Common.Utilities
                     case "False":
                         row.DefaultCellStyle.BackColor = Color.LightBlue;
                         break;
+                }
+            }
+        }
+        public static void OccupiedRoomsGridColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                string status = row.Cells["Status"].Value?.ToString();
+                switch (status)
+                {
+                    case "Confirmed":
+                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        break;
+                    case "CheckedIn":
+                    case "Checked-In":
+                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        break;
+                }
+            }
+        }
+        public static void CheckInGridColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                DateTime checkInDate = Convert.ToDateTime(row.Cells["CheckInDate"].Value).Date;
+                DateTime today = DateTime.Today;
+                if (checkInDate == today) row.DefaultCellStyle.BackColor = Color.LightGreen; 
+                else if (checkInDate > today) row.DefaultCellStyle.BackColor = Color.White;
+                else row.DefaultCellStyle.BackColor = Color.LightSalmon;
+            }
+        }
+
+        public static void CheckOutGridColorSetter(DataGridView dgvCheckOutList)
+        {
+            foreach (DataGridViewRow row in dgvCheckOutList.Rows)
+            {
+                DateTime checkOutDate = Convert.ToDateTime(row.Cells["CheckOutDate"].Value);
+                decimal balance = Convert.ToDecimal(row.Cells["Balance"].Value);
+
+                if (checkOutDate < DateTime.Today)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightSalmon; // Overdue
+                }
+                else if (checkOutDate == DateTime.Today)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightYellow; // Today
+                }
+
+                if (balance > 0)
+                {
+                    row.Cells["Balance"].Style.ForeColor = Color.Red;
+                    row.Cells["Balance"].Style.Font = new Font(dgvCheckOutList.Font, FontStyle.Bold);
+                }
+            }
+        }
+        public static void BillingGridColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                string status = row.Cells["BillingStatus"].Value?.ToString();
+                if (status == "Unpaid")
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightPink;
+                }
+                else if (status == "Paid")
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightGreen;
                 }
             }
         }

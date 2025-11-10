@@ -1,4 +1,6 @@
-﻿namespace HotelMaster_Pro.UI
+﻿using System;
+
+namespace HotelMaster_Pro.UI
 {
     partial class FormMain
     {
@@ -34,8 +36,6 @@
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addUserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.archiveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.refreshToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -47,6 +47,8 @@
             this.btnRoomManagement = new Krypton.Toolkit.KryptonButton();
             this.btnReservation = new Krypton.Toolkit.KryptonButton();
             this.btnInAndOut = new Krypton.Toolkit.KryptonButton();
+            this.btnCheckIn = new Krypton.Toolkit.KryptonButton();
+            this.btnCheckOut = new Krypton.Toolkit.KryptonButton();
             this.btnBilling = new Krypton.Toolkit.KryptonButton();
             this.btnServices = new Krypton.Toolkit.KryptonButton();
             this.tmp = new System.Windows.Forms.Timer(this.components);
@@ -62,10 +64,10 @@
             // footer
             // 
             this.footer.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.footer.Location = new System.Drawing.Point(0, 703);
+            this.footer.Location = new System.Drawing.Point(0, 722);
             this.footer.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.footer.Name = "footer";
-            this.footer.Size = new System.Drawing.Size(1523, 31);
+            this.footer.Size = new System.Drawing.Size(1551, 31);
             this.footer.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.footer.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
             this.footer.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
@@ -83,7 +85,7 @@
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.menuStrip1.Size = new System.Drawing.Size(1523, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1551, 24);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -93,8 +95,6 @@
             this.fileToolStripMenuItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.addUserToolStripMenuItem,
-            this.archiveToolStripMenuItem,
-            this.refreshToolStripMenuItem,
             this.toolStripSeparator1,
             this.logoutToolStripMenuItem,
             this.exitToolStripMenuItem});
@@ -110,21 +110,6 @@
             this.addUserToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.addUserToolStripMenuItem.Text = "Add User";
             this.addUserToolStripMenuItem.Click += new System.EventHandler(this.addUserToolStripMenuItem_Click);
-            // 
-            // archiveToolStripMenuItem
-            // 
-            this.archiveToolStripMenuItem.Name = "archiveToolStripMenuItem";
-            this.archiveToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
-            this.archiveToolStripMenuItem.Text = "Archive";
-            this.archiveToolStripMenuItem.Click += new System.EventHandler(this.archiveToolStripMenuItem_Click);
-            // 
-            // refreshToolStripMenuItem
-            // 
-            this.refreshToolStripMenuItem.Name = "refreshToolStripMenuItem";
-            this.refreshToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F5;
-            this.refreshToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
-            this.refreshToolStripMenuItem.Text = "Refresh";
-            this.refreshToolStripMenuItem.Click += new System.EventHandler(this.refreshToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
             // 
@@ -153,7 +138,7 @@
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 24);
             this.kryptonPanel1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(215, 679);
+            this.kryptonPanel1.Size = new System.Drawing.Size(215, 698);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
             this.kryptonPanel1.TabIndex = 2;
             // 
@@ -166,6 +151,8 @@
             this.flowLayoutPanel1.Controls.Add(this.btnRoomManagement);
             this.flowLayoutPanel1.Controls.Add(this.btnReservation);
             this.flowLayoutPanel1.Controls.Add(this.btnInAndOut);
+            this.flowLayoutPanel1.Controls.Add(this.btnCheckIn);
+            this.flowLayoutPanel1.Controls.Add(this.btnCheckOut);
             this.flowLayoutPanel1.Controls.Add(this.btnBilling);
             this.flowLayoutPanel1.Controls.Add(this.btnServices);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -174,7 +161,7 @@
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(25);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(215, 679);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(215, 698);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // pictureBox1
@@ -331,12 +318,72 @@
             this.btnInAndOut.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.Black;
             this.btnInAndOut.TabIndex = 3;
             this.btnInAndOut.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnInAndOut.Values.Text = "Check-In / Check-Out";
+            this.btnInAndOut.Values.Text = "Check-In / Check-Out ▶";
             this.btnInAndOut.Click += new System.EventHandler(this.btnInAndOut_Click);
+            // 
+            // btnCheckIn
+            // 
+            this.btnCheckIn.Location = new System.Drawing.Point(40, 517);
+            this.btnCheckIn.Margin = new System.Windows.Forms.Padding(15, 3, 2, 3);
+            this.btnCheckIn.Name = "btnCheckIn";
+            this.btnCheckIn.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
+            this.btnCheckIn.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnCheckIn.Size = new System.Drawing.Size(142, 0);
+            this.btnCheckIn.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
+            this.btnCheckIn.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnCheckIn.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnCheckIn.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.btnCheckIn.StateCommon.Border.Rounding = 15F;
+            this.btnCheckIn.StateCommon.Border.Width = 1;
+            this.btnCheckIn.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnCheckIn.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnCheckIn.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.btnCheckIn.StatePressed.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.btnCheckIn.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnCheckIn.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(153)))), ((int)(((byte)(218)))));
+            this.btnCheckIn.StateTracking.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(153)))), ((int)(((byte)(218)))));
+            this.btnCheckIn.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnCheckIn.TabIndex = 8;
+            this.btnCheckIn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnCheckIn.Values.Text = "   ▸ Check-In";
+            this.btnCheckIn.Visible = false;
+            this.btnCheckIn.Click += new System.EventHandler(this.btnCheckIn_Click);
+            // 
+            // btnCheckOut
+            // 
+            this.btnCheckOut.Location = new System.Drawing.Point(40, 523);
+            this.btnCheckOut.Margin = new System.Windows.Forms.Padding(15, 3, 2, 3);
+            this.btnCheckOut.Name = "btnCheckOut";
+            this.btnCheckOut.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
+            this.btnCheckOut.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnCheckOut.Size = new System.Drawing.Size(142, 0);
+            this.btnCheckOut.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(133)))), ((int)(((byte)(198)))));
+            this.btnCheckOut.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnCheckOut.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnCheckOut.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.btnCheckOut.StateCommon.Border.Rounding = 15F;
+            this.btnCheckOut.StateCommon.Border.Width = 1;
+            this.btnCheckOut.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnCheckOut.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnCheckOut.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.btnCheckOut.StatePressed.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
+            this.btnCheckOut.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnCheckOut.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(153)))), ((int)(((byte)(218)))));
+            this.btnCheckOut.StateTracking.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(153)))), ((int)(((byte)(218)))));
+            this.btnCheckOut.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White;
+            this.btnCheckOut.TabIndex = 9;
+            this.btnCheckOut.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnCheckOut.Values.Text = "   ▸ Check-Out";
+            this.btnCheckOut.Visible = false;
+            this.btnCheckOut.Click += new System.EventHandler(this.btnCheckOut_Click);
             // 
             // btnBilling
             // 
-            this.btnBilling.Location = new System.Drawing.Point(27, 529);
+            this.btnBilling.Location = new System.Drawing.Point(27, 541);
             this.btnBilling.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnBilling.Name = "btnBilling";
             this.btnBilling.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -365,7 +412,7 @@
             // 
             // btnServices
             // 
-            this.btnServices.Location = new System.Drawing.Point(27, 599);
+            this.btnServices.Location = new System.Drawing.Point(27, 611);
             this.btnServices.Margin = new System.Windows.Forms.Padding(2, 15, 2, 3);
             this.btnServices.Name = "btnServices";
             this.btnServices.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
@@ -401,7 +448,7 @@
             this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelMain.Location = new System.Drawing.Point(215, 24);
             this.panelMain.Name = "panelMain";
-            this.panelMain.Size = new System.Drawing.Size(1308, 679);
+            this.panelMain.Size = new System.Drawing.Size(1336, 698);
             this.panelMain.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.panelMain.TabIndex = 3;
             // 
@@ -410,7 +457,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1523, 734);
+            this.ClientSize = new System.Drawing.Size(1551, 753);
             this.CloseBox = false;
             this.Controls.Add(this.panelMain);
             this.Controls.Add(this.kryptonPanel1);
@@ -418,6 +465,7 @@
             this.Controls.Add(this.menuStrip1);
             this.ForeColor = System.Drawing.Color.Black;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Location = new System.Drawing.Point(0, 0);
             this.MainMenuStrip = this.menuStrip1;
             this.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.MaximizeBox = false;
@@ -456,7 +504,6 @@
         private Krypton.Toolkit.KryptonHeader footer;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem refreshToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
@@ -465,12 +512,13 @@
         private Krypton.Toolkit.KryptonButton btnRoomManagement;
         private Krypton.Toolkit.KryptonButton btnReservation;
         private Krypton.Toolkit.KryptonButton btnInAndOut;
+        private Krypton.Toolkit.KryptonButton btnCheckIn;
+        private Krypton.Toolkit.KryptonButton btnCheckOut;
         private Krypton.Toolkit.KryptonButton btnBilling;
         private Krypton.Toolkit.KryptonButton btnServices;
         private Krypton.Toolkit.KryptonButton btnGuestManagement;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Timer tmp;
-        private System.Windows.Forms.ToolStripMenuItem archiveToolStripMenuItem;
         private Krypton.Toolkit.KryptonPanel panelMain;
         private Krypton.Toolkit.KryptonButton btnDashboard;
         private System.Windows.Forms.ToolStripMenuItem addUserToolStripMenuItem;

@@ -1,8 +1,8 @@
 ﻿CREATE PROCEDURE [dbo].[usp_CreateReservation]
     @GuestID INT,
     @RoomID INT,
-    @CheckInDate DATE,
-    @CheckOutDate DATE,
+    @CheckInDate DATETIME,
+    @CheckOutDate DATETIME,
     @CreatedBy INT,
     @ReservationID INT OUTPUT
 AS

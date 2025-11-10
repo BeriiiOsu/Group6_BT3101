@@ -13,7 +13,7 @@ namespace HotelMaster_Pro.UI.RoomManagement
     public partial class FormAddRoom : KryptonForm
     {
         public int selectedRoomId { get; set; }
-        private List<string> status = new List<string> { "Available", "Occupied", "Maintenance" };
+        private List<string> status = new List<string> { "Available", "Maintenance" };
         public DataGridViewRow selectedRoomRow { get; set; }
         public FormAddRoom()
         {

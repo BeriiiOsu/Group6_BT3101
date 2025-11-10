@@ -82,7 +82,9 @@
             // 
             // kryptonGroupBox4
             // 
-            this.kryptonGroupBox4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.kryptonGroupBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.kryptonGroupBox4.Location = new System.Drawing.Point(0, 0);
             // 
             // kryptonGroupBox4.Panel
@@ -93,7 +95,7 @@
             this.kryptonGroupBox4.Panel.Controls.Add(this.label3);
             this.kryptonGroupBox4.Panel.Controls.Add(this.label2);
             this.kryptonGroupBox4.Panel.Controls.Add(this.label1);
-            this.kryptonGroupBox4.Size = new System.Drawing.Size(445, 250);
+            this.kryptonGroupBox4.Size = new System.Drawing.Size(445, 230);
             this.kryptonGroupBox4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox4.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox4.StateCommon.Border.Rounding = 12F;
@@ -255,9 +257,9 @@
             // 
             this.kryptonPanel3.Controls.Add(this.kryptonGroupBox1);
             this.kryptonPanel3.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonPanel3.Location = new System.Drawing.Point(0, 303);
+            this.kryptonPanel3.Location = new System.Drawing.Point(0, 314);
             this.kryptonPanel3.Name = "kryptonPanel3";
-            this.kryptonPanel3.Size = new System.Drawing.Size(445, 102);
+            this.kryptonPanel3.Size = new System.Drawing.Size(445, 91);
             this.kryptonPanel3.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel3.TabIndex = 30;
             // 
@@ -266,13 +268,13 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(445, 405);
-            this.CloseBox = false;
+            this.ClientSize = new System.Drawing.Size(445, 375);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel3);
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(459, 420);
             this.MinimizeBox = false;
