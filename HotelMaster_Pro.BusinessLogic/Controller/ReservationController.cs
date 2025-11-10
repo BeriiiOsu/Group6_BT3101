@@ -5,6 +5,7 @@ using HotelMaster_Pro.Model;
 using System;
 using System.Data;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
 {
@@ -90,19 +91,51 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
 
         public bool isValidated(ReservationModel rm)
         {
-            if (rm.GuestId == 0)
-                throw new InvalidGuestIdException("Invalid Guest");
-            else if (rm.RoomId == 0)
-                throw new InvalidRoomIdException("Invalid Room");
+            if (rm == null)
+            {
+                MessageBox.Show("Reservation details cannot be empty.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (rm.GuestId <= 0)
+            {
+                MessageBox.Show("Please select a valid guest.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (rm.RoomId <= 0)
+            {
+                MessageBox.Show("Please select a valid room.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (rm.CheckInDate == default(DateTime) || rm.CheckInDate < DateTime.Today)
+            {
+                MessageBox.Show("Please select a valid check-in date (today or future date).", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (rm.CheckOutDate == default(DateTime))
+            {
+                MessageBox.Show("Please select a valid check-out date.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (rm.CheckOutDate <= rm.CheckInDate)
+            {
+                MessageBox.Show("Check-out date must be after check-in date.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (rm.CreatedBy <= 0)
+            {
+                MessageBox.Show("Invalid user session. Please log in again.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
             return true;
         }
 
         public async Task<int> UpdateReservationDetails(ReservationModel reservationModel)
         {
-            if (!isValidated(reservationModel)) return 0;
-            _reservationRepository = new ReservationRepository();
-
-            try { return await _reservationRepository.EditReservationDetails(reservationModel); }
+            try {
+                if (!isValidated(reservationModel)) return 0;
+                _reservationRepository = new ReservationRepository();
+                return await _reservationRepository.EditReservationDetails(reservationModel); }
             catch (Exception ex)
             {
                 await Logs.LogErrorAsync($"Error updating reservation details: {ex.Message}");
@@ -131,6 +164,15 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 await Logs.LogErrorAsync($"Error cancelling booking: {ex.Message}");
                 throw new Exception($"Error cancelling booking: {ex.Message}");
             }
+        }
+
+        public bool ValidatedReservation(string guestName, string roomId)
+        {
+            if (string.IsNullOrWhiteSpace(guestName))
+                throw new InvalidGuestNameException("Invalid Guest");
+            if (string.IsNullOrWhiteSpace(roomId))
+                throw new InvalidRoomIdException("Invalid RoomId");
+            return true;
         }
     }
 }
