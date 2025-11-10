@@ -23,7 +23,7 @@ namespace HotelMaster_Pro.UI
             DashboardStatsStartUp();
         }
 
-        internal async Task LoadDashboardStats()
+        public async Task LoadDashboardStats()
         {
             this.Cursor = Cursors.WaitCursor;
 
@@ -41,9 +41,8 @@ namespace HotelMaster_Pro.UI
             // Today's Check-outs
             lblTodayCheckOut.Text = (await dc.GetTodayCheckOutsCount()).ToString();
 
-            //Room Availability Count
-            dgvAvailableRooms.DataSource = await dc.GetAvailableRooms();
-            SetUpAvailableRooms();
+            //Room Availability Count - Load for today's date initially
+            await LoadAvailableRoomsForDate(DateTime.Today);
 
             // Load Recent Reservations
             await LoadRecentReservations();
@@ -64,6 +63,7 @@ namespace HotelMaster_Pro.UI
                 cdOccupiedRooms.BoldedDates = null;
                 List<DateTime> boldDates = new List<DateTime>();
                 dateRoomInfo = new Dictionary<DateTime, List<string>>();
+                cdOccupiedRooms.MinDate = DateTime.Today;
 
                 foreach (DataRow row in reservations.Rows)
                 {
@@ -85,14 +85,14 @@ namespace HotelMaster_Pro.UI
                     }
                 }
                 cdOccupiedRooms.BoldedDates = boldDates.ToArray();
-                await LoadOccupiedRoomsForDate(DateTime.Today);
+                await LoadOccupiedRoomsForDate(DateTime.Today); 
+                await LoadAvailableRoomsForDate(DateTime.Today);
 
                 await Logs.LogInformationAsync($"Loaded {reservations.Rows.Count} reservations into calendar");
             }
             catch (Exception ex) { await Logs.LogErrorAsync($"Error loading reservation calendar: {ex.Message}"); }
 
         }
-
         private async Task LoadOccupiedRoomsForDate(DateTime selectedDate)
         {
             DashboardController dc = new DashboardController();
@@ -104,7 +104,6 @@ namespace HotelMaster_Pro.UI
             lblOccupancyCount.Text = $"{occupiedRooms.Rows.Count} room(s) occupied";
             SetupOccupiedRoomsGrid();
         }
-
         private void SetupOccupiedRoomsGrid()
         {
             dgvOccupiedRooms.ReadOnly = true;
@@ -126,14 +125,12 @@ namespace HotelMaster_Pro.UI
                 Functions.AutoSizeColumnToFitEqually(dgvOccupiedRooms);
             }
         }
-
         private async Task LoadRecentReservations()
         {
             DashboardController dc = new DashboardController();
             dgvRecentReservations.DataSource = await dc.LoadRecentReservations();
             SetupRecentReservationsGrid();
         }
-
         private void SetupRecentReservationsGrid()
         {
             dgvRecentReservations.ReadOnly = true;
@@ -156,8 +153,6 @@ namespace HotelMaster_Pro.UI
                 Functions.AutoSizeColumnToFitEqually(dgvRecentReservations);
             }
         }
-
-
         private void SetUpAvailableRooms()
         {
             dgvAvailableRooms.ReadOnly = true;
@@ -180,9 +175,30 @@ namespace HotelMaster_Pro.UI
                 dgvAvailableRooms.Columns["Status"].HeaderText = "Room Status";
             }
             Functions.RoomDataGridViewColorSetter(dgvAvailableRooms);
-            Functions.AutoSizeColumnToFit(dgvAvailableRooms);
+            Functions.AutoSizeColumnToFitEqually(dgvAvailableRooms);
         }
+        private async Task LoadAvailableRoomsForDate(DateTime selectedDate)
+        {
+            try
+            {
+                DashboardController dc = new DashboardController();
 
+                DataTable availableRooms = await dc.GetAvailableRoomsForDate(selectedDate);
+
+                dgvAvailableRooms.DataSource = availableRooms;
+                SetUpAvailableRooms();
+
+                lblAvailableRoomsDate.Text = $"Available Rooms for {selectedDate:MMMM dd, yyyy}";
+                lblAvailableRoomsCount.Text = $"{availableRooms.Rows.Count} room(s) available";
+
+                await Logs.LogInformationAsync($"Loaded {availableRooms.Rows.Count} available rooms for {selectedDate:yyyy-MM-dd}");
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error loading available rooms for date: {ex.Message}");
+                MessageBox.Show($"Error loading available rooms: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private async void refreshTimer_Tick(object sender, EventArgs e)
         {
             try
@@ -205,8 +221,14 @@ namespace HotelMaster_Pro.UI
 
         private void dgvAvailableRooms_CellToolTipTextNeeded(object sender, DataGridViewCellToolTipTextNeededEventArgs e) { if (e.RowIndex > -1) e.ToolTipText = dgvAvailableRooms.Rows[e.RowIndex].Cells["Description"].Value.ToString(); }
 
-        private async void cdOccupiedRooms_DateChanged(object sender, DateRangeEventArgs e) { await LoadOccupiedRoomsForDate(e.Start.Date); }
+        private async void cdOccupiedRooms_DateChanged(object sender, DateRangeEventArgs e) 
+        {
+            await LoadOccupiedRoomsForDate(e.Start.Date);
+            await LoadAvailableRoomsForDate(e.Start.Date);
+        }
 
         private void dgvRecentReservations_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e) { Functions.ReservationDataGridViewColorSetter(dgvRecentReservations); }
+
+        private void dgvOccupiedRooms_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e) { Functions.OccupiedRoomsGridColorSetter(dgvOccupiedRooms); }
     }
 }
