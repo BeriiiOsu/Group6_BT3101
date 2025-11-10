@@ -1,0 +1,230 @@
+﻿using HotelMaster_Pro.BusinessLogic.Controller;
+using HotelMaster_Pro.Common.Utilities;
+using Krypton.Toolkit;
+using System;
+using System.Data;
+using System.Drawing;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace HotelMaster_Pro.UI.Billing
+{
+    public partial class FormBillingPayments : KryptonForm
+    {
+        private int reservationId = 0;
+        private DataTable billingTable;
+        private DataTable paymentsTable;
+        public FormBillingPayments()
+        {
+            InitializeComponent();
+        }
+
+        private async void FormBillingPayments_Load(object sender, EventArgs e)
+        {
+            if (reservationId > 0) LoadReservationBilling(reservationId);
+            else await LoadActiveReservations();
+            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Opened Billing Management");
+        }
+
+        private async Task LoadActiveReservations()
+        {
+            BillingController billingController = new BillingController();
+            cbReservation.Items.Clear();
+            billingTable = await billingController.GetAllActiveReservations();
+
+            if(billingTable != null && billingTable.Rows.Count > 0)
+            {
+                cbReservation.DataSource = billingTable;
+                ClearReservationInto();
+                ClearFields();
+                cbReservation.DisplayMember = "DisplayText";
+                cbReservation.ValueMember = "ReservationID";
+                cbReservation.SelectedIndex = -1;
+
+                await Logs.LogInformationAsync($"Loaded {billingTable.Rows.Count} active reservations for billing");
+            }
+            else
+            {
+                cbReservation.DataSource = null;
+                ClearReservationInto();
+                ClearFields();
+                await Logs.LogWarningAsync("No active reservations found for billing");
+            }
+        }
+        private async void btnSelectReservation_Click(object sender, EventArgs e)
+        {
+            FormSelectReservationBilling fsrb = new FormSelectReservationBilling();
+            if(fsrb.ShowDialog() == DialogResult.OK && fsrb.ReservationId > 0)
+            {
+                cbReservation.SelectedValue = fsrb.ReservationId;
+                await UpdateBilingInfo(fsrb.ReservationId);
+                await Logs.LogInformationAsync($"Reservation ID: {fsrb.ReservationId} selected via dialog");
+            }
+        }
+
+        private async Task UpdateBilingInfo(int reservationId)
+        {
+            BillingController billingController = new BillingController();
+            try
+            {
+                if(cbReservation.SelectedIndex >= 0 && billingTable != null && cbReservation.SelectedItem != null)
+                {
+                    DataRowView selectedRow = (DataRowView)cbReservation.SelectedItem;
+
+                    if (selectedRow != null)
+                    {
+                        DataTable reservationDetails = await billingController.GetReservationDetails(reservationId);
+                        if (reservationDetails.Rows.Count > 0)
+                        {
+                            DataRow row = reservationDetails.Rows[0];
+                            lblGuestValue.Text = $"{row["GuestName"]}";
+                            lblRoomValue.Text = $"{row["RoomNumber"]}";
+                            lblCheckInValue.Text = $"{Convert.ToDateTime(row["CheckInDate"]):MMMM dd, yyyy}";
+                            lblCheckOutValue.Text = $"{Convert.ToDateTime(row["CheckOutDate"]):MMMM dd, yyyy}";
+                            lblStatusValue.Text = $"{row["Status"]}";
+                        }
+                        else ClearReservationInto();
+
+                        billingTable = await billingController.GetBillingItems(reservationId);
+                        if (billingTable == null) billingTable = new DataTable();
+                        dgvBillingItems.DataSource = billingTable;
+
+                        paymentsTable = await billingController.GetPaymentHistory(reservationId);
+                        if (paymentsTable == null) paymentsTable = new DataTable();
+                        dgvPaymentHistory.DataSource = paymentsTable;
+
+                        SetupDataGridViews();
+                        UpdateTotals();
+                    }
+                    else
+                    {
+                        ClearReservationInto();
+                        ClearFields();
+                    }
+                }
+                else
+                {
+                    ClearReservationInto();
+                    ClearFields();
+                }
+            }catch(Exception ex)
+            {
+                MessageBox.Show($"An error occurred while updating billing info: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error updating billing info: {ex.Message}");
+            }
+        }
+        private void SetupDataGridViews()
+        {
+            // Setup Billing Grid
+            if (dgvBillingItems.Columns.Count > 0)
+            {
+                dgvBillingItems.Columns["BillingID"].Visible = false;
+                dgvBillingItems.Columns["ServiceDate"].HeaderText = "Date";
+                dgvBillingItems.Columns["Description"].HeaderText = "Description";
+                dgvBillingItems.Columns["Amount"].HeaderText = "Amount";
+                dgvBillingItems.Columns["BillingStatus"].HeaderText = "Status";
+
+                dgvBillingItems.Columns["ServiceDate"].DefaultCellStyle.Format = "MMMM dd, yyyy";
+                dgvBillingItems.Columns["Amount"].DefaultCellStyle.Format = "C2";
+                dgvBillingItems.Columns["Amount"].DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("fil-PH");
+                dgvBillingItems.Columns["Amount"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
+                Functions.BillingGridColorSetter(dgvBillingItems);
+                Functions.AutoSizeColumnToFitEqually(dgvBillingItems);
+
+            }
+
+            // Setup Payments Grid
+            if (dgvPaymentHistory.Columns.Count > 0)
+            {
+                dgvPaymentHistory.Columns["PaymentID"].Visible = false;
+                dgvPaymentHistory.Columns["PaymentDate"].HeaderText = "Date";
+                dgvPaymentHistory.Columns["BillingItem"].HeaderText = "Billing Item";
+                dgvPaymentHistory.Columns["AmountPaid"].HeaderText = "Amount";
+                dgvPaymentHistory.Columns["PaymentMethod"].HeaderText = "Method";
+
+                dgvPaymentHistory.Columns["PaymentDate"].DefaultCellStyle.Format = "MMMM dd, yyyy";
+                dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.Format = "C2";
+                dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("fil-PH");
+                dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                Functions.AutoSizeColumnToFitEqually(dgvPaymentHistory);
+            }
+        }
+        private void ClearReservationInto()
+        {
+            lblGuestValue.Text = "N/A";
+            lblRoomValue.Text = "N/A";
+            lblCheckInValue.Text = "N/A";
+            lblCheckOutValue.Text = "N/A";
+            lblStatusValue.Text = "N/A";
+        }
+        private void ClearFields()
+        {
+            lblTotalChargesValue.Text = "₱0.00";
+            lblTotalPaidValue.Text = "₱0.00";
+            lblTotalBalanceValue.Text = "₱0.00";
+        }
+        private void UpdateTotals()
+        {
+            decimal totalCharges = 0;
+            decimal totalPaid = 0;
+
+            if (billingTable != null)
+            {
+                foreach (DataRow row in billingTable.Rows)
+                    totalCharges += Convert.ToDecimal(row["Amount"]);
+
+            }
+
+            if (paymentsTable != null)
+            {
+                foreach (DataRow row in paymentsTable.Rows)
+                    totalPaid += Convert.ToDecimal(row["AmountPaid"]);
+            }
+
+            decimal balance = totalCharges - totalPaid;
+
+            var phCulture = new System.Globalization.CultureInfo("fil-PH");
+            lblTotalChargesValue.Text = totalCharges.ToString("C2", phCulture);
+            lblTotalPaidValue.Text = totalPaid.ToString("C2", phCulture);
+            lblTotalBalanceValue.Text = balance.ToString("C2", phCulture);
+
+            if (balance > 0) lblTotalBalanceValue.ForeColor = Color.Red; 
+            else if (balance < 0) lblTotalBalanceValue.ForeColor = Color.Blue;
+            else lblTotalBalanceValue.ForeColor = Color.Green;
+            
+
+            // Enable/disable payment button based on balance
+            processPaymentToolStripMenuItem.Enabled = balance > 0 && reservationId > 0;
+        }
+        private void LoadReservationBilling(int reservationId)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void processPaymentToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addChargeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void printToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private async void cbReservation_SelectedIndexChanged(object sender, EventArgs e) 
+        {
+            if (cbReservation.SelectedValue != null && cbReservation.SelectedValue is int)
+            {
+                reservationId = (int)cbReservation.SelectedValue;
+                await UpdateBilingInfo(reservationId);
+            }
+        }
+    }
+}
