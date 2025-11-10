@@ -73,17 +73,29 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FormBillingPayments.cs">
+    <Compile Include="Billing\FormSelectReservationBilling.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBillingPayments.Designer.cs">
+    <Compile Include="Billing\FormSelectReservationBilling.Designer.cs">
+      <DependentUpon>FormSelectReservationBilling.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CheckInAndOut\FormCheckOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CheckInAndOut\FormCheckOut.Designer.cs">
+      <DependentUpon>FormCheckOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\FormBillingPayments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Billing\FormBillingPayments.Designer.cs">
       <DependentUpon>FormBillingPayments.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormCheckInOut.cs">
+    <Compile Include="CheckInAndOut\FormCheckIn.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormCheckInOut.Designer.cs">
-      <DependentUpon>FormCheckInOut.cs</DependentUpon>
+    <Compile Include="CheckInAndOut\FormCheckIn.Designer.cs">
+      <DependentUpon>FormCheckIn.cs</DependentUpon>
     </Compile>
     <Compile Include="FormMain.cs">
       <SubType>Form</SubType>
@@ -132,6 +144,12 @@
     </Compile>
     <Compile Include="Reservations\FormReservation.Designer.cs">
       <DependentUpon>FormReservation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reservations\FormSelectRoomReservation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\FormSelectRoomReservation.Designer.cs">
+      <DependentUpon>FormSelectRoomReservation.cs</DependentUpon>
     </Compile>
     <Compile Include="RoomManagement\FormAddRoom.cs">
       <SubType>Form</SubType>
@@ -182,6 +200,18 @@
     <Compile Include="User\FormManageUser.Designer.cs">
       <DependentUpon>FormManageUser.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Billing\FormBillingPayments.resx">
+      <DependentUpon>FormBillingPayments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\FormSelectReservationBilling.resx">
+      <DependentUpon>FormSelectReservationBilling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CheckInAndOut\FormCheckIn.resx">
+      <DependentUpon>FormCheckIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CheckInAndOut\FormCheckOut.resx">
+      <DependentUpon>FormCheckOut.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -199,6 +229,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reservations\FormAddReservations.resx">
       <DependentUpon>FormAddReservations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\FormSelectRoomReservation.resx">
+      <DependentUpon>FormSelectRoomReservation.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Services\FormAddService.resx">
       <DependentUpon>FormAddService.cs</DependentUpon>
