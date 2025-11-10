@@ -158,7 +158,7 @@ namespace HotelMaster_Pro.Common.Utilities
                         row.DefaultCellStyle.BackColor = Color.LightBlue;
                         break;
                     case "Cancelled":
-                        row.DefaultCellStyle.BackColor = Color.LightPink;
+                        row.DefaultCellStyle.BackColor = Color.Pink;
                         break;
                     case "CheckedOut":
                         row.DefaultCellStyle.BackColor = Color.LightGray;
@@ -270,6 +270,56 @@ namespace HotelMaster_Pro.Common.Utilities
                     case "Checked-In":
                         row.DefaultCellStyle.BackColor = Color.LightBlue;
                         break;
+                }
+            }
+        }
+        public static void CheckInGridColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                DateTime checkInDate = Convert.ToDateTime(row.Cells["CheckInDate"].Value).Date;
+                DateTime today = DateTime.Today;
+                if (checkInDate == today) row.DefaultCellStyle.BackColor = Color.LightGreen; 
+                else if (checkInDate > today) row.DefaultCellStyle.BackColor = Color.White;
+                else row.DefaultCellStyle.BackColor = Color.LightSalmon;
+            }
+        }
+
+        public static void CheckOutGridColorSetter(DataGridView dgvCheckOutList)
+        {
+            foreach (DataGridViewRow row in dgvCheckOutList.Rows)
+            {
+                DateTime checkOutDate = Convert.ToDateTime(row.Cells["CheckOutDate"].Value);
+                decimal balance = Convert.ToDecimal(row.Cells["Balance"].Value);
+
+                if (checkOutDate < DateTime.Today)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightSalmon; // Overdue
+                }
+                else if (checkOutDate == DateTime.Today)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightYellow; // Today
+                }
+
+                if (balance > 0)
+                {
+                    row.Cells["Balance"].Style.ForeColor = Color.Red;
+                    row.Cells["Balance"].Style.Font = new Font(dgvCheckOutList.Font, FontStyle.Bold);
+                }
+            }
+        }
+        public static void BillingGridColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                string status = row.Cells["BillingStatus"].Value?.ToString();
+                if (status == "Unpaid")
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightPink;
+                }
+                else if (status == "Paid")
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightGreen;
                 }
             }
         }
