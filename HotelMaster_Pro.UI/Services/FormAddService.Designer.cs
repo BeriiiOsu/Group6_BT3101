@@ -29,27 +29,27 @@
         private void InitializeComponent()
         {
             this.kryptonPanel4 = new Krypton.Toolkit.KryptonPanel();
+            this.kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
+            this.btnAddService = new Krypton.Toolkit.KryptonButton();
+            this.btnClose = new Krypton.Toolkit.KryptonButton();
             this.kryptonGroupBox3 = new Krypton.Toolkit.KryptonGroupBox();
+            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             this.numPrice = new Krypton.Toolkit.KryptonNumericUpDown();
             this.kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             this.txtDescription = new Krypton.Toolkit.KryptonTextBox();
             this.txtServiceName = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
-            this.btnClose = new Krypton.Toolkit.KryptonButton();
-            this.btnAddService = new Krypton.Toolkit.KryptonButton();
-            this.kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
             this.kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
             this.lblHeader = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel4)).BeginInit();
             this.kryptonPanel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
+            this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3.Panel)).BeginInit();
             this.kryptonGroupBox3.Panel.SuspendLayout();
             this.kryptonGroupBox3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
-            this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
             this.kryptonPanel2.SuspendLayout();
             this.SuspendLayout();
@@ -61,9 +61,56 @@
             this.kryptonPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.kryptonPanel4.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel4.Name = "kryptonPanel4";
-            this.kryptonPanel4.Size = new System.Drawing.Size(365, 365);
+            this.kryptonPanel4.Size = new System.Drawing.Size(365, 337);
             this.kryptonPanel4.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel4.TabIndex = 23;
+            // 
+            // kryptonPanel1
+            // 
+            this.kryptonPanel1.Controls.Add(this.btnAddService);
+            this.kryptonPanel1.Controls.Add(this.btnClose);
+            this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.kryptonPanel1.Location = new System.Drawing.Point(0, 283);
+            this.kryptonPanel1.Name = "kryptonPanel1";
+            this.kryptonPanel1.Size = new System.Drawing.Size(365, 54);
+            this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.Transparent;
+            this.kryptonPanel1.TabIndex = 19;
+            // 
+            // btnAddService
+            // 
+            this.btnAddService.Location = new System.Drawing.Point(186, 10);
+            this.btnAddService.Margin = new System.Windows.Forms.Padding(5, 2, 55, 2);
+            this.btnAddService.Name = "btnAddService";
+            this.btnAddService.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
+            this.btnAddService.Size = new System.Drawing.Size(94, 33);
+            this.btnAddService.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
+            this.btnAddService.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnAddService.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnAddService.StateCommon.Border.Rounding = 12F;
+            this.btnAddService.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnAddService.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddService.TabIndex = 17;
+            this.btnAddService.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnAddService.Values.Text = "Add Service";
+            this.btnAddService.Click += new System.EventHandler(this.btnAddService_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.Location = new System.Drawing.Point(291, 10);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(2, 2, 55, 2);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
+            this.btnClose.Size = new System.Drawing.Size(65, 33);
+            this.btnClose.StateCommon.Back.Color1 = System.Drawing.Color.Red;
+            this.btnClose.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnClose.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnClose.StateCommon.Border.Rounding = 12F;
+            this.btnClose.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnClose.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.TabIndex = 18;
+            this.btnClose.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnClose.Values.Text = "Close";
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // kryptonGroupBox3
             // 
@@ -90,6 +137,16 @@
             this.kryptonGroupBox3.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonGroupBox3.TabIndex = 4;
             this.kryptonGroupBox3.Values.Heading = "Service Details";
+            // 
+            // kryptonLabel1
+            // 
+            this.kryptonLabel1.Location = new System.Drawing.Point(89, 139);
+            this.kryptonLabel1.Name = "kryptonLabel1";
+            this.kryptonLabel1.Size = new System.Drawing.Size(19, 17);
+            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9F);
+            this.kryptonLabel1.TabIndex = 13;
+            this.kryptonLabel1.Values.Text = "₱";
             // 
             // kryptonLabel4
             // 
@@ -195,53 +252,6 @@
             this.kryptonLabel3.TabIndex = 4;
             this.kryptonLabel3.Values.Text = "Service name *:";
             // 
-            // btnClose
-            // 
-            this.btnClose.Location = new System.Drawing.Point(291, 10);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(2, 2, 55, 2);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
-            this.btnClose.Size = new System.Drawing.Size(65, 33);
-            this.btnClose.StateCommon.Back.Color1 = System.Drawing.Color.Red;
-            this.btnClose.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnClose.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnClose.StateCommon.Border.Rounding = 12F;
-            this.btnClose.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnClose.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.TabIndex = 18;
-            this.btnClose.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnClose.Values.Text = "Close";
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
-            // btnAddService
-            // 
-            this.btnAddService.Location = new System.Drawing.Point(186, 10);
-            this.btnAddService.Margin = new System.Windows.Forms.Padding(5, 2, 55, 2);
-            this.btnAddService.Name = "btnAddService";
-            this.btnAddService.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
-            this.btnAddService.Size = new System.Drawing.Size(94, 33);
-            this.btnAddService.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
-            this.btnAddService.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnAddService.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnAddService.StateCommon.Border.Rounding = 12F;
-            this.btnAddService.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnAddService.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddService.TabIndex = 17;
-            this.btnAddService.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnAddService.Values.Text = "Add Service";
-            this.btnAddService.Click += new System.EventHandler(this.btnAddService_Click);
-            // 
-            // kryptonPanel1
-            // 
-            this.kryptonPanel1.Controls.Add(this.btnAddService);
-            this.kryptonPanel1.Controls.Add(this.btnClose);
-            this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonPanel1.Location = new System.Drawing.Point(0, 311);
-            this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(365, 54);
-            this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.Transparent;
-            this.kryptonPanel1.TabIndex = 19;
-            // 
             // kryptonPanel2
             // 
             this.kryptonPanel2.Controls.Add(this.lblHeader);
@@ -262,27 +272,17 @@
             this.lblHeader.TabIndex = 0;
             this.lblHeader.Values.Text = "Services";
             // 
-            // kryptonLabel1
-            // 
-            this.kryptonLabel1.Location = new System.Drawing.Point(89, 139);
-            this.kryptonLabel1.Name = "kryptonLabel1";
-            this.kryptonLabel1.Size = new System.Drawing.Size(19, 17);
-            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9F);
-            this.kryptonLabel1.TabIndex = 13;
-            this.kryptonLabel1.Values.Text = "₱";
-            // 
             // FormAddService
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(365, 365);
+            this.ClientSize = new System.Drawing.Size(365, 337);
             this.CloseBox = false;
-            this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel4);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(379, 382);
             this.MinimizeBox = false;
@@ -293,13 +293,13 @@
             this.Load += new System.EventHandler(this.FormAddService_Load);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel4)).EndInit();
             this.kryptonPanel4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).EndInit();
+            this.kryptonPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3.Panel)).EndInit();
             this.kryptonGroupBox3.Panel.ResumeLayout(false);
             this.kryptonGroupBox3.Panel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3)).EndInit();
             this.kryptonGroupBox3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).EndInit();
-            this.kryptonPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).EndInit();
             this.kryptonPanel2.ResumeLayout(false);
             this.kryptonPanel2.PerformLayout();
