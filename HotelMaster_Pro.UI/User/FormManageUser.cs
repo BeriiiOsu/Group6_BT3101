@@ -88,7 +88,12 @@ namespace HotelMaster_Pro.UI.User
         private async void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormAddUser formAddUser = new FormAddUser();
-            if(selectedUserId == 0)
+            if(selectedUserId == SessionManager.CurrentUser.userId)
+            {
+                MessageBox.Show("You cannot edit the currently logged-in user from here.", "Action Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (selectedUserId == 0)
             {
                 MessageBox.Show("No user selected for editing.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -102,7 +107,12 @@ namespace HotelMaster_Pro.UI.User
 
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if(selectedUserId == 0)
+            if (selectedUserId == SessionManager.CurrentUser.userId)
+            {
+                MessageBox.Show("You cannot delete the currently logged-in user from here.", "Action Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (selectedUserId == 0)
             {
                 MessageBox.Show("No user selected for deletion.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
