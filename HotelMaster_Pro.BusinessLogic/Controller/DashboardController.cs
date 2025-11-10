@@ -21,6 +21,16 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             }
         }
 
+        public async Task<DataTable> GetAvailableRoomsForDate(DateTime selectedDate)
+        {
+            try { return await _dashboardRepository.GetAvailableRoomsForDate(selectedDate); }
+            catch (Exception ex) 
+            {
+                await Logs.LogErrorAsync($"Error retrieving available rooms for date: {ex.Message}");
+                throw new Exception($"Error in GetAvailableRoomsForDate: {ex.Message}", ex);
+            }
+        }
+
         public async Task<object> GetGuestCount()
         {
             try { return await _dashboardRepository.GetGuestCount(); }
