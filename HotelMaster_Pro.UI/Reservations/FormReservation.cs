@@ -22,6 +22,7 @@ namespace HotelMaster_Pro.UI.Reservations
         {
             tmp.Start();
             await LoadReservations();
+            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Opened Reservation Management");
         }
         private async Task LoadReservations()
         {
@@ -86,6 +87,9 @@ namespace HotelMaster_Pro.UI.Reservations
                 dgvReservations.Columns["TotalAmount"].HeaderText = "Total";
                 dgvReservations.Columns["TotalAmount"].DefaultCellStyle.Format = "C2";
                 dgvReservations.Columns["TotalAmount"].DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("fil-PH");
+
+                dgvReservations.Columns["CreatedBy"].HeaderText = "Created By";
+                dgvReservations.Columns["CreatedBy"].Visible = SessionManager.HasPermission("ViewCreatedBy");
                 Functions.AutoSizeColumnToFitEquallyResizable(dgvReservations);
                 Functions.ReservationDataGridViewColorSetter(dgvReservations);
             }
@@ -144,15 +148,23 @@ namespace HotelMaster_Pro.UI.Reservations
         private async void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormEditReservations formReservation = new FormEditReservations();
-            if(selectedReservationId == 0)
+            try
             {
-                MessageBox.Show("No reservation selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                if (selectedReservationId == 0)
+                {
+                    MessageBox.Show("No reservation selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                formReservation.selectedReservationId = selectedReservationId;
+                formReservation.selectedReservationRow = dgvReservations.CurrentRow;
+                formReservation.ShowDialog();
+                await LoadReservations();
             }
-            formReservation.selectedReservationId = selectedReservationId;
-            formReservation.selectedReservationRow = dgvReservations.CurrentRow;
-            formReservation.ShowDialog();
-            await LoadReservations();
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error editing reservation: {ex.Message}");
+                MessageBox.Show($"Error editing reservation: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void dgvReservations_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
