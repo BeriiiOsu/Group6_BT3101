@@ -36,8 +36,9 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Krypton.Toolkit, Version=95.25.8.235, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.95.25.8.235\lib\net48\Krypton.Toolkit.dll</HintPath>
+    <Reference Include="Krypton.Toolkit, Version=95.25.10.293, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.95.25.10.293\lib\net48\Krypton.Toolkit.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
@@ -54,6 +55,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\BillingController.cs" />
+    <Compile Include="Controller\CheckInController.cs" />
+    <Compile Include="Controller\CheckOutController.cs" />
     <Compile Include="Controller\DashboardController.cs" />
     <Compile Include="Controller\GuestController.cs" />
     <Compile Include="Controller\ReservationController.cs" />
@@ -61,6 +65,9 @@
     <Compile Include="Controller\RoomTypeController.cs" />
     <Compile Include="Controller\ServiceController.cs" />
     <Compile Include="Controller\UserController.cs" />
+    <Compile Include="Exceptions\CheckInForm\InvalidReservationIdException.cs" />
+    <Compile Include="Exceptions\CheckOutForm\InvalidBalanceException.cs" />
+    <Compile Include="Exceptions\CheckOutForm\InvalidCheckOutRowException.cs" />
     <Compile Include="Exceptions\GuestForm\AddressException.cs" />
     <Compile Include="Exceptions\GuestForm\DateOfBirthException.cs" />
     <Compile Include="Exceptions\GuestForm\DeleteGuestException.cs" />
@@ -96,6 +103,9 @@
     <Compile Include="Exceptions\UserForm\UserInvalidUsernameException.cs" />
     <Compile Include="Exceptions\UserForm\UserNullException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\BillingRepository.cs" />
+    <Compile Include="Repository\CheckInRepository.cs" />
+    <Compile Include="Repository\CheckOutRepository.cs" />
     <Compile Include="Repository\DashboardRepository.cs" />
     <Compile Include="Repository\GuestRepository.cs" />
     <Compile Include="Repository\ReservationRepository.cs" />
