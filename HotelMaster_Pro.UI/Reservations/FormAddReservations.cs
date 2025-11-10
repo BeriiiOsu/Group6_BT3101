@@ -58,6 +58,7 @@ namespace HotelMaster_Pro.UI.Reservations
             cbStatus.Enabled = false;
             cbStatus.Items.AddRange(status);
             cbStatus.SelectedIndex = 0;
+            //
             roomsTable = await reservationController.GetAvailableRooms(dtpCheckIn.Value, dtpCheckOut.Value);
 
             if (roomsTable != null && roomsTable.Rows.Count > 0)
@@ -76,6 +77,30 @@ namespace HotelMaster_Pro.UI.Reservations
                 lblRate.Text = "N/A";
                 lblTotal.Text = "₱0.00";
                 await Logs.LogWarningAsync("No rooms found in database");
+            }
+        }
+        private async void btnSelectRoom_Click(object sender, EventArgs e)
+        {
+            if (dtpCheckIn.Value >= dtpCheckOut.Value)
+            {
+                MessageBox.Show("Check-out date must be after check-in date.",
+                    "Invalid Dates", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            FormSelectRoomReservation fsrr = new FormSelectRoomReservation();
+
+            fsrr.CheckInDate = dtpCheckIn.Value;
+            fsrr.CheckOutDate = dtpCheckOut.Value;
+
+            if (fsrr.ShowDialog() == DialogResult.OK && fsrr.SelectedRoomId > 0)
+            {
+                //
+                cbRoom.SelectedValue = fsrr.SelectedRoomId;
+
+                await UpdateRoomInfo();
+
+                await Logs.LogInformationAsync($"Room {fsrr.SelectedRoomNumber} (ID: {fsrr.SelectedRoomId}) selected via dialog");
             }
         }
         private async Task UpdateRoomInfo()
@@ -163,20 +188,28 @@ namespace HotelMaster_Pro.UI.Reservations
 
         private async void btnSave_Click(object sender, EventArgs e)
         {
-            ReservationController reservationController = new ReservationController();
-            ReservationModel rm = new ReservationModel() 
-            { 
-                GuestId = selectedGuestId,
-                RoomId = int.Parse(cbRoom.SelectedValue.ToString()),
-                CheckInDate = dtpCheckIn.Value,
-                CheckOutDate = dtpCheckOut.Value,
-                CreatedBy = SessionManager.CurrentUser.userId
-            };
+            try
+            {
+                ReservationController reservationController = new ReservationController();
+                if (!reservationController.ValidatedReservation(lblGuestName.Text, cbRoom.Text)) return;
+                    ReservationModel rm = new ReservationModel()
+                    {
+                        GuestId = selectedGuestId,
+                        RoomId = int.Parse(cbRoom.SelectedValue.ToString()),
+                        CheckInDate = dtpCheckIn.Value,
+                        CheckOutDate = dtpCheckOut.Value,
+                        CreatedBy = SessionManager.CurrentUser.userId
+                    };
+                await reservationController.SaveReservationDetails(rm, lblGuestName.Text);
 
-            if (!reservationController.isValidated(rm)) return;
-            await reservationController.SaveReservationDetails(rm, lblGuestName.Text);
-            
-            this.Close();
+                this.Close();
+            }catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error adding reservation: {ex.Message}");
+            }
         }
+
+        
     }
 }
