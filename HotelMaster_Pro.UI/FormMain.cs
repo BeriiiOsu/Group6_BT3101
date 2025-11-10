@@ -5,12 +5,16 @@ using System;
 using System.Threading.Tasks;
 using HotelMaster_Pro.UI.Reservations;
 using System.Windows.Forms;
+using HotelMaster_Pro.UI.CheckInAndOut;
+using HotelMaster_Pro.UI.Billing;
 
 namespace HotelMaster_Pro.UI
 {
     public partial class FormMain : KryptonForm
     {
         private KryptonForm currentForm = null;
+        private bool isCheckInOutExpanded = false;
+        private Timer subMenuAnimationTimer;
         public FormMain()
         {
             InitializeComponent();
@@ -23,9 +27,19 @@ namespace HotelMaster_Pro.UI
             footer.Values.Description = $"Welcome, {SessionManager.CurrentUser.fullname}!";
             this.Text = $"HotelMaster Pro - Dashboard ({SessionManager.CurrentUser.role})";
             SetUpPermissions();
+            SetUpButtons();
             OpenChildForm(new FormDashboardStats());
         }
-        
+
+        private void SetUpButtons()
+        {
+            btnInAndOut.Values.Text = "Check-In / Check-Out ▶";
+            btnCheckIn.Visible = false;
+            btnCheckIn.Height = 0;
+            btnCheckOut.Visible = false;
+            btnCheckOut.Height = 0;
+        }
+
         private void SetUpPermissions()
         {
             btnGuestManagement.Enabled = SessionManager.HasPermission("ManageGuests");
@@ -123,21 +137,29 @@ namespace HotelMaster_Pro.UI
             this.Cursor = Cursors.Default;
             btnReservation.Enabled = true;
         }
-        private async Task OpenCheckInAndOutForm()
+        private void OpenCheckInForm()
         {
-            using (FormCheckInOut checkInAndOut = new FormCheckInOut())
-            {
-                checkInAndOut.ShowDialog();
-                //await LoadDashboardStats();
-            }
+            btnCheckIn.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormCheckIn());
+            this.Cursor = Cursors.Default;
+            btnCheckIn.Enabled = true;
         }
-        private async Task OpenBillingForm()
+        private void OpenCheckOutForm()
         {
-            using (FormBillingPayments billing = new FormBillingPayments())
-            {
-                billing.ShowDialog();
-                //await LoadDashboardStats();
-            }
+            btnCheckIn.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormCheckOut());
+            this.Cursor = Cursors.Default;
+            btnCheckIn.Enabled = true;
+        }
+        private void OpenBillingForm()
+        {
+            btnBilling.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormBillingPayments());
+            this.Cursor = Cursors.Default;
+            btnBilling.Enabled = true;
         }
         private void OpenServicesForm()
         {
@@ -153,12 +175,13 @@ namespace HotelMaster_Pro.UI
         private void btnDashboard_Click(object sender, EventArgs e) { OpenChildForm(new FormDashboardStats()); }
         private void btnGuestManagement_Click(object sender, EventArgs e) { OpenGuestManagementForm(); }
         private void btnRoomManagement_Click(object sender, EventArgs e) { OpenRoomManagementForm(); }
+        private void btnReservation_Click(object sender, EventArgs e) { OpenReservationForm(); }
+        private void btnInAndOut_Click(object sender, EventArgs e)  { AnimateDropButton(); }
 
-        private async void btnReservation_Click(object sender, EventArgs e) { OpenReservationForm(); }
+        private void btnCheckIn_Click(object sender, EventArgs e) { OpenCheckInForm(); }
+        private void btnCheckOut_Click(object sender, EventArgs e) { OpenCheckOutForm(); }
 
-        private async void btnInAndOut_Click(object sender, EventArgs e) { await OpenCheckInAndOutForm(); }
-
-        private async void btnBilling_Click(object sender, EventArgs e) { await OpenBillingForm(); }
+        private void btnBilling_Click(object sender, EventArgs e) { OpenBillingForm(); }
 
         private void btnServices_Click(object sender, EventArgs e) { OpenServicesForm(); }
         
@@ -176,9 +199,78 @@ namespace HotelMaster_Pro.UI
             formManageUser.ShowDialog();
         }
 
-        private void archiveToolStripMenuItem_Click(object sender, EventArgs e)
+        private void AnimateDropButton()
         {
+            isCheckInOutExpanded = !isCheckInOutExpanded;
+            btnInAndOut.Values.Text = isCheckInOutExpanded ? "Check-In / Check-Out ▼" : "Check-In / Check-Out ▶";
 
+            if (subMenuAnimationTimer != null && subMenuAnimationTimer.Enabled)
+            {
+                subMenuAnimationTimer.Stop();
+                subMenuAnimationTimer.Dispose();
+            }
+
+            subMenuAnimationTimer = new Timer();
+            subMenuAnimationTimer.Interval = 10; // smooth animation (10ms interval)
+
+            const int targetHeight = 45; // target height for sub-buttons
+            const int animationStep = 5; // pixels to change per tick
+
+            subMenuAnimationTimer.Tick += (s, args) =>
+            {
+                if (isCheckInOutExpanded)
+                {
+                    // expanding animation
+                    if (btnCheckIn.Height < targetHeight)
+                    {
+                        // make buttons visible
+                        btnCheckIn.Visible = true;
+                        btnCheckOut.Visible = true;
+
+                        // Increase height
+                        int newHeight = Math.Min(btnCheckIn.Height + animationStep, targetHeight);
+                        btnCheckIn.Height = newHeight;
+                        btnCheckOut.Height = newHeight;
+
+                        // update layout
+                        flowLayoutPanel1.PerformLayout();
+                    }
+                    else
+                    {
+                        // animation complete
+                        btnCheckIn.Height = targetHeight;
+                        btnCheckOut.Height = targetHeight;
+                        subMenuAnimationTimer.Stop();
+                        subMenuAnimationTimer.Dispose();
+                    }
+                }
+                else
+                {
+                    // collapsing animation
+                    if (btnCheckIn.Height > 0)
+                    {
+                        // decrease height
+                        int newHeight = Math.Max(btnCheckIn.Height - animationStep, 0);
+                        btnCheckIn.Height = newHeight;
+                        btnCheckOut.Height = newHeight;
+
+                        // update layout
+                        flowLayoutPanel1.PerformLayout();
+                    }
+                    else
+                    {
+                        // hide buttons
+                        btnCheckIn.Height = 0;
+                        btnCheckOut.Height = 0;
+                        btnCheckIn.Visible = false;
+                        btnCheckOut.Visible = false;
+                        subMenuAnimationTimer.Stop();
+                        subMenuAnimationTimer.Dispose();
+                    }
+                }
+            };
+
+            subMenuAnimationTimer.Start();
         }
     }
 }
