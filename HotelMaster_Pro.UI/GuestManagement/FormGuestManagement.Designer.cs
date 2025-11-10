@@ -104,7 +104,7 @@
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.kryptonPanel2);
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvGuestList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(1545, 630);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(1545, 658);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -258,7 +258,7 @@
             this.dgvGuestList.Name = "dgvGuestList";
             this.dgvGuestList.RowHeadersWidth = 51;
             this.dgvGuestList.RowTemplate.Height = 24;
-            this.dgvGuestList.Size = new System.Drawing.Size(1535, 512);
+            this.dgvGuestList.Size = new System.Drawing.Size(1535, 540);
             this.dgvGuestList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvGuestList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvGuestList.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -306,11 +306,13 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1545, 678);
+            this.ClientSize = new System.Drawing.Size(1553, 678);
             this.CloseBox = false;
+            this.ControlBox = false;
             this.Controls.Add(this.kryptonGroupBox3);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(1204, 723);
