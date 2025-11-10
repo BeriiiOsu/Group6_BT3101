@@ -32,9 +32,11 @@
             this.lblHeader = new Krypton.Toolkit.KryptonLabel();
             this.kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
             this.kryptonGroupBox2 = new Krypton.Toolkit.KryptonGroupBox();
+            this.dtpCheckOut = new Krypton.Toolkit.KryptonDateTimePicker();
             this.kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
             this.lblTotal = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel21 = new Krypton.Toolkit.KryptonLabel();
+            this.dtpCheckIn = new Krypton.Toolkit.KryptonDateTimePicker();
             this.lblRate = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel19 = new Krypton.Toolkit.KryptonLabel();
             this.lblRoomType = new Krypton.Toolkit.KryptonLabel();
@@ -50,8 +52,6 @@
             this.kryptonGroupBox1 = new Krypton.Toolkit.KryptonGroupBox();
             this.btnCancel = new Krypton.Toolkit.KryptonButton();
             this.btnSave = new Krypton.Toolkit.KryptonButton();
-            this.dtpCheckOut = new Krypton.Toolkit.KryptonDateTimePicker();
-            this.dtpCheckIn = new Krypton.Toolkit.KryptonDateTimePicker();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel3)).BeginInit();
             this.kryptonPanel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
@@ -107,7 +107,7 @@
             this.kryptonGroupBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonGroupBox2.Location = new System.Drawing.Point(19, 6);
+            this.kryptonGroupBox2.Location = new System.Drawing.Point(12, 6);
             // 
             // kryptonGroupBox2.Panel
             // 
@@ -126,7 +126,7 @@
             this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonlabel);
             this.kryptonGroupBox2.Panel.Controls.Add(this.cbRoom);
             this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonLabel18);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(482, 458);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(489, 458);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -138,6 +138,23 @@
             this.kryptonGroupBox2.Values.Description = "* Required";
             this.kryptonGroupBox2.Values.Heading = "Reservation Details";
             // 
+            // dtpCheckOut
+            // 
+            this.dtpCheckOut.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dtpCheckOut.CalendarTodayDate = new System.DateTime(((long)(0)));
+            this.dtpCheckOut.CustomFormat = "MMMM dd, yyyy hh:mm tt";
+            this.dtpCheckOut.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpCheckOut.Location = new System.Drawing.Point(131, 108);
+            this.dtpCheckOut.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
+            this.dtpCheckOut.Name = "dtpCheckOut";
+            this.dtpCheckOut.Size = new System.Drawing.Size(324, 32);
+            this.dtpCheckOut.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.dtpCheckOut.StateCommon.Border.Rounding = 12F;
+            this.dtpCheckOut.StateCommon.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpCheckOut.TabIndex = 46;
+            this.dtpCheckOut.ValueChanged += new System.EventHandler(this.dtpCheckOut_ValueChanged);
+            // 
             // kryptonPanel1
             // 
             this.kryptonPanel1.Controls.Add(this.lblTotal);
@@ -145,7 +162,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 380);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(472, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(479, 48);
             this.kryptonPanel1.TabIndex = 41;
             // 
             // lblTotal
@@ -167,6 +184,23 @@
             this.kryptonLabel21.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel21.TabIndex = 43;
             this.kryptonLabel21.Values.Text = "Total: ";
+            // 
+            // dtpCheckIn
+            // 
+            this.dtpCheckIn.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dtpCheckIn.CalendarTodayDate = new System.DateTime(((long)(0)));
+            this.dtpCheckIn.CustomFormat = "MMMM dd, yyyy hh:mm tt";
+            this.dtpCheckIn.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpCheckIn.Location = new System.Drawing.Point(131, 54);
+            this.dtpCheckIn.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
+            this.dtpCheckIn.Name = "dtpCheckIn";
+            this.dtpCheckIn.Size = new System.Drawing.Size(324, 32);
+            this.dtpCheckIn.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.dtpCheckIn.StateCommon.Border.Rounding = 12F;
+            this.dtpCheckIn.StateCommon.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpCheckIn.TabIndex = 45;
+            this.dtpCheckIn.ValueChanged += new System.EventHandler(this.dtpCheckIn_ValueChanged);
             // 
             // lblRate
             // 
@@ -226,7 +260,7 @@
             this.cbStatus.DropDownWidth = 129;
             this.cbStatus.Location = new System.Drawing.Point(131, 217);
             this.cbStatus.Name = "cbStatus";
-            this.cbStatus.Size = new System.Drawing.Size(215, 33);
+            this.cbStatus.Size = new System.Drawing.Size(222, 33);
             this.cbStatus.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
             this.cbStatus.StateCommon.ComboBox.Border.Rounding = 12F;
             this.cbStatus.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -281,7 +315,7 @@
             this.cbRoom.DropDownWidth = 129;
             this.cbRoom.Location = new System.Drawing.Point(131, 161);
             this.cbRoom.Name = "cbRoom";
-            this.cbRoom.Size = new System.Drawing.Size(215, 33);
+            this.cbRoom.Size = new System.Drawing.Size(222, 33);
             this.cbRoom.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
             this.cbRoom.StateCommon.ComboBox.Border.Rounding = 12F;
             this.cbRoom.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -347,52 +381,22 @@
             this.btnSave.Values.Text = "Save";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
-            // dtpCheckOut
-            // 
-            this.dtpCheckOut.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dtpCheckOut.CalendarTodayDate = new System.DateTime(((long)(0)));
-            this.dtpCheckOut.CustomFormat = "MMMM dd, yyyy hh:mm tt";
-            this.dtpCheckOut.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpCheckOut.Location = new System.Drawing.Point(131, 108);
-            this.dtpCheckOut.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
-            this.dtpCheckOut.Name = "dtpCheckOut";
-            this.dtpCheckOut.Size = new System.Drawing.Size(317, 32);
-            this.dtpCheckOut.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.dtpCheckOut.StateCommon.Border.Rounding = 12F;
-            this.dtpCheckOut.StateCommon.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpCheckOut.TabIndex = 46;
-            this.dtpCheckOut.ValueChanged += new System.EventHandler(this.dtpCheckOut_ValueChanged);
-            // 
-            // dtpCheckIn
-            // 
-            this.dtpCheckIn.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dtpCheckIn.CalendarTodayDate = new System.DateTime(((long)(0)));
-            this.dtpCheckIn.CustomFormat = "MMMM dd, yyyy hh:mm tt";
-            this.dtpCheckIn.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpCheckIn.Location = new System.Drawing.Point(131, 54);
-            this.dtpCheckIn.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
-            this.dtpCheckIn.Name = "dtpCheckIn";
-            this.dtpCheckIn.Size = new System.Drawing.Size(317, 32);
-            this.dtpCheckIn.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.dtpCheckIn.StateCommon.Border.Rounding = 12F;
-            this.dtpCheckIn.StateCommon.Content.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpCheckIn.TabIndex = 45;
-            this.dtpCheckIn.ValueChanged += new System.EventHandler(this.dtpCheckIn_ValueChanged);
-            // 
             // FormEditReservations
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.ClientSize = new System.Drawing.Size(517, 673);
+            this.CloseBox = false;
             this.ControlBox = false;
             this.Controls.Add(this.kryptonGroupBox1);
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel3);
+            this.Location = new System.Drawing.Point(0, 0);
             this.Margin = new System.Windows.Forms.Padding(2);
+            this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(531, 695);
+            this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(531, 695);
             this.Name = "FormEditReservations";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
