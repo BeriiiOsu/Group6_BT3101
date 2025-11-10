@@ -98,6 +98,11 @@
     <Build Include="dbo\Views\vw_LoadRecentReservations.sql" />
     <Build Include="dbo\Views\vw_ReservationCalendar.sql" />
     <Build Include="dbo\StoredProcedure\usp_LoadOccupiedRoomsForDate.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetAvailableRoomsForDate.sql" />
+    <Build Include="dbo\Views\vw_GetAllCheckIns.sql" />
+    <Build Include="dbo\Views\vw_GetAllCheckOuts.sql" />
+    <Build Include="dbo\Views\vw_GetAllActiveReservations.sql" />
+    <Build Include="dbo\Views\vw_GetAllAvailableReservation.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
