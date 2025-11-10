@@ -64,14 +64,14 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(754, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(750, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 1;
             // 
             // kryptonLabel2
             // 
             this.kryptonLabel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel2.Location = new System.Drawing.Point(493, 28);
+            this.kryptonLabel2.Location = new System.Drawing.Point(489, 28);
             this.kryptonLabel2.Name = "kryptonLabel2";
             this.kryptonLabel2.Size = new System.Drawing.Size(258, 17);
             this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -101,7 +101,7 @@
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvServices);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(730, 236);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(726, 213);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -119,7 +119,7 @@
             this.dgvServices.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvServices.Location = new System.Drawing.Point(0, 0);
             this.dgvServices.Name = "dgvServices";
-            this.dgvServices.Size = new System.Drawing.Size(720, 206);
+            this.dgvServices.Size = new System.Drawing.Size(716, 183);
             this.dgvServices.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvServices.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvServices.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -129,7 +129,7 @@
             // lblTotalServicesCount
             // 
             this.lblTotalServicesCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblTotalServicesCount.Location = new System.Drawing.Point(3, 248);
+            this.lblTotalServicesCount.Location = new System.Drawing.Point(3, 225);
             this.lblTotalServicesCount.Name = "lblTotalServicesCount";
             this.lblTotalServicesCount.Size = new System.Drawing.Size(109, 17);
             this.lblTotalServicesCount.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -176,7 +176,7 @@
             this.kryptonPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 48);
             this.kryptonPanel2.Name = "kryptonPanel2";
-            this.kryptonPanel2.Size = new System.Drawing.Size(754, 325);
+            this.kryptonPanel2.Size = new System.Drawing.Size(750, 302);
             this.kryptonPanel2.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel2.TabIndex = 21;
             // 
@@ -185,9 +185,9 @@
             this.kryptonPanel3.Controls.Add(this.btnNewService);
             this.kryptonPanel3.Controls.Add(this.txtSearch);
             this.kryptonPanel3.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonPanel3.Location = new System.Drawing.Point(0, 271);
+            this.kryptonPanel3.Location = new System.Drawing.Point(0, 248);
             this.kryptonPanel3.Name = "kryptonPanel3";
-            this.kryptonPanel3.Size = new System.Drawing.Size(754, 54);
+            this.kryptonPanel3.Size = new System.Drawing.Size(750, 54);
             this.kryptonPanel3.TabIndex = 7;
             // 
             // btnNewService
@@ -239,12 +239,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(754, 373);
-            this.CloseBox = false;
+            this.ClientSize = new System.Drawing.Size(758, 361);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormServices";
