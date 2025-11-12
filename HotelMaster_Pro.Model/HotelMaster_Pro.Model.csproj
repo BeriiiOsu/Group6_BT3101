@@ -50,7 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BillingModel.cs" />
-    <Compile Include="CountryInfoModel.cs" />
+    <Compile Include="ChargeModel.cs" />
     <Compile Include="GuestModel.cs" />
     <Compile Include="PaymentModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
