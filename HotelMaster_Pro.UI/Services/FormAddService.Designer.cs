@@ -61,7 +61,7 @@
             this.kryptonPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.kryptonPanel4.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel4.Name = "kryptonPanel4";
-            this.kryptonPanel4.Size = new System.Drawing.Size(365, 337);
+            this.kryptonPanel4.Size = new System.Drawing.Size(365, 365);
             this.kryptonPanel4.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel4.TabIndex = 23;
             // 
@@ -70,7 +70,7 @@
             this.kryptonPanel1.Controls.Add(this.btnAddService);
             this.kryptonPanel1.Controls.Add(this.btnClose);
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonPanel1.Location = new System.Drawing.Point(0, 283);
+            this.kryptonPanel1.Location = new System.Drawing.Point(0, 311);
             this.kryptonPanel1.Name = "kryptonPanel1";
             this.kryptonPanel1.Size = new System.Drawing.Size(365, 54);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.Transparent;
@@ -78,7 +78,7 @@
             // 
             // btnAddService
             // 
-            this.btnAddService.Location = new System.Drawing.Point(186, 10);
+            this.btnAddService.Location = new System.Drawing.Point(180, 19);
             this.btnAddService.Margin = new System.Windows.Forms.Padding(5, 2, 55, 2);
             this.btnAddService.Name = "btnAddService";
             this.btnAddService.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
@@ -96,7 +96,7 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(291, 10);
+            this.btnClose.Location = new System.Drawing.Point(285, 19);
             this.btnClose.Margin = new System.Windows.Forms.Padding(2, 2, 55, 2);
             this.btnClose.Name = "btnClose";
             this.btnClose.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
@@ -127,7 +127,7 @@
             this.kryptonGroupBox3.Panel.Controls.Add(this.txtDescription);
             this.kryptonGroupBox3.Panel.Controls.Add(this.txtServiceName);
             this.kryptonGroupBox3.Panel.Controls.Add(this.kryptonLabel3);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(338, 229);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(338, 251);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -140,7 +140,8 @@
             // 
             // kryptonLabel1
             // 
-            this.kryptonLabel1.Location = new System.Drawing.Point(89, 139);
+            this.kryptonLabel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.kryptonLabel1.Location = new System.Drawing.Point(89, 183);
             this.kryptonLabel1.Name = "kryptonLabel1";
             this.kryptonLabel1.Size = new System.Drawing.Size(19, 17);
             this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -150,7 +151,8 @@
             // 
             // kryptonLabel4
             // 
-            this.kryptonLabel4.Location = new System.Drawing.Point(23, 139);
+            this.kryptonLabel4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.kryptonLabel4.Location = new System.Drawing.Point(23, 183);
             this.kryptonLabel4.Name = "kryptonLabel4";
             this.kryptonLabel4.Size = new System.Drawing.Size(50, 17);
             this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -161,14 +163,14 @@
             // numPrice
             // 
             this.numPrice.AllowDecimals = true;
-            this.numPrice.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.numPrice.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.numPrice.DecimalPlaces = 2;
             this.numPrice.Increment = new decimal(new int[] {
             1,
             0,
             0,
             0});
-            this.numPrice.Location = new System.Drawing.Point(114, 139);
+            this.numPrice.Location = new System.Drawing.Point(114, 183);
             this.numPrice.Maximum = new decimal(new int[] {
             100000,
             0,
@@ -204,10 +206,10 @@
             this.txtDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtDescription.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDescription.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.txtDescription.Location = new System.Drawing.Point(114, 57);
+            this.txtDescription.Location = new System.Drawing.Point(114, 68);
             this.txtDescription.Multiline = true;
             this.txtDescription.Name = "txtDescription";
-            this.txtDescription.Size = new System.Drawing.Size(200, 65);
+            this.txtDescription.Size = new System.Drawing.Size(200, 91);
             this.txtDescription.StateActive.Border.Color1 = System.Drawing.Color.Black;
             this.txtDescription.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.txtDescription.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
@@ -226,7 +228,7 @@
             this.txtServiceName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtServiceName.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtServiceName.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.txtServiceName.Location = new System.Drawing.Point(114, 13);
+            this.txtServiceName.Location = new System.Drawing.Point(114, 24);
             this.txtServiceName.Name = "txtServiceName";
             this.txtServiceName.Size = new System.Drawing.Size(200, 38);
             this.txtServiceName.StateActive.Border.Color1 = System.Drawing.Color.Black;
@@ -277,12 +279,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(365, 337);
+            this.ClientSize = new System.Drawing.Size(365, 365);
             this.CloseBox = false;
+            this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel4);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(379, 382);
             this.MinimizeBox = false;
