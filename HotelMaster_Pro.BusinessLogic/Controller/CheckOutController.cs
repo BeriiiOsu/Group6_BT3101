@@ -18,7 +18,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (balance > 0)
             {
                 DialogResult result = MessageBox.Show(
-                    $"Guest has an outstanding balance of {balance:C2}.\n\n" +
+                    $"Guest has an outstanding balance of ₱{balance:N2}.\n\n" +
                     "Do you want to proceed with check-out?\n" +
                     "YES - Proceed with unpaid balance\n" +
                     "NO - Cancel and process payment first",
@@ -66,6 +66,12 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 return true;
             }
             return false;
+        }
+
+        public bool ValidateRow(DataGridViewRow currentRow)
+        {
+            if (currentRow == null) throw new InvalidOperationException("No row selected.");
+            return true;
         }
     }
 }
