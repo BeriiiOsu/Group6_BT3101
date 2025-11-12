@@ -23,7 +23,7 @@ BEGIN
         SELECT @ServiceName = ServiceName FROM Services WHERE ServiceID = @ServiceID;
 
         INSERT INTO Billing (ReservationID, ServiceDate, Description, Amount, BillingStatus)
-        VALUES (@ReservationID, @ServiceDate, @ServiceName + ' (Qty: ' + CAST(@Quantity AS VARCHAR), @TotalPrice, 'Unpaid');
+        VALUES (@ReservationID, @ServiceDate, @ServiceName + ' (Qty: ' + CAST(@Quantity AS VARCHAR) +')', @TotalPrice, 'Unpaid');
 
         COMMIT TRANSACTION;
     END TRY
