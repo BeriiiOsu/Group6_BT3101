@@ -1,12 +1,11 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.UI.Billing;
+using HotelMaster_Pro.UI.CheckInAndOut;
+using HotelMaster_Pro.UI.Reservations;
 using HotelMaster_Pro.UI.User;
 using Krypton.Toolkit;
 using System;
-using System.Threading.Tasks;
-using HotelMaster_Pro.UI.Reservations;
 using System.Windows.Forms;
-using HotelMaster_Pro.UI.CheckInAndOut;
-using HotelMaster_Pro.UI.Billing;
 
 namespace HotelMaster_Pro.UI
 {
@@ -16,7 +15,7 @@ namespace HotelMaster_Pro.UI
         private bool isCheckInOutExpanded = false;
         private Timer subMenuAnimationTimer;
         public FormMain()
-        {
+        {        
             InitializeComponent();
             footer.Values.Description = string.Empty;
             this.Resize += new EventHandler(FormDashboard_Resize);
