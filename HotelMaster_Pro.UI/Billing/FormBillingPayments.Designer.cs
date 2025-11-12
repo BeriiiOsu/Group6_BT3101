@@ -39,6 +39,7 @@
             this.dgvPaymentHistory = new Krypton.Toolkit.KryptonDataGridView();
             this.kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             this.kryptonGroupBox3 = new Krypton.Toolkit.KryptonGroupBox();
+            this.btnCharge = new Krypton.Toolkit.KryptonButton();
             this.lblStatusValue = new System.Windows.Forms.Label();
             this.lblCheckOutValue = new System.Windows.Forms.Label();
             this.lblCheckInValue = new System.Windows.Forms.Label();
@@ -60,10 +61,11 @@
             this.lblTotalPaidLabel = new System.Windows.Forms.Label();
             this.lblTotalChargesLabel = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.cmsBilling = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.cmsBillingItems = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.processPaymentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.addChargeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.printToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exportAsPDFToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exportAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
@@ -91,7 +93,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1.Panel)).BeginInit();
             this.kryptonGroupBox1.Panel.SuspendLayout();
             this.kryptonGroupBox1.SuspendLayout();
-            this.cmsBilling.SuspendLayout();
+            this.cmsBillingItems.SuspendLayout();
             this.SuspendLayout();
             // 
             // kryptonPanel1
@@ -100,7 +102,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1293, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1303, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 13;
             // 
@@ -122,7 +124,7 @@
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 48);
             this.kryptonPanel2.Name = "kryptonPanel2";
             this.kryptonPanel2.Padding = new System.Windows.Forms.Padding(10);
-            this.kryptonPanel2.Size = new System.Drawing.Size(1293, 593);
+            this.kryptonPanel2.Size = new System.Drawing.Size(1303, 563);
             this.kryptonPanel2.TabIndex = 45;
             // 
             // kryptonPanel4
@@ -133,7 +135,7 @@
             this.kryptonPanel4.Location = new System.Drawing.Point(619, 10);
             this.kryptonPanel4.Name = "kryptonPanel4";
             this.kryptonPanel4.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.kryptonPanel4.Size = new System.Drawing.Size(664, 573);
+            this.kryptonPanel4.Size = new System.Drawing.Size(674, 543);
             this.kryptonPanel4.TabIndex = 1;
             // 
             // kryptonGroupBox2
@@ -144,7 +146,7 @@
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvBillingItems);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(659, 282);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(669, 252);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -167,21 +169,22 @@
             this.dgvBillingItems.Name = "dgvBillingItems";
             this.dgvBillingItems.ReadOnly = true;
             this.dgvBillingItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvBillingItems.Size = new System.Drawing.Size(649, 252);
+            this.dgvBillingItems.Size = new System.Drawing.Size(659, 222);
             this.dgvBillingItems.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvBillingItems.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvBillingItems.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
             this.dgvBillingItems.TabIndex = 0;
+            this.dgvBillingItems.CellMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvBillingItems_CellMouseClick);
             // 
             // kryptonGroupBox4
             // 
             this.kryptonGroupBox4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonGroupBox4.Location = new System.Drawing.Point(5, 282);
+            this.kryptonGroupBox4.Location = new System.Drawing.Point(5, 252);
             // 
             // kryptonGroupBox4.Panel
             // 
             this.kryptonGroupBox4.Panel.Controls.Add(this.dgvPaymentHistory);
-            this.kryptonGroupBox4.Size = new System.Drawing.Size(659, 291);
+            this.kryptonGroupBox4.Size = new System.Drawing.Size(669, 291);
             this.kryptonGroupBox4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox4.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox4.StateCommon.Border.Rounding = 12F;
@@ -204,7 +207,7 @@
             this.dgvPaymentHistory.Name = "dgvPaymentHistory";
             this.dgvPaymentHistory.ReadOnly = true;
             this.dgvPaymentHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPaymentHistory.Size = new System.Drawing.Size(649, 261);
+            this.dgvPaymentHistory.Size = new System.Drawing.Size(659, 261);
             this.dgvPaymentHistory.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvPaymentHistory.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvPaymentHistory.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -218,7 +221,7 @@
             this.kryptonPanel3.Location = new System.Drawing.Point(10, 10);
             this.kryptonPanel3.Name = "kryptonPanel3";
             this.kryptonPanel3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.kryptonPanel3.Size = new System.Drawing.Size(609, 573);
+            this.kryptonPanel3.Size = new System.Drawing.Size(609, 543);
             this.kryptonPanel3.TabIndex = 0;
             // 
             // kryptonGroupBox3
@@ -228,6 +231,7 @@
             // 
             // kryptonGroupBox3.Panel
             // 
+            this.kryptonGroupBox3.Panel.Controls.Add(this.btnCharge);
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblStatusValue);
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblCheckOutValue);
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblCheckInValue);
@@ -241,7 +245,7 @@
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblReservationLabel);
             this.kryptonGroupBox3.Panel.Controls.Add(this.btnSelectReservation);
             this.kryptonGroupBox3.Panel.Controls.Add(this.cbReservation);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(604, 373);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(604, 343);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -251,6 +255,29 @@
             this.kryptonGroupBox3.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonGroupBox3.TabIndex = 48;
             this.kryptonGroupBox3.Values.Heading = "Reservation Selection";
+            // 
+            // btnCharge
+            // 
+            this.btnCharge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCharge.Location = new System.Drawing.Point(482, 277);
+            this.btnCharge.Name = "btnCharge";
+            this.btnCharge.OverrideDefault.Back.Color1 = System.Drawing.Color.LightGreen;
+            this.btnCharge.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnCharge.OverrideDefault.Border.Rounding = 12F;
+            this.btnCharge.Size = new System.Drawing.Size(92, 33);
+            this.btnCharge.StateCommon.Back.Color1 = System.Drawing.Color.LightGreen;
+            this.btnCharge.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnCharge.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnCharge.StateCommon.Border.Rounding = 12F;
+            this.btnCharge.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnCharge.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCharge.StateCommon.Content.ShortText.MultiLineH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.btnCharge.StateCommon.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.btnCharge.StateCommon.Content.ShortText.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.btnCharge.TabIndex = 58;
+            this.btnCharge.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnCharge.Values.Text = "Add Charge";
+            this.btnCharge.Click += new System.EventHandler(this.btnCharge_Click);
             // 
             // lblStatusValue
             // 
@@ -376,7 +403,7 @@
             // btnSelectReservation
             // 
             this.btnSelectReservation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSelectReservation.Location = new System.Drawing.Point(466, 43);
+            this.btnSelectReservation.Location = new System.Drawing.Point(449, 43);
             this.btnSelectReservation.Name = "btnSelectReservation";
             this.btnSelectReservation.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(150)))), ((int)(((byte)(243)))));
             this.btnSelectReservation.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
@@ -416,7 +443,7 @@
             // kryptonGroupBox1
             // 
             this.kryptonGroupBox1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonGroupBox1.Location = new System.Drawing.Point(0, 373);
+            this.kryptonGroupBox1.Location = new System.Drawing.Point(0, 343);
             // 
             // kryptonGroupBox1.Panel
             // 
@@ -508,15 +535,14 @@
             this.lblTotalChargesLabel.TabIndex = 0;
             this.lblTotalChargesLabel.Text = "Total Charges:";
             // 
-            // cmsBilling
+            // cmsBillingItems
             // 
-            this.cmsBilling.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.cmsBilling.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.cmsBillingItems.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmsBillingItems.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.processPaymentToolStripMenuItem,
-            this.addChargeToolStripMenuItem,
             this.printToolStripMenuItem});
-            this.cmsBilling.Name = "cmsBilling";
-            this.cmsBilling.Size = new System.Drawing.Size(165, 70);
+            this.cmsBillingItems.Name = "cmsBilling";
+            this.cmsBillingItems.Size = new System.Drawing.Size(181, 70);
             // 
             // processPaymentToolStripMenuItem
             // 
@@ -525,30 +551,38 @@
             this.processPaymentToolStripMenuItem.Text = "Process Payment";
             this.processPaymentToolStripMenuItem.Click += new System.EventHandler(this.processPaymentToolStripMenuItem_Click);
             // 
-            // addChargeToolStripMenuItem
-            // 
-            this.addChargeToolStripMenuItem.Name = "addChargeToolStripMenuItem";
-            this.addChargeToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.addChargeToolStripMenuItem.Text = "Add Charge";
-            this.addChargeToolStripMenuItem.Click += new System.EventHandler(this.addChargeToolStripMenuItem_Click);
-            // 
             // printToolStripMenuItem
             // 
+            this.printToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.exportAsPDFToolStripMenuItem,
+            this.exportAsToolStripMenuItem});
             this.printToolStripMenuItem.Name = "printToolStripMenuItem";
             this.printToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.printToolStripMenuItem.Text = "Print Receipt";
-            this.printToolStripMenuItem.Click += new System.EventHandler(this.printToolStripMenuItem_Click);
+            // 
+            // exportAsPDFToolStripMenuItem
+            // 
+            this.exportAsPDFToolStripMenuItem.Name = "exportAsPDFToolStripMenuItem";
+            this.exportAsPDFToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exportAsPDFToolStripMenuItem.Text = "Export as PDF";
+            this.exportAsPDFToolStripMenuItem.Click += new System.EventHandler(this.exportAsPDFToolStripMenuItem_Click);
+            // 
+            // exportAsToolStripMenuItem
+            // 
+            this.exportAsToolStripMenuItem.Name = "exportAsToolStripMenuItem";
+            this.exportAsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exportAsToolStripMenuItem.Text = "Export as XLSX";
+            this.exportAsToolStripMenuItem.Click += new System.EventHandler(this.exportAsToolStripMenuItem_Click);
             // 
             // FormBillingPayments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1293, 641);
+            this.ClientSize = new System.Drawing.Size(1303, 611);
             this.CloseBox = false;
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);
-            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FormBillingPayments";
@@ -584,7 +618,7 @@
             this.kryptonGroupBox1.Panel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).EndInit();
             this.kryptonGroupBox1.ResumeLayout(false);
-            this.cmsBilling.ResumeLayout(false);
+            this.cmsBillingItems.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -622,9 +656,11 @@
         private System.Windows.Forms.Label lblTotalPaidValue;
         private System.Windows.Forms.Label lblTotalBalanceValue;
         private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.ContextMenuStrip cmsBilling;
+        private System.Windows.Forms.ContextMenuStrip cmsBillingItems;
         private System.Windows.Forms.ToolStripMenuItem processPaymentToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem addChargeToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem printToolStripMenuItem;
+        private Krypton.Toolkit.KryptonButton btnCharge;
+        private System.Windows.Forms.ToolStripMenuItem exportAsPDFToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem exportAsToolStripMenuItem;
     }
 }
