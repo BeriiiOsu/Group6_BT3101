@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -129,13 +131,13 @@ namespace HotelMaster_Pro.Common.Utilities
                 switch (status.ToString())
                 {
                     case "Available":
-                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
                         break;
                     case "Occupied":
-                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
                         break;
                     case "Maintenance":
-                        row.DefaultCellStyle.BackColor = Color.LightSalmon;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightSalmon;
                         break;
                 }
             }
@@ -149,19 +151,19 @@ namespace HotelMaster_Pro.Common.Utilities
                 switch (status.ToString())
                 {
                     case "Pending":
-                        row.DefaultCellStyle.BackColor = Color.LightYellow;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightYellow;
                         break;
                     case "Confirmed":
-                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
                         break;
                     case "CheckedIn":
-                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
                         break;
                     case "Cancelled":
-                        row.DefaultCellStyle.BackColor = Color.Pink;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.Pink;
                         break;
                     case "CheckedOut":
-                        row.DefaultCellStyle.BackColor = Color.LightGray;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGray;
                         break;
                 }
             }
@@ -248,10 +250,10 @@ namespace HotelMaster_Pro.Common.Utilities
                 switch (status.ToString())
                 {
                     case "True":
-                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
                         break;
                     case "False":
-                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
                         break;
                 }
             }
@@ -264,11 +266,11 @@ namespace HotelMaster_Pro.Common.Utilities
                 switch (status)
                 {
                     case "Confirmed":
-                        row.DefaultCellStyle.BackColor = Color.LightGreen;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
                         break;
                     case "CheckedIn":
                     case "Checked-In":
-                        row.DefaultCellStyle.BackColor = Color.LightBlue;
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.LightBlue;
                         break;
                 }
             }
@@ -279,12 +281,11 @@ namespace HotelMaster_Pro.Common.Utilities
             {
                 DateTime checkInDate = Convert.ToDateTime(row.Cells["CheckInDate"].Value).Date;
                 DateTime today = DateTime.Today;
-                if (checkInDate == today) row.DefaultCellStyle.BackColor = Color.LightGreen; 
-                else if (checkInDate > today) row.DefaultCellStyle.BackColor = Color.White;
-                else row.DefaultCellStyle.BackColor = Color.LightSalmon;
+                if (checkInDate == today) row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen; 
+                else if (checkInDate > today) row.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+                else row.DefaultCellStyle.BackColor = System.Drawing.Color.LightSalmon;
             }
         }
-
         public static void CheckOutGridColorSetter(DataGridView dgvCheckOutList)
         {
             foreach (DataGridViewRow row in dgvCheckOutList.Rows)
@@ -294,17 +295,17 @@ namespace HotelMaster_Pro.Common.Utilities
 
                 if (checkOutDate < DateTime.Today)
                 {
-                    row.DefaultCellStyle.BackColor = Color.LightSalmon; // Overdue
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightSalmon; // Overdue
                 }
                 else if (checkOutDate == DateTime.Today)
                 {
-                    row.DefaultCellStyle.BackColor = Color.LightYellow; // Today
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightYellow; // Today
                 }
 
                 if (balance > 0)
                 {
-                    row.Cells["Balance"].Style.ForeColor = Color.Red;
-                    row.Cells["Balance"].Style.Font = new Font(dgvCheckOutList.Font, FontStyle.Bold);
+                    row.Cells["Balance"].Style.ForeColor = System.Drawing.Color.Red;
+                    row.Cells["Balance"].Style.Font = new System.Drawing.Font(dgvCheckOutList.Font, FontStyle.Bold);
                 }
             }
         }
@@ -315,13 +316,467 @@ namespace HotelMaster_Pro.Common.Utilities
                 string status = row.Cells["BillingStatus"].Value?.ToString();
                 if (status == "Unpaid")
                 {
-                    row.DefaultCellStyle.BackColor = Color.LightPink;
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightPink;
                 }
                 else if (status == "Paid")
                 {
-                    row.DefaultCellStyle.BackColor = Color.LightGreen;
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
                 }
             }
+        }
+        public static async void ExportToExcelBilling(
+            int reservationId,
+            Cursor cursor,
+            string lblGuestValue,
+            string lblRoomValue,
+            string lblCheckInValue,
+            string lblCheckOutValue,
+            string lblStatusValue,
+            DataTable billingTable,
+            DataTable paymentsTable,
+            string lblTotalChargesValue,
+            string lblTotalPaidValue,
+            string lblTotalBalanceValue
+            )
+        {
+            try
+            {
+                SaveFileDialog saveFileDialog = new SaveFileDialog
+                {
+                    Filter = "Excel Files (*.xlsx)|*.xlsx",
+                    FileName = $"BillingReport_Reservation_{reservationId}_{DateTime.Now:MMMM dd yyyy hh mm tt}.xlsx",
+                    Title = "Export Billing Report to Excel"
+                };
+                if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+
+                cursor = Cursors.WaitCursor;
+
+                using (var workBook = new ClosedXML.Excel.XLWorkbook())
+                {
+                    var worksheet = workBook.Worksheets.Add("Billing Report");
+
+                    //Header/Title
+                    worksheet.Cell(1, 1).Value = "BILLING AND PAYMENT REPORT";
+                    worksheet.Range(1, 1, 1, 6).Merge();
+                    worksheet.Cell(1, 1).Style.Font.FontSize = 16;
+                    worksheet.Cell(1, 1).Style.Font.Bold = true;
+                    worksheet.Cell(1, 1).Style.Alignment.Horizontal = ClosedXML.Excel.XLAlignmentHorizontalValues.Center;
+
+                    //generation date
+                    worksheet.Cell(2, 1).Value = $"Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}";
+                    worksheet.Range(2, 1, 2, 6).Merge();
+                    worksheet.Cell(2, 1).Style.Alignment.Horizontal = ClosedXML.Excel.XLAlignmentHorizontalValues.Center;
+
+                    int currentRow = 4;
+
+                    // Reservation Information Section
+                    worksheet.Cell(currentRow, 1).Value = "RESERVATION INFORMATION";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 1).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightGray;
+                    worksheet.Range(currentRow, 1, currentRow, 2).Merge();
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Guest Name:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblGuestValue;
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Room Number:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblRoomValue;
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Check-In Date:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblCheckInValue;
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Check-Out Date:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblCheckOutValue;
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Status:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblStatusValue;
+                    currentRow += 2;
+
+                    // Billing Items Section
+                    worksheet.Cell(currentRow, 1).Value = "BILLING ITEMS";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 1).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightGray;
+                    worksheet.Range(currentRow, 1, currentRow, 5).Merge();
+                    currentRow++;
+
+                    // Billing Items Headers
+                    worksheet.Cell(currentRow, 1).Value = "Date";
+                    worksheet.Cell(currentRow, 2).Value = "Description";
+                    worksheet.Cell(currentRow, 3).Value = "Amount";
+                    worksheet.Cell(currentRow, 4).Value = "Status";
+                    worksheet.Range(currentRow, 1, currentRow, 4).Style.Font.Bold = true;
+                    worksheet.Range(currentRow, 1, currentRow, 4).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightBlue;
+                    currentRow++;
+
+                    if (billingTable != null && billingTable.Rows.Count > 0)
+                    {
+                        foreach (DataRow row in billingTable.Rows)
+                        {
+                            worksheet.Cell(currentRow, 1).Value = Convert.ToDateTime(row["ServiceDate"]).ToString("MMMM dd, yyyy hh:mm tt");
+                            worksheet.Cell(currentRow, 2).Value = row["Description"].ToString();
+                            worksheet.Cell(currentRow, 3).Value = Convert.ToDecimal(row["Amount"]);
+                            worksheet.Cell(currentRow, 3).Style.NumberFormat.Format = "₱#,##0.00";
+                            worksheet.Cell(currentRow, 4).Value = row["BillingStatus"].ToString();
+
+                            // Color coding for status
+                            if (row["BillingStatus"].ToString() == "Unpaid")
+                                worksheet.Cell(currentRow, 4).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightPink;
+                            else if (row["BillingStatus"].ToString() == "Paid")
+                                worksheet.Cell(currentRow, 4).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightGreen;
+
+                            currentRow++;
+                        }
+                    }
+                    else
+                    {
+                        worksheet.Cell(currentRow, 1).Value = "No billing items found";
+                        worksheet.Range(currentRow, 1, currentRow, 4).Merge();
+                        currentRow++;
+                    }
+                    
+                    currentRow++;
+
+                    // Payment History Section
+                    worksheet.Cell(currentRow, 1).Value = "PAYMENT HISTORY";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 1).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightGray;
+                    worksheet.Range(currentRow, 1, currentRow, 4).Merge();
+                    currentRow++;
+
+                    // Payment History Headers
+                    worksheet.Cell(currentRow, 1).Value = "Date";
+                    worksheet.Cell(currentRow, 2).Value = "Billing Item";
+                    worksheet.Cell(currentRow, 3).Value = "Amount";
+                    worksheet.Cell(currentRow, 4).Value = "Method";
+                    worksheet.Range(currentRow, 1, currentRow, 4).Style.Font.Bold = true;
+                    worksheet.Range(currentRow, 1, currentRow, 4).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightBlue;
+                    currentRow++;
+
+                    if (paymentsTable != null && paymentsTable.Rows.Count > 0)
+                    {
+                        foreach (DataRow row in paymentsTable.Rows)
+                        {
+                            worksheet.Cell(currentRow, 1).Value = Convert.ToDateTime(row["PaymentDate"]).ToString("MMMM dd, yyyy hh:mm tt");
+                            worksheet.Cell(currentRow, 2).Value = row["BillingItem"].ToString();
+                            worksheet.Cell(currentRow, 3).Value = Convert.ToDecimal(row["AmountPaid"]);
+                            worksheet.Cell(currentRow, 3).Style.NumberFormat.Format = "₱#,##0.00";
+                            worksheet.Cell(currentRow, 4).Value = row["PaymentMethod"].ToString();
+                            currentRow++;
+                        }
+                    }
+                    else
+                    {
+                        worksheet.Cell(currentRow, 1).Value = "No payments recorded";
+                        worksheet.Range(currentRow, 1, currentRow, 4).Merge();
+                        currentRow++;
+                    }
+
+                    currentRow += 2;
+
+
+                    // Summary Section
+                    worksheet.Cell(currentRow, 1).Value = "SUMMARY";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 1).Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightGray;
+                    worksheet.Range(currentRow, 1, currentRow, 2).Merge();
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Total Charges:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblTotalChargesValue;
+                    worksheet.Cell(currentRow, 2).Style.Font.FontSize = 12;
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Total Paid:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblTotalPaidValue;
+                    worksheet.Cell(currentRow, 2).Style.Font.FontSize = 12;
+                    currentRow++;
+
+                    worksheet.Cell(currentRow, 1).Value = "Balance:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = lblTotalBalanceValue;
+                    worksheet.Cell(currentRow, 2).Style.Font.FontSize = 12;
+                    worksheet.Cell(currentRow, 2).Style.Font.Bold = true;
+
+                    // color code balance
+                    decimal balance = decimal.Parse(lblTotalBalanceValue.Replace("₱", "").Replace(",", ""));
+                    if (balance > 0)
+                        worksheet.Cell(currentRow, 2).Style.Font.FontColor = ClosedXML.Excel.XLColor.Red;
+                    else if (balance < 0)
+                        worksheet.Cell(currentRow, 2).Style.Font.FontColor = ClosedXML.Excel.XLColor.Blue;
+                    else
+                        worksheet.Cell(currentRow, 2).Style.Font.FontColor = ClosedXML.Excel.XLColor.Green;
+
+                    // Auto fit columns
+                    worksheet.Columns().AdjustToContents();
+
+                    // Save the workbook
+                    workBook.SaveAs(saveFileDialog.FileName);
+
+                }
+                cursor = Cursors.Default;
+                MessageBox.Show("Billing report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Exported billing report to Excel for Reservation ID: {reservationId}");
+            }
+            catch (Exception ex)
+            {
+                cursor = Cursors.Default;
+                MessageBox.Show($"An error occurred while exporting to Excel: {ex.Message}",  "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error exporting billing report to Excel: {ex.Message}");
+            }
+
+        }
+        public static async void ExportToPdfBilling(
+            int reservationId,
+            Cursor cursor,
+            string lblGuestValue,
+            string lblRoomValue,
+            string lblCheckInValue,
+            string lblCheckOutValue,
+            string lblStatusValue,
+            DataTable billingTable,
+            DataTable paymentsTable,
+            string lblTotalChargesValue,
+            string lblTotalPaidValue,
+            string lblTotalBalanceValue
+            )
+        {
+            try
+            {
+                SaveFileDialog saveFileDialog = new SaveFileDialog
+                {
+                    Filter = "PDF Files (*.pdf)|*.pdf",
+                    FileName = $"BillingReport_Reservation_{reservationId}_{DateTime.Now:MMMM dd yyyy hh mm tt}.pdf",
+                    Title = "Export Billing Report to PDF"
+                };
+                if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+                cursor = Cursors.WaitCursor;
+                //iTextSharp library
+                using (var stream = new System.IO.FileStream(saveFileDialog.FileName, System.IO.FileMode.Create))
+                {
+                    iTextSharp.text.Document document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 25, 25, 30, 30);
+                    iTextSharp.text.pdf.PdfWriter writer = iTextSharp.text.pdf.PdfWriter.GetInstance(document, stream);
+
+                    document.Open();
+
+                    // fonts
+                    string fontPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+                    iTextSharp.text.pdf.BaseFont baseFont = iTextSharp.text.pdf.BaseFont.CreateFont(fontPath, iTextSharp.text.pdf.BaseFont.IDENTITY_H, iTextSharp.text.pdf.BaseFont.EMBEDDED);
+
+                    var titleFont = new iTextSharp.text.Font(baseFont, 18, iTextSharp.text.Font.BOLD);
+                    var headerFont = new iTextSharp.text.Font(baseFont, 14, iTextSharp.text.Font.BOLD);
+                    var subHeaderFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD);
+                    var normalFont = new iTextSharp.text.Font(baseFont, 10, iTextSharp.text.Font.NORMAL);
+                    var smallFont = new iTextSharp.text.Font(baseFont, 8, iTextSharp.text.Font.NORMAL);
+
+                    //title
+                    var title = new iTextSharp.text.Paragraph("BILLING AND PAYMENT REPORT", titleFont)
+                    {
+                        Alignment = iTextSharp.text.Element.ALIGN_CENTER,
+                        SpacingAfter = 5f
+                    };
+
+                    document.Add(title);
+
+                    //generation date
+                    var genDate = new iTextSharp.text.Paragraph($"Generated: {DateTime.Now:MMMM dd, yyyy hh:mm tt}", normalFont)
+                    {
+                        Alignment = iTextSharp.text.Element.ALIGN_CENTER,
+                        SpacingAfter = 15f
+                    };
+                    document.Add(genDate);
+
+                    // Reservation Information Section
+                    document.Add(new iTextSharp.text.Paragraph("RESERVATION INFORMATION", headerFont)
+                    {
+                        SpacingAfter = 10f
+                    });
+
+                    var reservationTable = new iTextSharp.text.pdf.PdfPTable(2)
+                    {
+                        WidthPercentage = 100,
+                        SpacingAfter = 15f
+                    };
+                    reservationTable.SetWidths(new float[] { 1f, 2f });
+
+                    AddTableCell(reservationTable, "Guest Name:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, lblGuestValue, normalFont);
+                    AddTableCell(reservationTable, "Room Number:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, lblRoomValue, normalFont);
+                    AddTableCell(reservationTable, "Check-In Date:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, lblCheckInValue, normalFont);
+                    AddTableCell(reservationTable, "Check-Out Date:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, lblCheckOutValue, normalFont);
+                    AddTableCell(reservationTable, "Status:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, lblStatusValue, normalFont);
+
+                    document.Add(reservationTable);
+
+                    // Billing Items Section
+                    document.Add(new iTextSharp.text.Paragraph("BILLING ITEMS", headerFont) { SpacingAfter = 10f });
+
+                    var billingItemsTable = new iTextSharp.text.pdf.PdfPTable(4)
+                    {
+                        WidthPercentage = 100,
+                        SpacingAfter = 15f
+                    };
+                    billingItemsTable.SetWidths(new float[] { 2f, 3f, 1.5f, 1f });
+
+                    // Headers
+                    AddTableCell(billingItemsTable, "Date", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(billingItemsTable, "Description", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(billingItemsTable, "Amount", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(billingItemsTable, "Status", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+
+                    // Data
+                    if (billingTable != null && billingTable.Rows.Count > 0)
+                    {
+                        foreach (DataRow row in billingTable.Rows)
+                        {
+                            AddTableCell(billingItemsTable, Convert.ToDateTime(row["ServiceDate"]).ToString("MMM dd, yyyy hh:mm tt"), smallFont);
+                            AddTableCell(billingItemsTable, row["Description"].ToString(), smallFont);
+                            AddTableCell(billingItemsTable, "₱" + Convert.ToDecimal(row["Amount"]).ToString("#,##0.00"), smallFont);
+
+                            var statusColor = row["BillingStatus"].ToString() == "Unpaid"
+                                ? new iTextSharp.text.BaseColor(255, 182, 193)
+                                : new iTextSharp.text.BaseColor(144, 238, 144);
+                            AddTableCell(billingItemsTable, row["BillingStatus"].ToString(), smallFont, statusColor);
+                        }
+                    }
+                    else
+                    {
+                        var noDataCell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("No billing items found", normalFont))
+                        {
+                            Colspan = 4,
+                            HorizontalAlignment = iTextSharp.text.Element.ALIGN_CENTER,
+                            Padding = 5
+                        };
+                        billingItemsTable.AddCell(noDataCell);
+                    }
+
+                    document.Add(billingItemsTable);
+
+                    // Payment History Section
+                    document.Add(new iTextSharp.text.Paragraph("PAYMENT HISTORY", headerFont) { SpacingAfter = 10f });
+
+                    var paymentTable = new iTextSharp.text.pdf.PdfPTable(4)
+                    {
+                        WidthPercentage = 100,
+                        SpacingAfter = 15f
+                    };
+                    paymentTable.SetWidths(new float[] { 2f, 3f, 1.5f, 1f });
+
+                    // Headers
+                    AddTableCell(paymentTable, "Date", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(paymentTable, "Billing Item", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(paymentTable, "Amount", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(paymentTable, "Method", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+
+                    // Data
+                    if (paymentsTable != null && paymentsTable.Rows.Count > 0)
+                    {
+                        foreach (DataRow row in paymentsTable.Rows)
+                        {
+                            AddTableCell(paymentTable, Convert.ToDateTime(row["PaymentDate"]).ToString("MMM dd, yyyy hh:mm tt"), smallFont);
+                            AddTableCell(paymentTable, row["BillingItem"].ToString(), smallFont);
+                            AddTableCell(paymentTable, "₱" + Convert.ToDecimal(row["AmountPaid"]).ToString("#,##0.00"), smallFont);
+                            AddTableCell(paymentTable, row["PaymentMethod"].ToString(), smallFont);
+                        }
+                    }
+                    else
+                    {
+                        var noDataCell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("No payments recorded", normalFont))
+                        {
+                            Colspan = 4,
+                            HorizontalAlignment = iTextSharp.text.Element.ALIGN_CENTER,
+                            Padding = 5
+                        };
+                        paymentTable.AddCell(noDataCell);
+                    }
+
+                    document.Add(paymentTable);
+
+                    // Summary Section
+                    document.Add(new iTextSharp.text.Paragraph("SUMMARY", headerFont)
+                    {
+                        SpacingAfter = 10f
+                    });
+
+                    var summaryTable = new iTextSharp.text.pdf.PdfPTable(2)
+                    {
+                        WidthPercentage = 60,
+                        HorizontalAlignment = iTextSharp.text.Element.ALIGN_LEFT,
+                        SpacingAfter = 10f
+                    };
+                    summaryTable.SetWidths(new float[] { 1f, 1f });
+
+                    AddTableCell(summaryTable, "Total Charges:", subHeaderFont);
+                    AddTableCell(summaryTable, lblTotalChargesValue, normalFont);
+                    AddTableCell(summaryTable, "Total Paid:", subHeaderFont);
+                    AddTableCell(summaryTable, lblTotalPaidValue, normalFont);
+
+                    //balance with color
+                    decimal balance = decimal.Parse(lblTotalBalanceValue.Replace("₱", "").Replace(",", ""));
+                    var balanceFont = new iTextSharp.text.Font(baseFont, 11, iTextSharp.text.Font.BOLD);
+                    if (balance > 0)
+                        balanceFont.Color = iTextSharp.text.BaseColor.RED;
+                    else if (balance < 0)
+                        balanceFont.Color = iTextSharp.text.BaseColor.BLUE;
+                    else
+                        balanceFont.Color = iTextSharp.text.BaseColor.GREEN;
+
+                    AddTableCell(summaryTable, "Balance:", subHeaderFont);
+                    AddTableCell(summaryTable, lblTotalBalanceValue, balanceFont);
+
+                    document.Add(summaryTable);
+
+                    //footer
+                    var footer = new iTextSharp.text.Paragraph(
+                        $"\n\nReport generated by HotelMaster_Pro on {DateTime.Now:MMMM dd, yyyy hh:mm tt}\n" +
+                        $"Generated by: {SessionManager.CurrentUser.fullname}",
+                        smallFont
+                    )
+                    {
+                        Alignment = iTextSharp.text.Element.ALIGN_CENTER
+                    };
+                    document.Add(footer);
+
+                    document.Close();
+                    writer.Close();
+                }
+                cursor = Cursors.Default;
+                MessageBox.Show("Billing report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Exported billing report to PDF for Reservation ID: {reservationId}");
+            }
+            catch (Exception ex)
+            {
+                cursor = Cursors.Default;
+                MessageBox.Show($"An error occurred while exporting to PDF: {ex.Message}", "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error exporting billing report to PDF: {ex.Message}");
+            }
+        }
+        private static void AddTableCell(
+            iTextSharp.text.pdf.PdfPTable table,
+            string text,
+            iTextSharp.text.Font font, 
+            iTextSharp.text.BaseColor backgroundColor = null)
+        {
+            var cell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(text, font))
+            {
+                Padding = 5,
+                BackgroundColor = backgroundColor
+            };
+            table.AddCell(cell);
         }
     }
 }
