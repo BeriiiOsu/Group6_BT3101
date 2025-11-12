@@ -91,8 +91,7 @@ namespace HotelMaster_Pro.UI.Reservations
             }
             else
             {
-                MessageBox.Show("Please select a room first.",
-                    "No Room Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a room first.", "No Room Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
