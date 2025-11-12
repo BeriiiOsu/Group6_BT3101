@@ -150,5 +150,36 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
         }
 
         private async void txtSearch_TextChanged(object sender, EventArgs e) { await LoadCheckOuts(); }
+
+        private async void viewBillingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CheckOutController checkOutController = new CheckOutController();
+            try
+            {
+                if (!checkOutController.ValidateRow(dgvCheckOutList.CurrentRow)) return;
+
+                //FormBillingPayments formBillingPayments = new FormBillingPayments(selectedReservationId);
+
+                //FormMain mainForm = Application.OpenForms.OfType<FormMain>().FirstOrDefault();
+                FormMain mainForm = this.ParentForm as FormMain;
+                mainForm.OpenBillingFormWithReservationId(selectedReservationId);
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error validating selected row: {ex.Message}");
+                await Logs.LogErrorAsync($"Error validating selected row: {ex.Message}");
+            }
+        }
+
+        private void addServiceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

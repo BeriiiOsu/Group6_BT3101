@@ -1,7 +1,9 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.UI.Billing;
 using Krypton.Toolkit;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -110,9 +112,24 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             }
         }
 
-        private void viewBillingToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void viewBillingToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            CheckInController checkInController = new CheckInController();
+            try
+            {
+                if (!checkInController.ValidateRow(dgvCheckInList.CurrentRow)) return;
 
+                //FormBillingPayments formBillingPayments = new FormBillingPayments(selectedReservationId);
+                //FormMain mainForm = Application.OpenForms.OfType<FormMain>().FirstOrDefault();
+                FormMain mainForm = this.ParentForm as FormMain;
+                mainForm.OpenBillingFormWithReservationId(selectedReservationId);
+
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"Error validating selected row: {ex.Message}");
+                await Logs.LogErrorAsync($"Error validating selected row: {ex.Message}");
+            }
         }
 
         private void addServiceToolStripMenuItem_Click(object sender, EventArgs e)

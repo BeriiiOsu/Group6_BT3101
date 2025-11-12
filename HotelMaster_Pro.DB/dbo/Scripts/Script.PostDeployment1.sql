@@ -128,9 +128,9 @@ INSERT INTO Services (ServiceName, Description, Price) VALUES
 ('Wi-Fi Premium', 'High-speed internet access', 587.00),
 ('Parking', 'Secure parking service', 880.50);
 
-INSERT INTO Reservations (GuestID, RoomID, CheckInDate, CheckOutDate, Status, CreatedBy) VALUES
-(1, 1, '2025-11-10', '2025-11-13', 'Confirmed', 2),
-(2, 5, '2025-11-12', '2025-11-16', 'Confirmed', 2),
-(3, 10, '2025-11-05', '2025-11-07', 'CheckedIn', 3),
-(4, 15, '2025-10-28', '2025-10-31', 'CheckedOut', 2),
-(5, 20, '2025-11-15', '2025-11-18', 'Pending', 3);
+--INSERT INTO Reservations (GuestID, RoomID, CheckInDate, CheckOutDate, Status, CreatedBy) VALUES
+--(1, 1, '2025-11-10', '2025-11-13', 'Confirmed', 2),
+--(2, 5, '2025-11-12', '2025-11-16', 'Confirmed', 2),
+--(3, 10, '2025-11-05', '2025-11-07', 'CheckedIn', 3),
+--(4, 15, '2025-10-28', '2025-10-31', 'CheckedOut', 2),
+--(5, 20, '2025-11-15', '2025-11-18', 'Pending', 3);

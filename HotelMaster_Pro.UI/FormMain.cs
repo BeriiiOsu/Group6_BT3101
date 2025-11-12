@@ -169,6 +169,15 @@ namespace HotelMaster_Pro.UI
             this.Cursor = Cursors.Default;
             btnServices.Enabled = true;
         }
+
+        public void OpenBillingFormWithReservationId(int reservationId)
+        {
+            btnBilling.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+            OpenChildForm(new FormBillingPayments(reservationId));
+            this.Cursor = Cursors.Default;
+            btnBilling.Enabled = true;
+        }
         #endregion
 
         #region Button Click Events

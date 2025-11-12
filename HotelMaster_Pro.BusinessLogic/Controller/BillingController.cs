@@ -6,6 +6,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
 {
@@ -69,6 +70,18 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 await Logs.LogErrorAsync("Error retrieving reservation details: " + ex.Message);
                 throw new Exception("Error retrieving reservation details: " + ex.Message);
             }
+        }
+
+        public bool ValidateReservationId(int reservationId)
+        {
+            if(reservationId <= 0) throw new InvalidOperationException("Invalid reservation ID.");
+            return true;
+        }
+
+        public bool ValidteRow(DataGridViewRow currentRow)
+        {
+            if(currentRow == null) throw new InvalidOperationException("Please select a reservation to proceed.");
+            return true;
         }
     }
 }

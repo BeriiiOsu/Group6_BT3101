@@ -70,7 +70,7 @@
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.kryptonPanel3);
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvCheckOutList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(1214, 577);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(1218, 573);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -90,7 +90,7 @@
             this.kryptonPanel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel3.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel3.Name = "kryptonPanel3";
-            this.kryptonPanel3.Size = new System.Drawing.Size(1204, 84);
+            this.kryptonPanel3.Size = new System.Drawing.Size(1208, 84);
             this.kryptonPanel3.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel3.TabIndex = 33;
             // 
@@ -100,7 +100,7 @@
             this.lblLegendLate.AutoSize = true;
             this.lblLegendLate.BackColor = System.Drawing.Color.LightSalmon;
             this.lblLegendLate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblLegendLate.Location = new System.Drawing.Point(1139, 62);
+            this.lblLegendLate.Location = new System.Drawing.Point(1143, 62);
             this.lblLegendLate.Name = "lblLegendLate";
             this.lblLegendLate.Padding = new System.Windows.Forms.Padding(5, 2, 5, 2);
             this.lblLegendLate.Size = new System.Drawing.Size(62, 19);
@@ -113,7 +113,7 @@
             this.lblLegend.AutoSize = true;
             this.lblLegend.BackColor = System.Drawing.Color.Transparent;
             this.lblLegend.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblLegend.Location = new System.Drawing.Point(1082, 62);
+            this.lblLegend.Location = new System.Drawing.Point(1086, 62);
             this.lblLegend.Name = "lblLegend";
             this.lblLegend.Size = new System.Drawing.Size(51, 15);
             this.lblLegend.TabIndex = 35;
@@ -167,7 +167,7 @@
             this.dgvCheckOutList.Name = "dgvCheckOutList";
             this.dgvCheckOutList.RowHeadersWidth = 51;
             this.dgvCheckOutList.RowTemplate.Height = 24;
-            this.dgvCheckOutList.Size = new System.Drawing.Size(1204, 459);
+            this.dgvCheckOutList.Size = new System.Drawing.Size(1208, 455);
             this.dgvCheckOutList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvCheckOutList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvCheckOutList.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -181,7 +181,7 @@
             this.kryptonPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 48);
             this.kryptonPanel2.Name = "kryptonPanel2";
-            this.kryptonPanel2.Size = new System.Drawing.Size(1238, 583);
+            this.kryptonPanel2.Size = new System.Drawing.Size(1242, 579);
             this.kryptonPanel2.TabIndex = 4;
             // 
             // kryptonPanel1
@@ -191,14 +191,14 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1238, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1242, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 3;
             // 
             // kryptonLabel2
             // 
             this.kryptonLabel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel2.Location = new System.Drawing.Point(980, 28);
+            this.kryptonLabel2.Location = new System.Drawing.Point(984, 28);
             this.kryptonLabel2.Name = "kryptonLabel2";
             this.kryptonLabel2.Size = new System.Drawing.Size(258, 17);
             this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -227,7 +227,7 @@
             this.addServiceToolStripMenuItem,
             this.copyToolStripMenuItem});
             this.cmsRightClick.Name = "cmsRightClick";
-            this.cmsRightClick.Size = new System.Drawing.Size(176, 92);
+            this.cmsRightClick.Size = new System.Drawing.Size(181, 114);
             // 
             // processToolStripMenuItem
             // 
@@ -239,30 +239,32 @@
             // viewBillingToolStripMenuItem
             // 
             this.viewBillingToolStripMenuItem.Name = "viewBillingToolStripMenuItem";
-            this.viewBillingToolStripMenuItem.Size = new System.Drawing.Size(175, 22);
+            this.viewBillingToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.viewBillingToolStripMenuItem.Text = "View Billing";
+            this.viewBillingToolStripMenuItem.Click += new System.EventHandler(this.viewBillingToolStripMenuItem_Click);
             // 
             // addServiceToolStripMenuItem
             // 
             this.addServiceToolStripMenuItem.Name = "addServiceToolStripMenuItem";
-            this.addServiceToolStripMenuItem.Size = new System.Drawing.Size(175, 22);
+            this.addServiceToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.addServiceToolStripMenuItem.Text = "Add Service";
+            this.addServiceToolStripMenuItem.Click += new System.EventHandler(this.addServiceToolStripMenuItem_Click);
             // 
             // copyToolStripMenuItem
             // 
             this.copyToolStripMenuItem.Name = "copyToolStripMenuItem";
-            this.copyToolStripMenuItem.Size = new System.Drawing.Size(175, 22);
+            this.copyToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.copyToolStripMenuItem.Text = "Copy";
+            this.copyToolStripMenuItem.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
             // 
             // FormCheckOut
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1238, 631);
+            this.ClientSize = new System.Drawing.Size(1242, 627);
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Location = new System.Drawing.Point(0, 0);
             this.MinimumSize = new System.Drawing.Size(1244, 672);
             this.Name = "FormCheckOut";
             this.ShowIcon = false;

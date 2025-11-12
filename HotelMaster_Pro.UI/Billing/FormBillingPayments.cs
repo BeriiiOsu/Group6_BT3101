@@ -18,12 +18,12 @@ namespace HotelMaster_Pro.UI.Billing
         {
             InitializeComponent();
         }
-
+        public FormBillingPayments(int reservationId) : this() { this.reservationId = reservationId; }
         private async void FormBillingPayments_Load(object sender, EventArgs e)
         {
             if (reservationId > 0) LoadReservationBilling(reservationId);
             else await LoadActiveReservations();
-            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Opened Billing Management");
+            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Opened Billing and Payment Management");
         }
 
         private async Task LoadActiveReservations()
@@ -125,7 +125,7 @@ namespace HotelMaster_Pro.UI.Billing
                 dgvBillingItems.Columns["Amount"].HeaderText = "Amount";
                 dgvBillingItems.Columns["BillingStatus"].HeaderText = "Status";
 
-                dgvBillingItems.Columns["ServiceDate"].DefaultCellStyle.Format = "MMMM dd, yyyy";
+                dgvBillingItems.Columns["ServiceDate"].DefaultCellStyle.Format = "MMMM dd, yyyy hh:mm tt";
                 dgvBillingItems.Columns["Amount"].DefaultCellStyle.Format = "C2";
                 dgvBillingItems.Columns["Amount"].DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("fil-PH");
                 dgvBillingItems.Columns["Amount"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -144,7 +144,7 @@ namespace HotelMaster_Pro.UI.Billing
                 dgvPaymentHistory.Columns["AmountPaid"].HeaderText = "Amount";
                 dgvPaymentHistory.Columns["PaymentMethod"].HeaderText = "Method";
 
-                dgvPaymentHistory.Columns["PaymentDate"].DefaultCellStyle.Format = "MMMM dd, yyyy";
+                dgvPaymentHistory.Columns["PaymentDate"].DefaultCellStyle.Format = "MMMM dd, yyyy hh:mm tt";
                 dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.Format = "C2";
                 dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("fil-PH");
                 dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -195,27 +195,59 @@ namespace HotelMaster_Pro.UI.Billing
             else lblTotalBalanceValue.ForeColor = Color.Green;
             
 
-            // Enable/disable payment button based on balance
+            // enable/disable payment button based on balance
             processPaymentToolStripMenuItem.Enabled = balance > 0 && reservationId > 0;
         }
-        private void LoadReservationBilling(int reservationId)
+        private async void LoadReservationBilling(int reservationId)
         {
-            throw new NotImplementedException();
+            BillingController billingController = new BillingController();
+            try
+            {
+                if (!billingController.ValidateReservationId(reservationId)) return;
+                await LoadActiveReservations();
+                cbReservation.SelectedValue = reservationId;
+                await UpdateBilingInfo(reservationId);
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"An error occurred while loading reservation billing: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"An error occurred while loading reservation billing: ID: {reservationId}: {ex.Message}");
+            }
         }
 
-        private void processPaymentToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void processPaymentToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            BillingController billingController = new BillingController();
+            try
+            {
+                if (!billingController.ValidteRow(dgvBillingItems.CurrentRow)) return;
 
+                int billingId = Convert.ToInt32(dgvBillingItems.CurrentRow.Cells["BillingID"].Value);
+                decimal amount = Convert.ToDecimal(dgvBillingItems.CurrentRow.Cells["Amount"].Value);
+                string description = dgvBillingItems.CurrentRow.Cells["Description"].Value?.ToString();
+
+                FormPayment formPayment = new FormPayment(billingId, amount, description);
+                if(formPayment.ShowDialog() == DialogResult.OK)
+                {
+                    await UpdateBilingInfo(reservationId);
+                    MessageBox.Show("Payment processed successfully!", "Payment Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred while processing payment: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"An error occurred while processing payment: {ex.Message}");
+            }
         }
 
-        private void addChargeToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void btnCharge_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void printToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
+            FormAddCharge fam = new FormAddCharge(reservationId);
+            if (fam.ShowDialog() == DialogResult.OK)
+            {
+                await UpdateBilingInfo(reservationId);
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Added charge to Reservation ID: {reservationId}");
+            }
         }
 
         private async void cbReservation_SelectedIndexChanged(object sender, EventArgs e) 
@@ -225,6 +257,60 @@ namespace HotelMaster_Pro.UI.Billing
                 reservationId = (int)cbReservation.SelectedValue;
                 await UpdateBilingInfo(reservationId);
             }
+        }
+
+        private void dgvBillingItems_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            KryptonDataGridView dgv = sender as KryptonDataGridView;
+            if(e.RowIndex >= 0 && e.Button == MouseButtons.Right)
+            {
+                dgv.ClearSelection();
+                dgv.Rows[e.RowIndex].Selected = true;
+
+                if (!dgv.Rows[e.RowIndex].Cells["BillingStatus"].Value.ToString().Equals("Unpaid")) processPaymentToolStripMenuItem.Visible = false;
+                else processPaymentToolStripMenuItem.Visible = true;
+                cmsBillingItems.Show(Cursor.Position);
+            }
+        }
+
+        private void exportAsPDFToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            BillingController billingController = new BillingController();
+            if (!billingController.ValidateReservationId(reservationId)) return;
+            Functions.ExportToPdfBilling(
+                reservationId,
+                this.Cursor,
+                lblGuestValue.Text,
+                lblRoomValue.Text,
+                lblCheckInValue.Text,
+                lblCheckOutValue.Text,
+                lblStatusValue.Text,
+                billingTable,
+                paymentsTable,
+                lblTotalChargesValue.Text,
+                lblTotalPaidValue.Text,
+                lblTotalBalanceValue.Text
+                );
+        }
+
+        private void exportAsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            BillingController billingController = new BillingController();
+            if (!billingController.ValidateReservationId(reservationId)) return;
+            Functions.ExportToExcelBilling(
+                reservationId,
+                this.Cursor,
+                lblGuestValue.Text,
+                lblRoomValue.Text,
+                lblCheckInValue.Text,
+                lblCheckOutValue.Text,
+                lblStatusValue.Text,
+                billingTable,
+                paymentsTable,
+                lblTotalChargesValue.Text,
+                lblTotalPaidValue.Text,
+                lblTotalBalanceValue.Text
+                );
         }
     }
 }

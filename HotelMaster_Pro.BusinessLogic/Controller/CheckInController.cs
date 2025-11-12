@@ -55,5 +55,11 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             }
             return false;
         }
+
+        public bool ValidateRow(DataGridViewRow currentRow)
+        {
+            if(currentRow == null) throw new InvalidOperationException("No row selected.");
+            return true;
+        }
     }
 }
