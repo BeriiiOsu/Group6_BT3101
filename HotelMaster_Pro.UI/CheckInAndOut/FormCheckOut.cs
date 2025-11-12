@@ -132,7 +132,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 var roomNumber = dgvCheckOutList.CurrentRow.Cells["RoomNumber"].Value.ToString();
                 decimal balance = Convert.ToDecimal(dgvCheckOutList.CurrentRow.Cells["Balance"].Value);
 
-                if (checkOutController.CheckBalance(balance))
+                if (!checkOutController.CheckBalance(balance))
                 {
                     if (! await checkOutController.ProcessCheckOut(selectedReservationId, guestName, roomNumber)) return;
                     await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Checked out reservation #{selectedReservationId} - Guest: {guestName}, Room: {roomNumber}");
@@ -172,14 +172,43 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             }
         }
 
-        private void addServiceToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void addServiceToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            CheckOutController checkOutController = new CheckOutController();
+            try
+            {
+                if (!checkOutController.ValidateRow(dgvCheckOutList.CurrentRow)) return;
 
+                string guestName = dgvCheckOutList.CurrentRow.Cells["GuestName"].Value.ToString();
+                FormAddServiceCharge formAddService = new FormAddServiceCharge(selectedReservationId, guestName);
+                if (formAddService.ShowDialog() == DialogResult.OK) MessageBox.Show("Service added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error occured: {ex.Message}");
+                await Logs.LogErrorAsync($"Error occured: {ex.Message}");
+            }
         }
 
-        private void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void copyToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                var sb = Functions.CopyToClipboard(dgvCheckOutList);
+                if (sb.Length > 0)
+                {
+                    Clipboard.SetText(sb.ToString());
+                    MessageBox.Show("Row data has been copied to the clipboard.", "Copy Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show("Please select a row to copy.", "No Row Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Copied guest '{dgvCheckOutList.CurrentRow.Cells["FirstName"].Value} {dgvCheckOutList.CurrentRow.Cells["LastName"].Value}' details to clipboard");
+            }
         }
     }
 }
