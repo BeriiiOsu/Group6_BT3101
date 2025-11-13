@@ -14,13 +14,13 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         public async Task<int> AddService(AddServiceModel addServiceModel)
         {
             try { return await _addServiceChargeRepository.AddService(addServiceModel); }
-            catch (Exception ex) {  throw ex; }
+            catch (Exception ex) {  throw; }
         }
 
         public async Task<DataTable> GetServices()
         {
             try { return await _addServiceChargeRepository.GetServices(); }
-            catch (Exception ex) { throw ex; }
+            catch (Exception ex) { throw; }
         }
     }
 }
