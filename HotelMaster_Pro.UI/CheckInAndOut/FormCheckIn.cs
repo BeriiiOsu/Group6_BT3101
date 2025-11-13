@@ -142,8 +142,8 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 if(formAddService.ShowDialog() == DialogResult.OK) MessageBox.Show("Service added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             } catch (Exception ex)
             {
-                MessageBox.Show($"Error occured: {ex.Message}");
-                await Logs.LogErrorAsync($"Error occured: {ex.Message}");
+                MessageBox.Show($"Error occurred: {ex.Message}");
+                await Logs.LogErrorAsync($"Error occurred: {ex.Message}");
             }
         }
 
