@@ -1,9 +1,7 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
-using HotelMaster_Pro.UI.Billing;
 using Krypton.Toolkit;
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -132,14 +130,42 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             }
         }
 
-        private void addServiceToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void addServiceToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            CheckInController checkInController = new CheckInController();
+            try
+            {
+                if(!checkInController.ValidateRow(dgvCheckInList.CurrentRow)) return;
 
+                string guestName = dgvCheckInList.CurrentRow.Cells["GuestName"].Value.ToString();
+                FormAddServiceCharge formAddService = new FormAddServiceCharge(selectedReservationId, guestName);
+                if(formAddService.ShowDialog() == DialogResult.OK) MessageBox.Show("Service added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            } catch (Exception ex)
+            {
+                MessageBox.Show($"Error occurred: {ex.Message}");
+                await Logs.LogErrorAsync($"Error occurred: {ex.Message}");
+            }
         }
 
-        private void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void copyToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                var sb = Functions.CopyToClipboard(dgvCheckInList);
+                if (sb.Length > 0)
+                {
+                    Clipboard.SetText(sb.ToString());
+                    MessageBox.Show("Row data has been copied to the clipboard.", "Copy Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (dgvCheckInList.CurrentRow != null)
+                    {
+                        await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Copied guest '{dgvCheckInList.CurrentRow.Cells["FirstName"].Value} {dgvCheckInList.CurrentRow.Cells["LastName"].Value}' details to clipboard");
+                    }
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show("Please select a row to copy.", "No Row Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private async void txtSearch_TextChanged(object sender, EventArgs e) { await LoadCheckIns(); }

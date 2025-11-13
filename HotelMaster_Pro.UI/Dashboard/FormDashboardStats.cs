@@ -73,7 +73,7 @@ namespace HotelMaster_Pro.UI
                     string guestName = row["GuestName"].ToString();
                     string status = row["Status"].ToString();
 
-                    for (DateTime date = checkIn.Date; date < checkOut.Date; date = date.AddDays(1))
+                    for (DateTime date = checkIn.Date; date <= checkOut.Date; date = date.AddDays(1))
                     {
                         if (!boldDates.Contains(date))
                             boldDates.Add(date);

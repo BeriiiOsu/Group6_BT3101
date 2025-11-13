@@ -41,15 +41,6 @@
             this.lblChange = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel6 = new Krypton.Toolkit.KryptonLabel();
             this.cmbPaymentMethod = new Krypton.Toolkit.KryptonComboBox();
-            this.pnlPaymentDetails = new Krypton.Toolkit.KryptonPanel();
-            this.lblPaymentDetail1 = new Krypton.Toolkit.KryptonLabel();
-            this.txtPaymentDetail1 = new Krypton.Toolkit.KryptonTextBox();
-            this.lblPaymentDetail2 = new Krypton.Toolkit.KryptonLabel();
-            this.txtPaymentDetail2 = new Krypton.Toolkit.KryptonTextBox();
-            this.lblPaymentDetail3 = new Krypton.Toolkit.KryptonLabel();
-            this.txtPaymentDetail3 = new Krypton.Toolkit.KryptonTextBox();
-            this.lblPaymentDetail4 = new Krypton.Toolkit.KryptonLabel();
-            this.txtPaymentDetail4 = new Krypton.Toolkit.KryptonTextBox();
             this.btnProcess = new Krypton.Toolkit.KryptonButton();
             this.btnCancel = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel3)).BeginInit();
@@ -61,8 +52,6 @@
             this.kryptonGroupBox1.Panel.SuspendLayout();
             this.kryptonGroupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cmbPaymentMethod)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pnlPaymentDetails)).BeginInit();
-            this.pnlPaymentDetails.SuspendLayout();
             this.SuspendLayout();
             // 
             // kryptonPanel3
@@ -71,7 +60,7 @@
             this.kryptonPanel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel3.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel3.Name = "kryptonPanel3";
-            this.kryptonPanel3.Size = new System.Drawing.Size(563, 48);
+            this.kryptonPanel3.Size = new System.Drawing.Size(465, 48);
             this.kryptonPanel3.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel3.TabIndex = 0;
             // 
@@ -93,7 +82,7 @@
             this.kryptonPanel2.Name = "kryptonPanel2";
             this.kryptonPanel2.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueDarkMode;
             this.kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ControlGroupBox;
-            this.kryptonPanel2.Size = new System.Drawing.Size(563, 518);
+            this.kryptonPanel2.Size = new System.Drawing.Size(465, 371);
             this.kryptonPanel2.TabIndex = 1;
             // 
             // kryptonGroupBox1
@@ -114,10 +103,9 @@
             this.kryptonGroupBox1.Panel.Controls.Add(this.lblChange);
             this.kryptonGroupBox1.Panel.Controls.Add(this.kryptonLabel6);
             this.kryptonGroupBox1.Panel.Controls.Add(this.cmbPaymentMethod);
-            this.kryptonGroupBox1.Panel.Controls.Add(this.pnlPaymentDetails);
             this.kryptonGroupBox1.Panel.Controls.Add(this.btnProcess);
             this.kryptonGroupBox1.Panel.Controls.Add(this.btnCancel);
-            this.kryptonGroupBox1.Size = new System.Drawing.Size(539, 500);
+            this.kryptonGroupBox1.Size = new System.Drawing.Size(441, 353);
             this.kryptonGroupBox1.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox1.StateCommon.Border.Rounding = 12F;
@@ -130,11 +118,11 @@
             // 
             // lblPayingFor
             // 
-            this.lblPayingFor.Location = new System.Drawing.Point(20, 12);
+            this.lblPayingFor.Location = new System.Drawing.Point(16, 21);
             this.lblPayingFor.Name = "lblPayingFor";
-            this.lblPayingFor.Size = new System.Drawing.Size(366, 36);
+            this.lblPayingFor.Size = new System.Drawing.Size(220, 22);
             this.lblPayingFor.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.lblPayingFor.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPayingFor.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPayingFor.TabIndex = 0;
             this.lblPayingFor.Values.Text = "Paying for: Room Charges";
             // 
@@ -181,7 +169,7 @@
             0,
             0});
             this.numPaymentReceived.Name = "numPaymentReceived";
-            this.numPaymentReceived.Size = new System.Drawing.Size(242, 28);
+            this.numPaymentReceived.Size = new System.Drawing.Size(225, 28);
             this.numPaymentReceived.StateCommon.Back.Color1 = System.Drawing.Color.White;
             this.numPaymentReceived.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.numPaymentReceived.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -233,7 +221,7 @@
             0,
             0});
             this.numAmountToPay.Name = "numAmountToPay";
-            this.numAmountToPay.Size = new System.Drawing.Size(242, 28);
+            this.numAmountToPay.Size = new System.Drawing.Size(225, 28);
             this.numAmountToPay.StateCommon.Back.Color1 = System.Drawing.Color.White;
             this.numAmountToPay.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.numAmountToPay.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -285,7 +273,7 @@
             "Bank Transfer"});
             this.cmbPaymentMethod.Location = new System.Drawing.Point(181, 226);
             this.cmbPaymentMethod.Name = "cmbPaymentMethod";
-            this.cmbPaymentMethod.Size = new System.Drawing.Size(242, 28);
+            this.cmbPaymentMethod.Size = new System.Drawing.Size(225, 28);
             this.cmbPaymentMethod.StateCommon.ComboBox.Back.Color1 = System.Drawing.Color.White;
             this.cmbPaymentMethod.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
             this.cmbPaymentMethod.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -301,150 +289,10 @@
             this.cmbPaymentMethod.TabIndex = 8;
             this.cmbPaymentMethod.Text = "Cash";
             // 
-            // pnlPaymentDetails
-            // 
-            this.pnlPaymentDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlPaymentDetails.Controls.Add(this.lblPaymentDetail1);
-            this.pnlPaymentDetails.Controls.Add(this.txtPaymentDetail1);
-            this.pnlPaymentDetails.Controls.Add(this.lblPaymentDetail2);
-            this.pnlPaymentDetails.Controls.Add(this.txtPaymentDetail2);
-            this.pnlPaymentDetails.Controls.Add(this.lblPaymentDetail3);
-            this.pnlPaymentDetails.Controls.Add(this.txtPaymentDetail3);
-            this.pnlPaymentDetails.Controls.Add(this.lblPaymentDetail4);
-            this.pnlPaymentDetails.Controls.Add(this.txtPaymentDetail4);
-            this.pnlPaymentDetails.Location = new System.Drawing.Point(20, 260);
-            this.pnlPaymentDetails.Name = "pnlPaymentDetails";
-            this.pnlPaymentDetails.Size = new System.Drawing.Size(499, 166);
-            this.pnlPaymentDetails.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
-            this.pnlPaymentDetails.TabIndex = 9;
-            this.pnlPaymentDetails.Visible = false;
-            // 
-            // lblPaymentDetail1
-            // 
-            this.lblPaymentDetail1.Location = new System.Drawing.Point(3, 8);
-            this.lblPaymentDetail1.Name = "lblPaymentDetail1";
-            this.lblPaymentDetail1.Size = new System.Drawing.Size(95, 19);
-            this.lblPaymentDetail1.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.lblPaymentDetail1.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPaymentDetail1.TabIndex = 0;
-            this.lblPaymentDetail1.Values.Text = "Card Number:";
-            this.lblPaymentDetail1.Visible = false;
-            // 
-            // txtPaymentDetail1
-            // 
-            this.txtPaymentDetail1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPaymentDetail1.Location = new System.Drawing.Point(139, 5);
-            this.txtPaymentDetail1.Name = "txtPaymentDetail1";
-            this.txtPaymentDetail1.Size = new System.Drawing.Size(357, 27);
-            this.txtPaymentDetail1.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.txtPaymentDetail1.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
-            this.txtPaymentDetail1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.txtPaymentDetail1.StateCommon.Border.Rounding = 6F;
-            this.txtPaymentDetail1.StateCommon.Border.Width = 1;
-            this.txtPaymentDetail1.StateCommon.Content.Color1 = System.Drawing.Color.Black;
-            this.txtPaymentDetail1.StateCommon.Content.Font = new System.Drawing.Font("Arial", 10F);
-            this.txtPaymentDetail1.TabIndex = 1;
-            this.txtPaymentDetail1.Visible = false;
-            // 
-            // lblPaymentDetail2
-            // 
-            this.lblPaymentDetail2.Location = new System.Drawing.Point(3, 48);
-            this.lblPaymentDetail2.Name = "lblPaymentDetail2";
-            this.lblPaymentDetail2.Size = new System.Drawing.Size(120, 19);
-            this.lblPaymentDetail2.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.lblPaymentDetail2.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPaymentDetail2.TabIndex = 2;
-            this.lblPaymentDetail2.Values.Text = "Cardholder Name:";
-            this.lblPaymentDetail2.Visible = false;
-            // 
-            // txtPaymentDetail2
-            // 
-            this.txtPaymentDetail2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPaymentDetail2.Location = new System.Drawing.Point(139, 45);
-            this.txtPaymentDetail2.Name = "txtPaymentDetail2";
-            this.txtPaymentDetail2.Size = new System.Drawing.Size(357, 27);
-            this.txtPaymentDetail2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.txtPaymentDetail2.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
-            this.txtPaymentDetail2.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.txtPaymentDetail2.StateCommon.Border.Rounding = 6F;
-            this.txtPaymentDetail2.StateCommon.Border.Width = 1;
-            this.txtPaymentDetail2.StateCommon.Content.Color1 = System.Drawing.Color.Black;
-            this.txtPaymentDetail2.StateCommon.Content.Font = new System.Drawing.Font("Arial", 10F);
-            this.txtPaymentDetail2.TabIndex = 3;
-            this.txtPaymentDetail2.Visible = false;
-            // 
-            // lblPaymentDetail3
-            // 
-            this.lblPaymentDetail3.Location = new System.Drawing.Point(3, 88);
-            this.lblPaymentDetail3.Name = "lblPaymentDetail3";
-            this.lblPaymentDetail3.Size = new System.Drawing.Size(84, 19);
-            this.lblPaymentDetail3.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.lblPaymentDetail3.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPaymentDetail3.TabIndex = 4;
-            this.lblPaymentDetail3.Values.Text = "Expiry Date:";
-            this.lblPaymentDetail3.Visible = false;
-            // 
-            // txtPaymentDetail3
-            // 
-            this.txtPaymentDetail3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPaymentDetail3.Location = new System.Drawing.Point(139, 85);
-            this.txtPaymentDetail3.Name = "txtPaymentDetail3";
-            this.txtPaymentDetail3.Size = new System.Drawing.Size(357, 27);
-            this.txtPaymentDetail3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.txtPaymentDetail3.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
-            this.txtPaymentDetail3.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.txtPaymentDetail3.StateCommon.Border.Rounding = 6F;
-            this.txtPaymentDetail3.StateCommon.Border.Width = 1;
-            this.txtPaymentDetail3.StateCommon.Content.Color1 = System.Drawing.Color.Black;
-            this.txtPaymentDetail3.StateCommon.Content.Font = new System.Drawing.Font("Arial", 10F);
-            this.txtPaymentDetail3.TabIndex = 5;
-            this.txtPaymentDetail3.Visible = false;
-            // 
-            // lblPaymentDetail4
-            // 
-            this.lblPaymentDetail4.Location = new System.Drawing.Point(3, 128);
-            this.lblPaymentDetail4.Name = "lblPaymentDetail4";
-            this.lblPaymentDetail4.Size = new System.Drawing.Size(42, 19);
-            this.lblPaymentDetail4.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.lblPaymentDetail4.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPaymentDetail4.TabIndex = 6;
-            this.lblPaymentDetail4.Values.Text = "CVV:";
-            this.lblPaymentDetail4.Visible = false;
-            // 
-            // txtPaymentDetail4
-            // 
-            this.txtPaymentDetail4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtPaymentDetail4.Location = new System.Drawing.Point(139, 125);
-            this.txtPaymentDetail4.Name = "txtPaymentDetail4";
-            this.txtPaymentDetail4.Size = new System.Drawing.Size(357, 27);
-            this.txtPaymentDetail4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.txtPaymentDetail4.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
-            this.txtPaymentDetail4.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.txtPaymentDetail4.StateCommon.Border.Rounding = 6F;
-            this.txtPaymentDetail4.StateCommon.Border.Width = 1;
-            this.txtPaymentDetail4.StateCommon.Content.Color1 = System.Drawing.Color.Black;
-            this.txtPaymentDetail4.StateCommon.Content.Font = new System.Drawing.Font("Arial", 10F);
-            this.txtPaymentDetail4.TabIndex = 7;
-            this.txtPaymentDetail4.Visible = false;
-            // 
             // btnProcess
             // 
             this.btnProcess.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnProcess.Location = new System.Drawing.Point(333, 432);
+            this.btnProcess.Location = new System.Drawing.Point(220, 285);
             this.btnProcess.Name = "btnProcess";
             this.btnProcess.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(204)))), ((int)(((byte)(113)))));
             this.btnProcess.OverrideDefault.Back.Color2 = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(174)))), ((int)(((byte)(96)))));
@@ -474,7 +322,7 @@
             // btnCancel
             // 
             this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCancel.Location = new System.Drawing.Point(429, 432);
+            this.btnCancel.Location = new System.Drawing.Point(316, 285);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(127)))), ((int)(((byte)(140)))), ((int)(((byte)(141)))));
             this.btnCancel.OverrideDefault.Back.Color2 = System.Drawing.Color.FromArgb(((int)(((byte)(108)))), ((int)(((byte)(122)))), ((int)(((byte)(137)))));
@@ -506,7 +354,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(563, 566);
+            this.ClientSize = new System.Drawing.Size(465, 419);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel3);
@@ -527,9 +375,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox1)).EndInit();
             this.kryptonGroupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.cmbPaymentMethod)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pnlPaymentDetails)).EndInit();
-            this.pnlPaymentDetails.ResumeLayout(false);
-            this.pnlPaymentDetails.PerformLayout();
             this.ResumeLayout(false);
 
             }
@@ -549,15 +394,6 @@
             private Krypton.Toolkit.KryptonLabel lblChange;
             private Krypton.Toolkit.KryptonLabel kryptonLabel6;
             private Krypton.Toolkit.KryptonComboBox cmbPaymentMethod;
-            private Krypton.Toolkit.KryptonPanel pnlPaymentDetails;
-            private Krypton.Toolkit.KryptonLabel lblPaymentDetail1;
-            private Krypton.Toolkit.KryptonTextBox txtPaymentDetail1;
-            private Krypton.Toolkit.KryptonLabel lblPaymentDetail2;
-            private Krypton.Toolkit.KryptonTextBox txtPaymentDetail2;
-            private Krypton.Toolkit.KryptonLabel lblPaymentDetail3;
-            private Krypton.Toolkit.KryptonTextBox txtPaymentDetail3;
-            private Krypton.Toolkit.KryptonLabel lblPaymentDetail4;
-            private Krypton.Toolkit.KryptonTextBox txtPaymentDetail4;
             private Krypton.Toolkit.KryptonButton btnProcess;
             private Krypton.Toolkit.KryptonButton btnCancel;
         }

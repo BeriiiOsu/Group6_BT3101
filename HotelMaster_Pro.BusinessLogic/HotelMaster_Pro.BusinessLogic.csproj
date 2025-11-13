@@ -55,6 +55,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controller\AddChargeController.cs" />
+    <Compile Include="Controller\AddServiceChargeController.cs" />
     <Compile Include="Controller\BillingController.cs" />
     <Compile Include="Controller\CheckInController.cs" />
     <Compile Include="Controller\CheckOutController.cs" />
@@ -105,6 +106,7 @@
     <Compile Include="Exceptions\UserForm\UserNullException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\AddChargeRepository.cs" />
+    <Compile Include="Repository\AddServiceChargeRepository.cs" />
     <Compile Include="Repository\BillingRepository.cs" />
     <Compile Include="Repository\CheckInRepository.cs" />
     <Compile Include="Repository\CheckOutRepository.cs" />

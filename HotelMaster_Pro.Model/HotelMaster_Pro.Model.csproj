@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AddServiceModel.cs" />
     <Compile Include="BillingModel.cs" />
     <Compile Include="ChargeModel.cs" />
     <Compile Include="GuestModel.cs" />
