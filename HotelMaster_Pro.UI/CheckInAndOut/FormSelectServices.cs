@@ -63,10 +63,20 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 DataTable services = await controller.GetServices();
                 dgvServiceList.DataSource = services;
             }
+            catch (System.Data.DataException ex)
+            {
+                MessageBox.Show($"A data error occurred while loading services: {ex.Message}", "Data Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Data error loading services in FormSelectServices: {ex.Message}");
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show($"An operation error occurred while loading services: {ex.Message}", "Operation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Operation error loading services in FormSelectServices: {ex.Message}");
+            }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while loading services: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                await Logs.LogErrorAsync($"Error loading services in FormSelectServices: {ex.Message}");
+                await Logs.LogErrorAsync($"Unexpected error loading services in FormSelectServices: {ex.Message}");
+                throw;
             }
         }
 
