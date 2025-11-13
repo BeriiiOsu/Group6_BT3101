@@ -3,6 +3,7 @@ using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
 using System.Data;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -94,7 +95,15 @@ namespace HotelMaster_Pro.UI.Reservations
                 Functions.ReservationDataGridViewColorSetter(dgvReservations);
             }
         }
-
+        private async Task CheckAndApplyOverdueCharges()
+        {
+            try
+            {
+                ReservationController reservationController = new ReservationController();
+                await reservationController.ProcessOverdueCharges();
+            }
+            catch (Exception ex){ await Logs.LogErrorAsync($"Error checking overdue charges: {ex.Message}"); }
+        }
         private async void btnNewReservation_Click(object sender, EventArgs e)
         {
             FormAddReservations formReservationDetails = new FormAddReservations();
@@ -199,10 +208,27 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 tmp.Stop();
                 await LoadReservations();
+                await CheckAndApplyOverdueCharges();
             }
             finally {  tmp.Start(); }
         }
 
-        
+        private async void btnViewOverdue_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                FormOverdueCheckouts formOverdue = new FormOverdueCheckouts();
+                formOverdue.ShowDialog();
+
+                await LoadReservations();
+
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Viewed overdue checkouts report");
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error opening overdue checkouts form: {ex.Message}");
+                MessageBox.Show($"Error opening overdue checkouts: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }

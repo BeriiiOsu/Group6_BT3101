@@ -778,5 +778,34 @@ namespace HotelMaster_Pro.Common.Utilities
             };
             table.AddCell(cell);
         }
+        public static void ColorizeRows(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                if (row.Cells["DaysOverdue"].Value != null)
+                {
+                    int daysOverdue = Convert.ToInt32(row.Cells["DaysOverdue"].Value);
+
+                    if (daysOverdue >= 7)
+                    {
+                        // Critical - Dark Red
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 200, 200);
+                        row.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(220, 150, 150);
+                    }
+                    else if (daysOverdue >= 3)
+                    {
+                        // Warning - Orange
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 230, 200);
+                        row.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 200, 150);
+                    }
+                    else
+                    {
+                        // Recent - Light Yellow
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 250, 205);
+                        row.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 235, 180);
+                    }
+                }
+            }
+        }
     }
 }

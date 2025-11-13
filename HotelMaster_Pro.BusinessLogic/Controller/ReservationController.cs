@@ -12,7 +12,50 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
     public class ReservationController
     {
         private ReservationRepository _reservationRepository;
+        public async Task<DataTable> GetOverdueCheckouts()
+        {
+            _reservationRepository = new ReservationRepository();
+            try
+            { return await _reservationRepository.GetOverdueCheckouts(); }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync("Error retrieving overdue checkouts: " + ex.Message);
+                throw new Exception("Error retrieving overdue checkouts.", ex);
+            }
+        }
+        public async Task ProcessOverdueCharges()
+        {
+            _reservationRepository = new ReservationRepository();
+            try
+            {
+                var overdueTable = await _reservationRepository.GetOverdueCheckouts();
 
+                if (overdueTable == null || overdueTable.Rows.Count == 0)
+                {
+                    await Logs.LogInformationAsync("No overdue checkouts found.");
+                    return;
+                }
+
+                int chargesApplied = 0;
+                foreach (DataRow row in overdueTable.Rows)
+                {
+                    int reservationId = Convert.ToInt32(row["ReservationID"]);
+                    decimal pricePerNight = Convert.ToDecimal(row["PricePerNight"]);
+                    int daysOverdue = Convert.ToInt32(row["DaysOverdue"]);
+
+                    // apply charge for one day at a time
+                    await _reservationRepository.ApplyLateCheckoutCharge(reservationId, pricePerNight, daysOverdue);
+                    chargesApplied++;
+                }
+
+                await Logs.LogInformationAsync($"Applied late checkout charges to {chargesApplied} reservations.");
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error processing overdue charges: {ex.Message}");
+                throw new Exception("Error processing overdue charges.", ex);
+            }
+        }
         public async Task<DataTable> GetAllGuest()
         {
             _reservationRepository = new ReservationRepository();
@@ -172,6 +215,13 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new InvalidGuestNameException("Invalid Guest");
             if (string.IsNullOrWhiteSpace(roomId))
                 throw new InvalidRoomIdException("Invalid RoomId");
+            return true;
+        }
+
+        public bool ValidateRow(DataGridViewRow currentRow)
+        {
+            if (currentRow == null || currentRow.Cells["ReservationID"].Value == null)
+                throw new InvalidOperationException("Please select a valid reservation.");
             return true;
         }
     }

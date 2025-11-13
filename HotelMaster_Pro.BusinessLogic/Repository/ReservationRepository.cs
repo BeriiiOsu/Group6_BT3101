@@ -21,7 +21,86 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
+        public async Task<DataTable> GetOverdueCheckouts()
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                var query = new StringBuilder();
+                query.Append("SELECT r.ReservationID, g.FirstName + ' ' + g.LastName AS GuestName, ");
+                query.Append("rm.RoomNumber, rt.RoomTypeName, rt.PricePerNight, ");
+                query.Append("r.CheckInDate, r.CheckOutDate, ");
+                query.Append("DATEDIFF(DAY, r.CheckOutDate, GETDATE()) AS DaysOverdue, ");
+                query.Append("rt.PricePerNight * DATEDIFF(DAY, r.CheckOutDate, GETDATE()) AS OverdueCharges ");
+                query.Append("FROM Reservations r ");
+                query.Append("INNER JOIN Guests g ON r.GuestID = g.GuestID ");
+                query.Append("INNER JOIN Rooms rm ON r.RoomID = rm.RoomID ");
+                query.Append("INNER JOIN RoomTypes rt ON rm.RoomTypeID = rt.RoomTypeID ");
+                query.Append("WHERE r.Status = 'CheckedIn' ");
+                query.Append("AND CAST(r.CheckOutDate AS DATE) < CAST(GETDATE() AS DATE) ");
+                query.Append("ORDER BY r.CheckOutDate ASC");
 
+                return await dbUtil.ExecuteQueryAsync(query.ToString());
+            }
+        }
+        public async Task ApplyLateCheckoutCharge(int reservationId, decimal amount, int daysOverdue)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                await dbUtil.BeginTransactionAsync();
+
+                try
+                {
+                    // check if charge already exists for today
+                    var checkQuery = new StringBuilder();
+                    checkQuery.Append("SELECT COUNT(*) FROM Billing ");
+                    checkQuery.Append("WHERE ReservationID = @ReservationID ");
+                    checkQuery.Append("AND Description LIKE 'Late Checkout Fee - Day%' ");
+                    checkQuery.Append("AND CAST(ServiceDate AS DATE) = CAST(GETDATE() AS DATE)");
+
+                    SqlParameter[] checkParams = new SqlParameter[]
+                    {
+                new SqlParameter("@ReservationID", reservationId)
+                    };
+
+                    var result = await dbUtil.ExecuteScalarAsync(checkQuery.ToString(), checkParams);
+                    int existingCharges = Convert.ToInt32(result);
+
+                    if (existingCharges > 0)
+                    {
+                        // charge already applied today
+                        dbUtil.CommitTransaction();
+                        return;
+                    }
+
+                    // apply the late checkout charge
+                    var insertQuery = new StringBuilder();
+                    insertQuery.Append("INSERT INTO Billing (ReservationID, ServiceDate, Description, Amount, BillingStatus) ");
+                    insertQuery.Append("VALUES (@ReservationID, GETDATE(), @Description, @Amount, 'Unpaid')");
+
+                    SqlParameter[] insertParams = new SqlParameter[]
+                    {
+                new SqlParameter("@ReservationID", reservationId),
+                new SqlParameter("@Description", $"Late Checkout Fee - Day {daysOverdue}"),
+                new SqlParameter("@Amount", amount)
+                    };
+
+                    await dbUtil.ExecuteNonQueryAsync(insertQuery.ToString(), insertParams);
+                    dbUtil.CommitTransaction();
+
+                    await Logs.LogTransactionAsync(
+                        $"Applied late checkout charge for ReservationID {reservationId}",
+                        true,
+                        $"Amount: ₱{amount:N2}, Days Overdue: {daysOverdue}");
+                }
+                catch (Exception)
+                {
+                    dbUtil.RollbackTransaction();
+                    throw;
+                }
+            }
+        }
         public async Task<DataTable> SearchReservations(string text)
         {
             var query = new StringBuilder();
