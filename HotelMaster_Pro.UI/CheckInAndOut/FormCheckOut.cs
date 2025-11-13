@@ -182,6 +182,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 string guestName = dgvCheckOutList.CurrentRow.Cells["GuestName"].Value.ToString();
                 FormAddServiceCharge formAddService = new FormAddServiceCharge(selectedReservationId, guestName);
                 if (formAddService.ShowDialog() == DialogResult.OK) MessageBox.Show("Service added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await LoadCheckOuts();
             }
             catch (Exception ex)
             {
