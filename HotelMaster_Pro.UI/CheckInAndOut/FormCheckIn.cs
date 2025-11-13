@@ -156,15 +156,15 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 {
                     Clipboard.SetText(sb.ToString());
                     MessageBox.Show("Row data has been copied to the clipboard.", "Copy Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (dgvCheckInList.CurrentRow != null)
+                    {
+                        await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Copied guest '{dgvCheckInList.CurrentRow.Cells["FirstName"].Value} {dgvCheckInList.CurrentRow.Cells["LastName"].Value}' details to clipboard");
+                    }
                 }
             }
             catch (InvalidOperationException ex)
             {
                 MessageBox.Show("Please select a row to copy.", "No Row Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            finally
-            {
-                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Copied guest '{dgvCheckInList.CurrentRow.Cells["FirstName"].Value} {dgvCheckInList.CurrentRow.Cells["LastName"].Value}' details to clipboard");
             }
         }
 
