@@ -53,6 +53,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             // Setup Check-Out Grid
             dgvCheckOutList.ReadOnly = true;
             dgvCheckOutList.AllowUserToAddRows = false;
+            dgvCheckOutList.MultiSelect = false;
             if (dgvCheckOutList.Columns.Count > 0)
             {
                 if (dgvCheckOutList.Columns.Contains("ReservationID"))
@@ -113,6 +114,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             {
                 dgv.ClearSelection();
                 dgv.Rows[e.RowIndex].Selected = true;
+                dgv.CurrentCell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
                 Functions.CheckOutGridColorSetter(dgvCheckOutList);
 
                 selectedReservationId = Convert.ToInt32(dgv.Rows[e.RowIndex].Cells["ReservationID"].Value);
@@ -132,7 +134,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 var roomNumber = dgvCheckOutList.CurrentRow.Cells["RoomNumber"].Value.ToString();
                 decimal balance = Convert.ToDecimal(dgvCheckOutList.CurrentRow.Cells["Balance"].Value);
 
-                if (!checkOutController.CheckBalance(balance))
+                if (checkOutController.CheckBalance(balance))
                 {
                     if (! await checkOutController.ProcessCheckOut(selectedReservationId, guestName, roomNumber)) return;
                     await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Checked out reservation #{selectedReservationId} - Guest: {guestName}, Room: {roomNumber}");

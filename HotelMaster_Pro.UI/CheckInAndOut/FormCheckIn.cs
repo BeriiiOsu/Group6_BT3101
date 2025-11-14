@@ -38,6 +38,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
         {
             dgvCheckInList.ReadOnly = true;
             dgvCheckInList.AllowUserToAddRows = false;
+            dgvCheckInList.MultiSelect = false;
             if (dgvCheckInList.Columns.Count > 0)
             {
                 if (dgvCheckInList.Columns.Contains("ReservationID"))
@@ -76,6 +77,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             {
                 dgv.ClearSelection();
                 dgv.Rows[e.RowIndex].Selected = true;
+                dgv.CurrentCell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
                 selectedReservationId = Convert.ToInt32(dgv.Rows[e.RowIndex].Cells["ReservationID"].Value);
                 cmsRightClick.Show(Cursor.Position);
