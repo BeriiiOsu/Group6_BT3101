@@ -14,11 +14,6 @@ BEGIN
         SET Status = 'CheckedIn' 
         WHERE ReservationID = @ReservationID AND Status = 'Confirmed';
 
-        -- Update room status
-        UPDATE Rooms 
-        SET Status = 'Occupied' 
-        WHERE RoomID = @RoomID;
-
         COMMIT TRANSACTION;
     END TRY
     BEGIN CATCH
