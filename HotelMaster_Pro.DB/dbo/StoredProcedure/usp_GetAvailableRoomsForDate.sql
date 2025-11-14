@@ -17,7 +17,7 @@ AS
         FROM Reservations
         WHERE Status IN ('Confirmed', 'CheckedIn')
         AND @SelectedDate >= CAST(CheckInDate AS DATE)
-        AND @SelectedDate < CAST(CheckOutDate AS DATE)
+        AND @SelectedDate <= CAST(CheckOutDate AS DATE)
     )
         ORDER BY r.RoomNumber
 RETURN 0
