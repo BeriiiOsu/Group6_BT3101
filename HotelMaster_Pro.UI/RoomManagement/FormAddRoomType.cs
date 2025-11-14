@@ -51,30 +51,26 @@ namespace HotelMaster_Pro.UI.RoomManagement
             }
             catch (InvalidRoomTypeException)
             {
-                MessageBox.Show("Room type name is required.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Room type name is required.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtTypeName.Focus();
                 await Logs.LogErrorAsync("Room Type Validation Error: Room type name is required.");
             }
             catch (InvalidPriceValueException)
             {
-                MessageBox.Show("Price must be greater than zero.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Price must be greater than zero.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 numPricePerNight.Focus();
                 await Logs.LogErrorAsync("Room Type Validation Error: Price must be greater than zero.");
             }
             catch (InvalidOccupancyValueException)
             {
-                MessageBox.Show("Maximum occupancy must be at least 1.", "Validation Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Maximum occupancy must be at least 1.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 numMaxOccupancy.Focus();
                 await Logs.LogErrorAsync("Room Type Validation Error: Maximum occupancy must be at least 1.");
             }
             catch (Exception ex)
             {
                 await Logs.LogErrorAsync("Error saving room type details: " + ex.Message);
-                MessageBox.Show("Error saving room type details.", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error saving room type details.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

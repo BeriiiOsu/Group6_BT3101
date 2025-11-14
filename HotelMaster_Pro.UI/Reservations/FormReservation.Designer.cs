@@ -35,6 +35,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.kryptonPanel1 = new Krypton.Toolkit.KryptonPanel();
             this.kryptonLabel10 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
+            this.btnViewOverdue = new Krypton.Toolkit.KryptonButton();
             this.btnNewReservation = new Krypton.Toolkit.KryptonButton();
             this.txtSearch = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonGroupBox2 = new Krypton.Toolkit.KryptonGroupBox();
@@ -58,7 +59,6 @@ namespace HotelMaster_Pro.UI.Reservations
             this.cmsRightClick = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.confirmBookingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cancelBookingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnViewOverdue = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
@@ -94,7 +94,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(772, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(975, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 12;
             // 
@@ -121,8 +121,28 @@ namespace HotelMaster_Pro.UI.Reservations
             this.kryptonPanel2.Name = "kryptonPanel2";
             this.kryptonPanel2.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueDarkMode;
             this.kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ControlGroupBox;
-            this.kryptonPanel2.Size = new System.Drawing.Size(772, 404);
+            this.kryptonPanel2.Size = new System.Drawing.Size(975, 500);
             this.kryptonPanel2.TabIndex = 13;
+            // 
+            // btnViewOverdue
+            // 
+            this.btnViewOverdue.Location = new System.Drawing.Point(518, 134);
+            this.btnViewOverdue.Margin = new System.Windows.Forms.Padding(2);
+            this.btnViewOverdue.Name = "btnViewOverdue";
+            this.btnViewOverdue.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
+            this.btnViewOverdue.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnViewOverdue.OverrideDefault.Border.Rounding = 12F;
+            this.btnViewOverdue.Size = new System.Drawing.Size(124, 38);
+            this.btnViewOverdue.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
+            this.btnViewOverdue.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnViewOverdue.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnViewOverdue.StateCommon.Border.Rounding = 12F;
+            this.btnViewOverdue.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnViewOverdue.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnViewOverdue.TabIndex = 48;
+            this.btnViewOverdue.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnViewOverdue.Values.Text = "View Overdue(s)";
+            this.btnViewOverdue.Click += new System.EventHandler(this.btnViewOverdue_Click);
             // 
             // btnNewReservation
             // 
@@ -177,7 +197,7 @@ namespace HotelMaster_Pro.UI.Reservations
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvReservations);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(748, 215);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(951, 311);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -199,7 +219,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.dgvReservations.Name = "dgvReservations";
             this.dgvReservations.RowHeadersWidth = 51;
             this.dgvReservations.RowTemplate.Height = 24;
-            this.dgvReservations.Size = new System.Drawing.Size(738, 185);
+            this.dgvReservations.Size = new System.Drawing.Size(941, 281);
             this.dgvReservations.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvReservations.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvReservations.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -218,7 +238,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(10, 3, 10, 3);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(772, 127);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(975, 127);
             this.flowLayoutPanel1.TabIndex = 44;
             this.flowLayoutPanel1.WrapContents = false;
             // 
@@ -392,9 +412,9 @@ namespace HotelMaster_Pro.UI.Reservations
             this.label2.Location = new System.Drawing.Point(2, 9);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(84, 18);
+            this.label2.Size = new System.Drawing.Size(93, 18);
             this.label2.TabIndex = 6;
-            this.label2.Text = "Checkd-In:";
+            this.label2.Text = "Checked-In:";
             // 
             // lblCheckedIn
             // 
@@ -454,32 +474,12 @@ namespace HotelMaster_Pro.UI.Reservations
             this.cancelBookingToolStripMenuItem.Text = "Cancel Booking";
             this.cancelBookingToolStripMenuItem.Click += new System.EventHandler(this.cancelBookingToolStripMenuItem_Click);
             // 
-            // btnViewOverdue
-            // 
-            this.btnViewOverdue.Location = new System.Drawing.Point(518, 134);
-            this.btnViewOverdue.Margin = new System.Windows.Forms.Padding(2);
-            this.btnViewOverdue.Name = "btnViewOverdue";
-            this.btnViewOverdue.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
-            this.btnViewOverdue.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
-            this.btnViewOverdue.OverrideDefault.Border.Rounding = 12F;
-            this.btnViewOverdue.Size = new System.Drawing.Size(124, 38);
-            this.btnViewOverdue.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
-            this.btnViewOverdue.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnViewOverdue.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnViewOverdue.StateCommon.Border.Rounding = 12F;
-            this.btnViewOverdue.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnViewOverdue.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnViewOverdue.TabIndex = 48;
-            this.btnViewOverdue.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnViewOverdue.Values.Text = "View Overdue(s)";
-            this.btnViewOverdue.Click += new System.EventHandler(this.btnViewOverdue_Click);
-            // 
             // FormReservation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(772, 452);
+            this.ClientSize = new System.Drawing.Size(975, 548);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);

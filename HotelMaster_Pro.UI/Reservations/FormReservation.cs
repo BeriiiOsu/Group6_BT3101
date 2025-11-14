@@ -46,7 +46,7 @@ namespace HotelMaster_Pro.UI.Reservations
                     switch (row["Status"].ToString())
                     {
                         case "Pending": pending++; break;
-                        case "Checked-In": checkedIn++; break;
+                        case "CheckedIn": checkedIn++; break;
                         case "Confirmed": confirmed++; break;
                     }
                 }
@@ -65,6 +65,7 @@ namespace HotelMaster_Pro.UI.Reservations
         {
             dgvReservations.ReadOnly = true;
             dgvReservations.AllowUserToAddRows = false;
+            dgvReservations.MultiSelect = false;
             if (dgvReservations.Columns.Count > 0)
             {
                 dgvReservations.Columns["ReservationID"].Visible = false;
@@ -184,6 +185,7 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 grid.ClearSelection();
                 grid.Rows[e.RowIndex].Selected = true;
+                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
                 if (!grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("Pending")) confirmBookingToolStripMenuItem.Visible = false;
                 else confirmBookingToolStripMenuItem.Visible = true;
