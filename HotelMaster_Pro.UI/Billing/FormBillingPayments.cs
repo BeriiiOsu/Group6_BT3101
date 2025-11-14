@@ -117,6 +117,9 @@ namespace HotelMaster_Pro.UI.Billing
         private void SetupDataGridViews()
         {
             // Setup Billing Grid
+            dgvBillingItems.ReadOnly = true;
+            dgvBillingItems.AllowUserToAddRows = false;
+            dgvBillingItems.MultiSelect = false;
             if (dgvBillingItems.Columns.Count > 0)
             {
                 dgvBillingItems.Columns["BillingID"].Visible = false;
@@ -136,6 +139,9 @@ namespace HotelMaster_Pro.UI.Billing
             }
 
             // Setup Payments Grid
+            dgvPaymentHistory.ReadOnly = true;
+            dgvPaymentHistory.AllowUserToAddRows = false;
+            dgvPaymentHistory.MultiSelect = false;
             if (dgvPaymentHistory.Columns.Count > 0)
             {
                 dgvPaymentHistory.Columns["PaymentID"].Visible = false;
@@ -262,10 +268,11 @@ namespace HotelMaster_Pro.UI.Billing
         private void dgvBillingItems_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             KryptonDataGridView dgv = sender as KryptonDataGridView;
-            if(e.RowIndex >= 0 && e.Button == MouseButtons.Right)
+            if (e.RowIndex >= 0 && e.Button == MouseButtons.Right)
             {
                 dgv.ClearSelection();
                 dgv.Rows[e.RowIndex].Selected = true;
+                dgv.CurrentCell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
                 if (!dgv.Rows[e.RowIndex].Cells["BillingStatus"].Value.ToString().Equals("Unpaid")) processPaymentToolStripMenuItem.Visible = false;
                 else processPaymentToolStripMenuItem.Visible = true;
@@ -273,7 +280,7 @@ namespace HotelMaster_Pro.UI.Billing
             }
         }
 
-        private void exportAsPDFToolStripMenuItem_Click(object sender, EventArgs e)
+        private void btnExportPDF_Click(object sender, EventArgs e)
         {
             BillingController billingController = new BillingController();
             if (!billingController.ValidateReservationId(reservationId)) return;
@@ -293,7 +300,7 @@ namespace HotelMaster_Pro.UI.Billing
                 );
         }
 
-        private void exportAsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void btnExportExcel_Click(object sender, EventArgs e)
         {
             BillingController billingController = new BillingController();
             if (!billingController.ValidateReservationId(reservationId)) return;
