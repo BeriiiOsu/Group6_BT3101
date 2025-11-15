@@ -1,9 +1,5 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
-using System;
-using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace HotelMaster_Pro.BusinessLogic.Repository
