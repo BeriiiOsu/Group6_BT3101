@@ -1,6 +1,6 @@
 ﻿CREATE TABLE [dbo].[Reservations]
 (
-    ReservationID INT IDENTITY(1,1) PRIMARY KEY,
+    ReservationID INT IDENTITY(1000000000,1) PRIMARY KEY,
     GuestID INT FOREIGN KEY REFERENCES Guests(GuestID),
     RoomID INT FOREIGN KEY REFERENCES Rooms(RoomID),
     CheckInDate DATETIME NOT NULL,

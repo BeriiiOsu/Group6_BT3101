@@ -12,6 +12,7 @@ namespace HotelMaster_Pro.UI.Billing
     public partial class FormBillingPayments : KryptonForm
     {
         private int reservationId = 0;
+        private int billingId = 0;
         private DataTable billingTable;
         private DataTable paymentsTable;
         public FormBillingPayments()
