@@ -113,8 +113,12 @@
     <Build Include="dbo\Views\vw_GetAllRoomTypes.sql" />
     <Build Include="dbo\StoredProcedure\usp_GetActiveReservationsForTransfer.sql" />
     <Build Include="dbo\StoredProcedure\usp_GetAvailableRoomsForTransfer.sql" />
+    <Build Include="dbo\StoredProcedure\usp_ApplyDailyOverdueCharges.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="dbo\StoredProcedure\usp_ProcessCheckInStatusUpdates.sql" />
   </ItemGroup>
 </Project>

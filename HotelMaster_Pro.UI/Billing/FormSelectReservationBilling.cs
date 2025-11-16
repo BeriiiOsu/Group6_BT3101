@@ -60,6 +60,7 @@ namespace HotelMaster_Pro.UI.Billing
             dgvReservations.ReadOnly = true;
             dgvReservations.AllowUserToAddRows = false;
             dgvReservations.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReservations.MultiSelect = false;
             if (dgvReservations.Columns.Count > 0)
             {
                 dgvReservations.Columns["ReservationID"].Visible = false;

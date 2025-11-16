@@ -1,10 +1,12 @@
-﻿using HotelMaster_Pro.Common.Utilities;
+﻿using HotelMaster_Pro.BusinessLogic.Controller;
+using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.UI.Billing;
 using HotelMaster_Pro.UI.CheckInAndOut;
 using HotelMaster_Pro.UI.Reservations;
 using HotelMaster_Pro.UI.User;
 using Krypton.Toolkit;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI
@@ -14,12 +16,49 @@ namespace HotelMaster_Pro.UI
         private KryptonForm currentForm = null;
         private bool isCheckInOutExpanded = false;
         private Timer subMenuAnimationTimer;
+        private System.Threading.Timer _dailyAutomationTimer;
         public FormMain()
-        {        
+        {
+            InitializeDailyAutomation();
             InitializeComponent();
             footer.Values.Description = string.Empty;
             this.Resize += new EventHandler(FormDashboard_Resize);
         }
+        public void InitializeDailyAutomation()
+        {
+            DateTime now = DateTime.Now;
+            DateTime nextRunTime = now.Date.AddHours(1);
+
+            if (now > nextRunTime) nextRunTime = nextRunTime.AddDays(1);
+
+
+            TimeSpan timeUntilFirstRun = nextRunTime - now;
+
+            TimeSpan period = TimeSpan.FromHours(24);
+
+            _dailyAutomationTimer = new System.Threading.Timer(
+                async (state) => await RunDailyAutomation(),
+                null,
+                timeUntilFirstRun,
+                period);
+
+            Task.Run(async () => await RunDailyAutomation());
+        }
+
+        private async Task RunDailyAutomation()
+        {
+            try
+            {
+                ReservationController reservationController = new ReservationController();
+                await reservationController.ApplyDailyOverdueCharges();
+
+                await reservationController.ProcessCheckInStatusUpdates();
+
+                await Logs.LogInformationAsync("Daily automation tasks completed successfully.");
+            }
+            catch (Exception ex) { await Logs.LogErrorAsync($"Daily automation failed: {ex.Message}"); }
+        }
+
         private void FormDashboard_Load(object sender, EventArgs e)
         {
             tmp.Start();

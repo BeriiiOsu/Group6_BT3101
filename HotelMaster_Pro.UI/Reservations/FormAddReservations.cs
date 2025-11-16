@@ -58,7 +58,6 @@ namespace HotelMaster_Pro.UI.Reservations
             cbStatus.Enabled = false;
             cbStatus.Items.AddRange(status);
             cbStatus.SelectedIndex = 0;
-            //
             roomsTable = await reservationController.GetAvailableRooms(dtpCheckIn.Value, dtpCheckOut.Value);
 
             if (roomsTable != null && roomsTable.Rows.Count > 0)
@@ -95,7 +94,6 @@ namespace HotelMaster_Pro.UI.Reservations
 
             if (fsrr.ShowDialog() == DialogResult.OK && fsrr.SelectedRoomId > 0)
             {
-                //
                 cbRoom.SelectedValue = fsrr.SelectedRoomId;
 
                 await UpdateRoomInfo();
@@ -163,11 +161,11 @@ namespace HotelMaster_Pro.UI.Reservations
                 return;
             }
         }
-
         private void SetupGuestDataGridView()
         {
             dgvGuestView.ReadOnly = true;
             dgvGuestView.AllowUserToAddRows = false;
+            dgvGuestView.MultiSelect = false;
             if (dgvGuestView.Columns.Count > 0)
             {
                 dgvGuestView.Columns["GuestID"].Visible = false;

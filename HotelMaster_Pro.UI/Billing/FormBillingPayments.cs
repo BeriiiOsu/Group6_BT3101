@@ -4,6 +4,7 @@ using Krypton.Toolkit;
 using System;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -194,7 +195,7 @@ namespace HotelMaster_Pro.UI.Billing
 
             decimal balance = totalCharges - totalPaid;
 
-            var phCulture = new System.Globalization.CultureInfo("fil-PH");
+            var phCulture = new CultureInfo("fil-PH");
             lblTotalChargesValue.Text = totalCharges.ToString("C2", phCulture);
             lblTotalPaidValue.Text = totalPaid.ToString("C2", phCulture);
             lblTotalBalanceValue.Text = balance.ToString("C2", phCulture);

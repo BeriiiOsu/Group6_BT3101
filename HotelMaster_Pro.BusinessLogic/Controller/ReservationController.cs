@@ -15,12 +15,44 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         public async Task<DataTable> GetOverdueCheckouts()
         {
             _reservationRepository = new ReservationRepository();
-            try
-            { return await _reservationRepository.GetOverdueCheckouts(); }
+            try { return await _reservationRepository.GetOverdueCheckouts(); }
             catch (Exception ex)
             {
                 await Logs.LogErrorAsync("Error retrieving overdue checkouts: " + ex.Message);
                 throw new Exception("Error retrieving overdue checkouts.", ex);
+            }
+        }
+        public async Task ProcessCheckInStatusUpdates()
+        {
+            _reservationRepository = new ReservationRepository();
+            try
+            {
+                var (updatedCount, cancelledCount) = await _reservationRepository.ProcessCheckInStatusUpdates();
+
+                if (updatedCount > 0)
+                {
+                    await Logs.LogInformationAsync($"Updated {updatedCount} reservation(s) to 'AwaitingCheckIn' status.");
+                }
+
+                if (cancelledCount > 0)
+                {
+                    await Logs.LogInformationAsync($"Auto-cancelled {cancelledCount} overdue reservation(s).");
+                }
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error processing check-in status updates: {ex.Message}");
+                throw new Exception("Error processing check-in status updates.", ex);
+            }
+        }
+        public async Task ApplyDailyOverdueCharges()
+        {
+            _reservationRepository = new ReservationRepository();
+            try { await _reservationRepository.ApplyDailyOverdueCharges(); }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync("Error applying overdue checkouts: " + ex.Message);
+                throw new Exception("Error applying overdue checkouts.", ex);
             }
         }
         public async Task ProcessOverdueCharges()

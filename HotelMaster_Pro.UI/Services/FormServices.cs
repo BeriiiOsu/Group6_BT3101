@@ -52,6 +52,7 @@ namespace HotelMaster_Pro.UI
         private void SetupDataGridView()
         {
             dgvServices.ReadOnly = true;
+            dgvServices.MultiSelect = false;
             dgvServices.AllowUserToAddRows = false;
             if (dgvServices.Columns.Count > 0)
             {

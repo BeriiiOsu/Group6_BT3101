@@ -24,11 +24,12 @@ namespace HotelMaster_Pro.UI.Reservations
 
         private async Task LoadOverdueCheckouts()
         {
+
             ReservationController reservationController = new ReservationController();
             try
             {
                 this.Cursor = Cursors.WaitCursor;
-
+                await reservationController.ApplyDailyOverdueCharges();
                 DataTable overdueTable = await reservationController.GetOverdueCheckouts();
 
                 if (overdueTable == null || overdueTable.Rows.Count == 0)
@@ -64,67 +65,35 @@ namespace HotelMaster_Pro.UI.Reservations
 
             if (dgvOverdue.Columns.Count > 0)
             {
-                if (dgvOverdue.Columns.Contains("ReservationID"))
-                    dgvOverdue.Columns["ReservationID"].Visible = false;
+                dgvOverdue.Columns["ReservationID"].Visible = false;
+                dgvOverdue.Columns["GuestName"].HeaderText = "Guest Name";
+                dgvOverdue.Columns["GuestName"].FillWeight = 100;
+                dgvOverdue.Columns["RoomNumber"].HeaderText = "Room";
+                dgvOverdue.Columns["RoomNumber"].FillWeight = 50;
+                dgvOverdue.Columns["RoomTypeName"].HeaderText = "Room Type";
+                dgvOverdue.Columns["RoomTypeName"].FillWeight = 80;
+                dgvOverdue.Columns["CheckInDate"].HeaderText = "Check-In";
+                dgvOverdue.Columns["CheckInDate"].DefaultCellStyle.Format = "MMM dd, yyyy";
+                dgvOverdue.Columns["CheckInDate"].FillWeight = 70;
+                dgvOverdue.Columns["CheckOutDate"].HeaderText = "Expected Checkout";
+                dgvOverdue.Columns["CheckOutDate"].DefaultCellStyle.Format = "MMM dd, yyyy hh:mm tt";
+                dgvOverdue.Columns["CheckOutDate"].FillWeight = 100;
+                dgvOverdue.Columns["DaysOverdue"].HeaderText = "Days Overdue";
+                dgvOverdue.Columns["DaysOverdue"].FillWeight = 60;
+                dgvOverdue.Columns["DaysOverdue"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                dgvOverdue.Columns["DaysOverdue"].DefaultCellStyle.Font = new Font(dgvOverdue.Font, FontStyle.Bold);
+                dgvOverdue.Columns["DaysOverdue"].DefaultCellStyle.ForeColor = Color.Red;
+                dgvOverdue.Columns["PricePerNight"].HeaderText = "Rate/Night";
+                dgvOverdue.Columns["PricePerNight"].DefaultCellStyle.Format = "C2";
+                dgvOverdue.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
+                dgvOverdue.Columns["PricePerNight"].FillWeight = 70;
+                dgvOverdue.Columns["OverdueCharges"].HeaderText = "Total Late Fees";
+                dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.Format = "C2";
+                dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
+                dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.Font = new Font(dgvOverdue.Font, FontStyle.Bold);
+                dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.ForeColor = Color.DarkRed;
+                dgvOverdue.Columns["OverdueCharges"].FillWeight = 80;
 
-                if (dgvOverdue.Columns.Contains("GuestName"))
-                {
-                    dgvOverdue.Columns["GuestName"].HeaderText = "Guest Name";
-                    dgvOverdue.Columns["GuestName"].FillWeight = 100;
-                }
-
-                if (dgvOverdue.Columns.Contains("RoomNumber"))
-                {
-                    dgvOverdue.Columns["RoomNumber"].HeaderText = "Room";
-                    dgvOverdue.Columns["RoomNumber"].FillWeight = 50;
-                }
-
-                if (dgvOverdue.Columns.Contains("RoomTypeName"))
-                {
-                    dgvOverdue.Columns["RoomTypeName"].HeaderText = "Room Type";
-                    dgvOverdue.Columns["RoomTypeName"].FillWeight = 80;
-                }
-
-                if (dgvOverdue.Columns.Contains("CheckInDate"))
-                {
-                    dgvOverdue.Columns["CheckInDate"].HeaderText = "Check-In";
-                    dgvOverdue.Columns["CheckInDate"].DefaultCellStyle.Format = "MMM dd, yyyy";
-                    dgvOverdue.Columns["CheckInDate"].FillWeight = 70;
-                }
-
-                if (dgvOverdue.Columns.Contains("CheckOutDate"))
-                {
-                    dgvOverdue.Columns["CheckOutDate"].HeaderText = "Expected Checkout";
-                    dgvOverdue.Columns["CheckOutDate"].DefaultCellStyle.Format = "MMM dd, yyyy hh:mm tt";
-                    dgvOverdue.Columns["CheckOutDate"].FillWeight = 100;
-                }
-
-                if (dgvOverdue.Columns.Contains("DaysOverdue"))
-                {
-                    dgvOverdue.Columns["DaysOverdue"].HeaderText = "Days Overdue";
-                    dgvOverdue.Columns["DaysOverdue"].FillWeight = 60;
-                    dgvOverdue.Columns["DaysOverdue"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-                    dgvOverdue.Columns["DaysOverdue"].DefaultCellStyle.Font = new Font(dgvOverdue.Font, FontStyle.Bold);
-                    dgvOverdue.Columns["DaysOverdue"].DefaultCellStyle.ForeColor = Color.Red;
-                }
-
-                if (dgvOverdue.Columns.Contains("PricePerNight"))
-                {
-                    dgvOverdue.Columns["PricePerNight"].HeaderText = "Rate/Night";
-                    dgvOverdue.Columns["PricePerNight"].DefaultCellStyle.Format = "C2";
-                    dgvOverdue.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
-                    dgvOverdue.Columns["PricePerNight"].FillWeight = 70;
-                }
-
-                if (dgvOverdue.Columns.Contains("OverdueCharges"))
-                {
-                    dgvOverdue.Columns["OverdueCharges"].HeaderText = "Total Late Fees";
-                    dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.Format = "C2";
-                    dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
-                    dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.Font = new Font(dgvOverdue.Font, FontStyle.Bold);
-                    dgvOverdue.Columns["OverdueCharges"].DefaultCellStyle.ForeColor = Color.DarkRed;
-                    dgvOverdue.Columns["OverdueCharges"].FillWeight = 80;
-                }
                 Functions.AutoSizeColumnToFitEqually(dgvOverdue);
                 Functions.ColorizeRows(dgvOverdue);
             }
