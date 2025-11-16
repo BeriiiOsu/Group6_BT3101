@@ -27,7 +27,12 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append("SELECT * FROM vw_GetOverdueCheckouts ORDER BY r.CheckOutDate ASC");
+                query.Append("SELECT * FROM vw_GetOverdueCheckouts ORDER BY CheckOutDate ASC");
+
+                var insertQuery = new StringBuilder();
+                insertQuery.AppendLine("INSERT INTO Billing VALUES( @ReservationID, @ServiceDate, @Description, @Amount, @BillingStatus ) ");
+                insertQuery.AppendLine("WHERE ReservationID = @ReservationID");
+
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
@@ -257,6 +262,17 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     dbUtil.RollbackTransaction();
                     throw new Exception("Error updating reservation status.", ex);
                 }
+            }
+        }
+
+        public async Task ApplyDailyOverdueCharges()
+        {
+            using(var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                var query = new StringBuilder();
+                query.Append("usp_ApplyDailyOverdueCharges");
+                await dbUtil.ExecuteStoredProcedureNonQuery(query.ToString());
             }
         }
     }
