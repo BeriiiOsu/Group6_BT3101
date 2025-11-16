@@ -1,5 +1,4 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
-using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text;

@@ -27,19 +27,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append("SELECT r.ReservationID, g.FirstName + ' ' + g.LastName AS GuestName, ");
-                query.Append("rm.RoomNumber, rt.RoomTypeName, rt.PricePerNight, ");
-                query.Append("r.CheckInDate, r.CheckOutDate, ");
-                query.Append("DATEDIFF(DAY, r.CheckOutDate, GETDATE()) AS DaysOverdue, ");
-                query.Append("rt.PricePerNight * DATEDIFF(DAY, r.CheckOutDate, GETDATE()) AS OverdueCharges ");
-                query.Append("FROM Reservations r ");
-                query.Append("INNER JOIN Guests g ON r.GuestID = g.GuestID ");
-                query.Append("INNER JOIN Rooms rm ON r.RoomID = rm.RoomID ");
-                query.Append("INNER JOIN RoomTypes rt ON rm.RoomTypeID = rt.RoomTypeID ");
-                query.Append("WHERE r.Status = 'CheckedIn' ");
-                query.Append("AND CAST(r.CheckOutDate AS DATE) < CAST(GETDATE() AS DATE) ");
-                query.Append("ORDER BY r.CheckOutDate ASC");
-
+                query.Append("SELECT * FROM vw_GetOverdueCheckouts ORDER BY r.CheckOutDate ASC");
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
@@ -61,7 +49,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 
                     SqlParameter[] checkParams = new SqlParameter[]
                     {
-                new SqlParameter("@ReservationID", reservationId)
+                        new SqlParameter("@ReservationID", reservationId)
                     };
 
                     var result = await dbUtil.ExecuteScalarAsync(checkQuery.ToString(), checkParams);
@@ -81,9 +69,9 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 
                     SqlParameter[] insertParams = new SqlParameter[]
                     {
-                new SqlParameter("@ReservationID", reservationId),
-                new SqlParameter("@Description", $"Late Checkout Fee - Day {daysOverdue}"),
-                new SqlParameter("@Amount", amount)
+                        new SqlParameter("@ReservationID", reservationId),
+                        new SqlParameter("@Description", $"Late Checkout Fee - Day {daysOverdue}"),
+                        new SqlParameter("@Amount", amount)
                     };
 
                     await dbUtil.ExecuteNonQueryAsync(insertQuery.ToString(), insertParams);
@@ -140,20 +128,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     await Logs.LogErrorAsync($"Stored procedure usp_GetRoomAvailability failed, using direct query: {ex.Message}");
 
                     var query = new StringBuilder();
-                    query.Append("SELECT r.RoomID, r.RoomNumber, rt.RoomTypeName, rt.PricePerNight, rt.MaxOccupancy \n");
-                    query.Append("FROM Rooms r \n");
-                    query.Append("INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID \n");
-                    query.Append("WHERE r.Status = 'Available' \n");
-                    query.Append("AND r.RoomID NOT IN ( \n");
-                    query.Append("     SELECT res.RoomID  \n");
-                    query.Append("     FROM Reservations res \n");
-                    query.Append("     WHERE res.Status IN ('Confirmed', 'Checked-In', 'Pending') \n");
-                    query.Append("     AND res.ReservationID != @ExcludeReservationID \n"); 
-                    query.Append("     AND ( \n");
-                    query.Append("          (res.CheckInDate <= @CheckOutDate AND res.CheckOutDate >= @CheckInDate) \n");
-                    query.Append("     ) \n");
-                    query.Append("   ) \n");
-                    query.Append("ORDER BY r.RoomNumber \n");
+                    query.Append("usp_GetAvailableRooms");
 
                     SqlParameter[] queryParams = new SqlParameter[]
                     {
@@ -162,7 +137,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         new SqlParameter("@ExcludeReservationID", currentReservationId)
                     };
 
-                    var result = await dbUtil.ExecuteQueryAsync(query.ToString(), queryParams);
+                    var result = await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), queryParams);
 
                     await Logs.LogInformationAsync(
                         $"Retrieved {result.Rows.Count} available rooms for {checkIn:yyyy-MM-dd} to {checkOut:yyyy-MM-dd} " +
@@ -243,11 +218,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 {
                     await dbUtil.OpenConnectionAsync();
                     var query = new StringBuilder();
-                    query.Append("SELECT r.RoomID, r.RoomNumber, rt.RoomTypeName, rt.PricePerNight, rt.MaxOccupancy ");
-                    query.Append("FROM Rooms r ");
-                    query.Append("INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID ");
-                    query.Append("WHERE r.Status = 'Available' ");
-                    query.Append("ORDER BY r.RoomNumber ");
+                    query.Append("SELECT * FROM vw_LoadAllAvaibleRooms ORDER BY RoomNumber ");
 
                     return await dbUtil.ExecuteQueryAsync(query.ToString());
                 }
@@ -256,82 +227,6 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await Logs.LogErrorAsync($"Error loading all available rooms, {ex}");
                 throw;
-            }
-        }
-
-        public async Task<int> EditReservationDetails(ReservationModel reservationModel)
-        {
-            using (var dbUtil = new DatabaseUtil())
-            {
-                await dbUtil.OpenConnectionAsync();
-                await dbUtil.BeginTransactionAsync(); 
-
-                try
-                {
-                    // Update Reservation
-                    var queryReservation = new StringBuilder();
-                    queryReservation.Append("UPDATE Reservations ");
-                    queryReservation.Append("SET RoomID = @RoomID, ");
-                    queryReservation.Append("    CheckInDate = @CheckInDate, ");
-                    queryReservation.Append("    CheckOutDate = @CheckOutDate, ");
-                    queryReservation.Append("    Status = @Status ");
-                    queryReservation.Append("WHERE ReservationID = @ReservationID");
-
-                    SqlParameter[] reservationParams = new SqlParameter[]
-                    {
-                new SqlParameter("@RoomID", reservationModel.RoomId),
-                new SqlParameter("@CheckInDate", reservationModel.CheckInDate),
-                new SqlParameter("@CheckOutDate", reservationModel.CheckOutDate),
-                new SqlParameter("@Status", reservationModel.Status),
-                new SqlParameter("@ReservationID", reservationModel.ReservationId)
-                    };
-
-                    int rowsAffected = await dbUtil.ExecuteNonQueryAsync(queryReservation.ToString(), reservationParams);
-
-                    if (rowsAffected == 0)
-                    {
-                        dbUtil.RollbackTransaction();
-                        await Logs.LogWarningAsync($"No reservation found with ID {reservationModel.ReservationId}");
-                        return 0;
-                    }
-
-                    // Update Billing Amount
-                    /*var queryBilling = new StringBuilder();
-                    queryBilling.Append("UPDATE Billing ");
-                    queryBilling.Append("SET Amount = ( ");
-                    queryBilling.Append("    SELECT rt.PricePerNight * DATEDIFF(DAY, @CheckInDate, @CheckOutDate) ");
-                    queryBilling.Append("    FROM Rooms r ");
-                    queryBilling.Append("    INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID ");
-                    queryBilling.Append("    WHERE r.RoomID = @RoomID ");
-                    queryBilling.Append(") ");
-                    queryBilling.Append("WHERE ReservationID = @ReservationID ");
-                    queryBilling.Append("AND Description = 'Room Charges'");
-
-                    SqlParameter[] billingParams = new SqlParameter[]
-                    {
-                new SqlParameter("@CheckInDate", reservationModel.CheckInDate),
-                new SqlParameter("@CheckOutDate", reservationModel.CheckOutDate),
-                new SqlParameter("@RoomID", reservationModel.RoomId),
-                new SqlParameter("@ReservationID", reservationModel.ReservationId)
-                    };
-
-                    await dbUtil.ExecuteNonQueryAsync(queryBilling.ToString(), billingParams);*/
-
-                    dbUtil.CommitTransaction();
-
-                    await Logs.LogUserActivityAsync(
-                        SessionManager.CurrentUser.username,
-                        $"Updated reservation #{reservationModel.ReservationId}"
-                    );
-
-                    return 1;
-                }
-                catch (Exception ex)
-                {
-                    dbUtil.RollbackTransaction();
-                    await Logs.LogErrorAsync($"Error editing reservation details: {ex.Message}");
-                    throw new Exception("Error editing reservation details.", ex);
-                }
             }
         }
 

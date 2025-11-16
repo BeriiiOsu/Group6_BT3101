@@ -16,24 +16,14 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append("SELECT r.ReservationID, r.GuestID, ");
-                query.Append("g.FirstName + ' ' + g.LastName AS GuestName, ");
-                query.Append("rm.RoomID, rm.RoomNumber, ");
-                query.Append("rt.RoomTypeName, rt.PricePerNight, ");
-                query.Append("r.CheckInDate, r.CheckOutDate, ");
-                query.Append("DATEDIFF(DAY, CAST(GETDATE() AS DATE), r.CheckOutDate) AS RemainingNights ");
-                query.Append("FROM Reservations r ");
-                query.Append("INNER JOIN Guests g ON r.GuestID = g.GuestID ");
-                query.Append("INNER JOIN Rooms rm ON r.RoomID = rm.RoomID ");
-                query.Append("INNER JOIN RoomTypes rt ON rm.RoomTypeID = rt.RoomTypeID ");
-                query.Append("WHERE r.ReservationID = @SearchTerm ");
+                query.Append("usp_usp_GetActiveReservationsForTransfer");
 
                 SqlParameter[] parameters = new SqlParameter[]
                 {
                     new SqlParameter("@SearchTerm", currentReservationId)
                 };
 
-                return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
+                return await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), parameters);
             }
         }
 
@@ -43,18 +33,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append("SELECT r.RoomID, r.RoomNumber, rt.RoomTypeName, rt.PricePerNight, rt.MaxOccupancy ");
-                query.Append("FROM Rooms r ");
-                query.Append("INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID ");
-                query.Append("WHERE r.Status = 'Available' ");
-                query.Append("AND r.RoomID != @CurrentRoomID ");
-                query.Append("AND r.RoomID NOT IN ( ");
-                query.Append("    SELECT res.RoomID ");
-                query.Append("    FROM Reservations res ");
-                query.Append("    WHERE res.Status IN ('Confirmed', 'CheckedIn', 'Pending') ");
-                query.Append("    AND (res.CheckInDate < @CheckOutDate AND res.CheckOutDate > @CheckInDate) ");
-                query.Append(") ");
-                query.Append("ORDER BY rt.PricePerNight DESC, r.RoomNumber");
+                query.Append("usp_GetAvailableRoomsForTransfer");
 
                 SqlParameter[] parameters = new SqlParameter[]
                 {
@@ -63,7 +42,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     new SqlParameter("@CurrentRoomID", currentRoomId)
                 };
 
-                return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
+                return await dbUtil.ExecuteStoredProcedureAsync(query.ToString(), parameters);
             }
         }
 

@@ -173,18 +173,6 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             return true;
         }
 
-        public async Task<int> UpdateReservationDetails(ReservationModel reservationModel)
-        {
-            try {
-                if (!isValidated(reservationModel)) return 0;
-                _reservationRepository = new ReservationRepository();
-                return await _reservationRepository.EditReservationDetails(reservationModel); }
-            catch (Exception ex)
-            {
-                await Logs.LogErrorAsync($"Error updating reservation details: {ex.Message}");
-                throw new Exception("Error updating reservation details.", ex);
-            }
-        }
         public async Task UpdateReservationStatus(string status, int selectedReservationId)
         {
             if (selectedReservationId == 0) throw new Exception("Invalid ReservationID");

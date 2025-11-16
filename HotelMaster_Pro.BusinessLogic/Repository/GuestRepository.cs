@@ -70,10 +70,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 await dbUtil.OpenConnectionAsync();
 
                 var query = new StringBuilder();
-                query.Append("SELECT GuestID, FirstName, LastName, DateOfBirth, Gender, ");
-                query.Append("Address, Email, EmergencyContact, Phone ");
-                query.Append("FROM Guests ORDER BY LastName, FirstName");
-
+                query.Append("SELECT * FROM vw_GetAllGuest ORDER BY LastName, FirstName");
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
