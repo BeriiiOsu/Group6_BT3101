@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Text;
 using System.Threading;
@@ -525,7 +526,7 @@ namespace HotelMaster_Pro.Common.Utilities
 
                     // Save the workbook
                     workBook.SaveAs(saveFileDialog.FileName);
-
+                    Process.Start(saveFileDialog.FileName);
                 }
                 cursor = Cursors.Default;
                 MessageBox.Show("Billing report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -758,6 +759,10 @@ namespace HotelMaster_Pro.Common.Utilities
 
                     document.Close();
                     writer.Close();
+
+                    Process.Start(saveFileDialog.FileName);
+                    
+                    
                 }
                 cursor = Cursors.Default;
                 MessageBox.Show("Billing report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);

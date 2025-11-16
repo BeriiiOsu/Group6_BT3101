@@ -1,5 +1,5 @@
 ﻿CREATE PROCEDURE [dbo].[usp_CheckIn]
-    @ReservationID INT
+@ReservationID INT
 AS
 BEGIN
     BEGIN TRANSACTION;
@@ -12,7 +12,7 @@ BEGIN
         -- Update reservation status
         UPDATE Reservations 
         SET Status = 'CheckedIn' 
-        WHERE ReservationID = @ReservationID AND Status = 'Confirmed';
+        WHERE ReservationID = @ReservationID AND (Status = 'Confirmed' OR Status = 'AwaitingCheckIn');
 
         COMMIT TRANSACTION;
     END TRY

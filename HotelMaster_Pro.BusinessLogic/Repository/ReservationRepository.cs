@@ -275,5 +275,26 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 await dbUtil.ExecuteStoredProcedureNonQuery(query.ToString());
             }
         }
+
+        public async Task<(int updatedCount, int cancelledCount)> ProcessCheckInStatusUpdates()
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                var query = new StringBuilder();
+                query.Append("usp_ProcessCheckInStatusUpdates");
+
+                var result = await dbUtil.ExecuteStoredProcedureAsync(query.ToString());
+
+                if (result.Rows.Count > 0)
+                {
+                    int updated = Convert.ToInt32(result.Rows[0]["UpdatedToAwaitingCheckIn"]);
+                    int cancelled = Convert.ToInt32(result.Rows[0]["AutoCancelled"]);
+                    return (updated, cancelled);
+                }
+
+                return (0, 0);
+            }
+        }
     }
 }

@@ -118,4 +118,7 @@
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="dbo\StoredProcedure\usp_ProcessCheckInStatusUpdates.sql" />
+  </ItemGroup>
 </Project>

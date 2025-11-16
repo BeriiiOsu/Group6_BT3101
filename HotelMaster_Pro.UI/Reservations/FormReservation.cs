@@ -31,6 +31,7 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
+                await ProcessCheckInStatusUpdates();
                 DataTable reservationTable;
                 if(string.IsNullOrWhiteSpace(txtSearch.Text)) reservationTable = await reservationController.GetAllReservations();
                 else reservationTable = await reservationController.SearchReservations(txtSearch.Text);
@@ -41,7 +42,7 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 lblTotalReservations.Text = $"{reservationTable.Rows.Count}";
 
-                int pending = 0, checkedIn = 0, confirmed = 0;
+                int pending = 0, checkedIn = 0, confirmed = 0, awaitingCheckIn = 0;
                 foreach (DataRow row in reservationTable.Rows)
                 {
                     switch (row["Status"].ToString())
@@ -49,11 +50,13 @@ namespace HotelMaster_Pro.UI.Reservations
                         case "Pending": pending++; break;
                         case "CheckedIn": checkedIn++; break;
                         case "Confirmed": confirmed++; break;
+                        case "AwaitingCheckIn": awaitingCheckIn++; break;
                     }
                 }
                 lblPending.Text = $"{pending}";
                 lblCheckedIn.Text = $"{checkedIn}";
                 lblConfirmed.Text = $"{confirmed}";
+                lblAwaitingCheckins.Text = $"{awaitingCheckIn}";
             }
             catch (Exception ex)
             {
@@ -106,6 +109,17 @@ namespace HotelMaster_Pro.UI.Reservations
             }
             catch (Exception ex){ await Logs.LogErrorAsync($"Error checking overdue charges: {ex.Message}"); }
         }
+
+        private async Task ProcessCheckInStatusUpdates()
+        {
+            try
+            {
+                ReservationController reservationController = new ReservationController();
+                await reservationController.ProcessCheckInStatusUpdates();
+            }
+            catch (Exception ex) { await Logs.LogErrorAsync($"Error processing check-in status updates: {ex.Message}"); }
+        }
+
         private async void btnNewReservation_Click(object sender, EventArgs e)
         {
             FormAddReservations formReservationDetails = new FormAddReservations();
@@ -190,7 +204,7 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 confirmBookingToolStripMenuItem.Visible = (status == "Pending");
 
-                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Reserved");
+                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Reserved" || status == "AwaitingCheckIn");
 
                 editToolStripMenuItem.Visible = (status == "Pending" || status == "CheckedIn");
 
@@ -209,7 +223,8 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 tmp.Stop();
                 await LoadReservations();
-                await CheckAndApplyOverdueCharges();
+                //await CheckAndApplyOverdueCharges();
+                await ProcessCheckInStatusUpdates();
             }
             finally {  tmp.Start(); }
         }

@@ -15,5 +15,5 @@ FROM
     INNER JOIN dbo.Rooms AS rm ON r.RoomID = rm.RoomID 
     INNER JOIN dbo.RoomTypes AS rt ON rm.RoomTypeID = rt.RoomTypeID
 WHERE 
-    r.Status = 'Confirmed' 
+    r.Status = 'Confirmed' OR r.Status = 'AwaitingCheckIn'
     AND r.CheckInDate >= CAST(GETDATE() AS DATE)

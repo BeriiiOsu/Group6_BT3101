@@ -52,7 +52,7 @@ namespace HotelMaster_Pro.UI
                 ReservationController reservationController = new ReservationController();
                 await reservationController.ApplyDailyOverdueCharges();
 
-
+                await reservationController.ProcessCheckInStatusUpdates();
 
                 await Logs.LogInformationAsync("Daily automation tasks completed successfully.");
             }
