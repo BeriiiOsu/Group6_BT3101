@@ -37,6 +37,7 @@
             this.btnSave = new Krypton.Toolkit.KryptonButton();
             this.kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             this.lblHeader = new Krypton.Toolkit.KryptonLabel();
+            this.lblNoReservation = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
             this.kryptonPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox3)).BeginInit();
@@ -75,6 +76,7 @@
             // 
             // kryptonGroupBox3.Panel
             // 
+            this.kryptonGroupBox3.Panel.Controls.Add(this.lblNoReservation);
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvReservations);
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblAvailableReservationCount);
             this.kryptonGroupBox3.Size = new System.Drawing.Size(1090, 486);
@@ -181,11 +183,25 @@
             this.lblHeader.TabIndex = 0;
             this.lblHeader.Values.Text = "Select a Reservation";
             // 
+            // lblNoReservation
+            // 
+            this.lblNoReservation.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblNoReservation.Location = new System.Drawing.Point(0, 17);
+            this.lblNoReservation.Name = "lblNoReservation";
+            this.lblNoReservation.Size = new System.Drawing.Size(1080, 444);
+            this.lblNoReservation.StateCommon.ShortText.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblNoReservation.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Italic);
+            this.lblNoReservation.StateCommon.ShortText.MultiLineH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.lblNoReservation.StateCommon.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.lblNoReservation.TabIndex = 17;
+            this.lblNoReservation.Values.Text = "No available reservations found for billing.";
+            this.lblNoReservation.Visible = false;
+            // 
             // FormSelectReservationBilling
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1112, 645);
+            this.ClientSize = new System.Drawing.Size(1112, 652);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel3);
@@ -225,5 +241,6 @@
         private Krypton.Toolkit.KryptonButton btnSave;
         private Krypton.Toolkit.KryptonPanel kryptonPanel3;
         private Krypton.Toolkit.KryptonLabel lblHeader;
+        private Krypton.Toolkit.KryptonLabel lblNoReservation;
     }
 }

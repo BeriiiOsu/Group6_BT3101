@@ -87,7 +87,7 @@ namespace HotelMaster_Pro.UI.Reservations
             dgvAvailableRooms.Columns["PricePerNight"].DefaultCellStyle.Format = "₱#,##0.00";
             dgvAvailableRooms.Columns["MaxOccupancy"].HeaderText = "Max Guests";
 
-            Functions.AutoSizeColumnToFit(dgvAvailableRooms);
+            Functions.AutoSizeColumnToFitEqually(dgvAvailableRooms);
         }
 
         private async Task LoadAvailableRooms()

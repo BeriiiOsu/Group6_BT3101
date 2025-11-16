@@ -33,13 +33,15 @@ namespace HotelMaster_Pro.UI.Billing
                 {
                     dgvReservations.DataSource = dataTable;
                     SetupReservationDataGridView();
+                    lblNoReservation.Visible = false;
                     await Logs.LogInformationAsync($"Loaded {dataTable.Rows.Count} available reservations for billing");
                 }
                 else
                 {
                     dgvReservations.DataSource = null;
-                    MessageBox.Show("No available reservations found for billing.",
-                        "No Reservations Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    lblNoReservation.Visible = true;
+                    //MessageBox.Show("No available reservations found for billing.",
+                    //    "No Reservations Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     await Logs.LogWarningAsync("No available reservations found for billing");
                 }
 

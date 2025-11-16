@@ -413,6 +413,7 @@
             this.dgvAvailableRooms.Size = new System.Drawing.Size(750, 404);
             this.dgvAvailableRooms.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvAvailableRooms.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
+            this.dgvAvailableRooms.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgvAvailableRooms.TabIndex = 12;
             this.dgvAvailableRooms.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAvailableRooms_CellClick);
             // 
