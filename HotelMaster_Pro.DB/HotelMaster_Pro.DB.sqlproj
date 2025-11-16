@@ -103,6 +103,16 @@
     <Build Include="dbo\Views\vw_GetAllCheckOuts.sql" />
     <Build Include="dbo\Views\vw_GetAllActiveReservations.sql" />
     <Build Include="dbo\Views\vw_GetAllAvailableReservation.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetReservationDetails.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetBillingItems.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetPaymentHistory.sql" />
+    <Build Include="dbo\Views\vw_GetAllGuest.sql" />
+    <Build Include="dbo\Views\vw_GetOverdueCheckouts.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetAvailableRooms.sql" />
+    <Build Include="dbo\Views\vw_LoadAllAvailableRooms.sql" />
+    <Build Include="dbo\Views\vw_GetAllRoomTypes.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetActiveReservationsForTransfer.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetAvailableRoomsForTransfer.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />

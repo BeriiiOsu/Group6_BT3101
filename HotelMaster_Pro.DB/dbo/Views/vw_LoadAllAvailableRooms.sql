@@ -1,0 +1,11 @@
+﻿CREATE VIEW [dbo].[vw_LoadAllAvailableRooms]
+	AS 
+	SELECT 
+		r.RoomID, 
+		r.RoomNumber, 
+		rt.RoomTypeName, 
+		rt.PricePerNight, 
+		rt.MaxOccupancy 
+	FROM Rooms r 
+	INNER JOIN RoomTypes rt ON r.RoomTypeID = rt.RoomTypeID 
+	WHERE r.Status = 'Available' 
