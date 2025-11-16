@@ -264,7 +264,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             using (var dbUtil = new DatabaseUtil())
             {
                 await dbUtil.OpenConnectionAsync();
-                await dbUtil.BeginTransactionAsync(); // FIX: Start transaction
+                await dbUtil.BeginTransactionAsync(); 
 
                 try
                 {
@@ -274,7 +274,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     queryReservation.Append("SET RoomID = @RoomID, ");
                     queryReservation.Append("    CheckInDate = @CheckInDate, ");
                     queryReservation.Append("    CheckOutDate = @CheckOutDate, ");
-                    queryReservation.Append("    Status = @Status "); // FIX: Added Status
+                    queryReservation.Append("    Status = @Status ");
                     queryReservation.Append("WHERE ReservationID = @ReservationID");
 
                     SqlParameter[] reservationParams = new SqlParameter[]
@@ -282,7 +282,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 new SqlParameter("@RoomID", reservationModel.RoomId),
                 new SqlParameter("@CheckInDate", reservationModel.CheckInDate),
                 new SqlParameter("@CheckOutDate", reservationModel.CheckOutDate),
-                new SqlParameter("@Status", reservationModel.Status), // FIX: Added Status parameter
+                new SqlParameter("@Status", reservationModel.Status),
                 new SqlParameter("@ReservationID", reservationModel.ReservationId)
                     };
 
