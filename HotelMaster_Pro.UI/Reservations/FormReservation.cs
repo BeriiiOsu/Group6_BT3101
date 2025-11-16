@@ -57,7 +57,7 @@ namespace HotelMaster_Pro.UI.Reservations
             }
             catch (Exception ex)
             {
-                await HotelMaster_Pro.Common.Utilities.Logs.LogErrorAsync("Error loading reservations: " + ex.Message);
+                await Logs.LogErrorAsync("Error loading reservations: " + ex.Message);
                 MessageBox.Show($"Error loading reservations: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
