@@ -10,7 +10,9 @@ namespace HotelMaster_Pro.UI.Reservations
 {
     public partial class FormReservation : KryptonForm
     {
-        private int selectedReservationId = 0;
+        private int _selectedReservationId = 0;
+        private int _currentRoom = 0;
+        private DateTime _checkOutDate;
         public FormReservation()
         {
             InitializeComponent();
@@ -130,7 +132,7 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
-                await reservationController.UpdateReservationStatus("Confirmed", selectedReservationId);
+                await reservationController.UpdateReservationStatus("Confirmed", _selectedReservationId);
                 await LoadReservations();
             }
             catch(Exception ex)
@@ -146,7 +148,7 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
-                await reservationController.CancelBooking("Cancelled", selectedReservationId);
+                await reservationController.CancelBooking("Cancelled", _selectedReservationId);
                 await LoadReservations();
             }catch(Exception ex)
             {
@@ -156,16 +158,14 @@ namespace HotelMaster_Pro.UI.Reservations
         }
         private async void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormEditReservations formReservation = new FormEditReservations();
+            FormTransferRoom formReservation = new FormTransferRoom(_selectedReservationId, _currentRoom, _checkOutDate);
             try
             {
-                if (selectedReservationId == 0)
+                if (_selectedReservationId == 0)
                 {
                     MessageBox.Show("No reservation selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                formReservation.selectedReservationId = selectedReservationId;
-                formReservation.selectedReservationRow = dgvReservations.CurrentRow;
                 formReservation.ShowDialog();
                 await LoadReservations();
             }
@@ -186,17 +186,17 @@ namespace HotelMaster_Pro.UI.Reservations
                 grid.Rows[e.RowIndex].Selected = true;
                 grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
-                if (!grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("Pending")) confirmBookingToolStripMenuItem.Visible = false;
-                else confirmBookingToolStripMenuItem.Visible = true;
+                string status = grid.Rows[e.RowIndex].Cells["Status"].Value?.ToString() ?? "";
 
-                if(grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("CheckedIn") || grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("CheckedOut") || grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("Cancelled")) 
-                    cancelBookingToolStripMenuItem.Visible = false;
-                else cancelBookingToolStripMenuItem.Visible = true;
+                confirmBookingToolStripMenuItem.Visible = (status == "Pending");
 
-                if(grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("CheckedOut")) editToolStripMenuItem.Visible = false;
-                else editToolStripMenuItem.Visible = true;
+                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Reserved");
 
-                selectedReservationId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ReservationID"].Value);
+                editToolStripMenuItem.Visible = (status == "Pending" || status == "CheckedIn");
+
+                _selectedReservationId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ReservationID"].Value);
+                _currentRoom = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["RoomID"].Value);
+                _checkOutDate = Convert.ToDateTime(grid.Rows[e.RowIndex].Cells["CheckOutDate"].Value);
                 cmsRightClick.Show(Cursor.Position);
             }
         }
