@@ -376,6 +376,11 @@ namespace HotelMaster_Pro.Common.Utilities
                     worksheet.Range(currentRow, 1, currentRow, 2).Merge();
                     currentRow++;
 
+                    worksheet.Cell(currentRow, 1).Value = "Reservation Number:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = reservationId.ToString();
+                    currentRow++;
+
                     worksheet.Cell(currentRow, 1).Value = "Guest Name:";
                     worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
                     worksheet.Cell(currentRow, 2).Value = lblGuestValue;
@@ -609,6 +614,8 @@ namespace HotelMaster_Pro.Common.Utilities
                     };
                     reservationTable.SetWidths(new float[] { 1f, 2f });
 
+                    AddTableCell(reservationTable, "Reservation Number:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, reservationId.ToString(), normalFont);
                     AddTableCell(reservationTable, "Guest Name:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
                     AddTableCell(reservationTable, lblGuestValue, normalFont);
                     AddTableCell(reservationTable, "Room Number:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
