@@ -168,6 +168,7 @@ namespace HotelMaster_Pro.UI.Reservations
         {
             dgvGuestView.ReadOnly = true;
             dgvGuestView.AllowUserToAddRows = false;
+            dgvGuestView.MultiSelect = false;
             if (dgvGuestView.Columns.Count > 0)
             {
                 dgvGuestView.Columns["GuestID"].Visible = false;
