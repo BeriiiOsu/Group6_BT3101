@@ -65,9 +65,6 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
 
             if (guest.Phone.Length <= 10)
                 throw new PhoneNumberException("Phone number must be atleast 10 digits!");
-
-            if (string.IsNullOrWhiteSpace(guest.EmergencyContact))
-                throw new EmergencyException("Emergency contact is required.");
             return await _guestRepository.SaveGuest(guest);
         }
         private bool IsValidEmail(string email)

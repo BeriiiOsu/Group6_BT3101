@@ -123,7 +123,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     {
                         new SqlParameter("@CheckInDate", checkIn),
                         new SqlParameter("@CheckOutDate", checkOut),
-                        new SqlParameter("@ExcludeReservationID", currentReservationId)
+                        //new SqlParameter("@ExcludeReservationID", currentReservationId)
                     };
 
                     return await dbUtil.ExecuteStoredProcedureAsync("usp_GetRoomAvailability", parameters);

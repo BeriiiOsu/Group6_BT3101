@@ -16,7 +16,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append("usp_usp_GetActiveReservationsForTransfer");
+                query.Append("usp_GetActiveReservationsForTransfer");
 
                 SqlParameter[] parameters = new SqlParameter[]
                 {
