@@ -1,8 +1,7 @@
-﻿using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Spreadsheet;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Text;
 using System.Threading;
@@ -376,6 +375,11 @@ namespace HotelMaster_Pro.Common.Utilities
                     worksheet.Range(currentRow, 1, currentRow, 2).Merge();
                     currentRow++;
 
+                    worksheet.Cell(currentRow, 1).Value = "Reservation Number:";
+                    worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
+                    worksheet.Cell(currentRow, 2).Value = reservationId.ToString();
+                    currentRow++;
+
                     worksheet.Cell(currentRow, 1).Value = "Guest Name:";
                     worksheet.Cell(currentRow, 1).Style.Font.Bold = true;
                     worksheet.Cell(currentRow, 2).Value = lblGuestValue;
@@ -522,7 +526,7 @@ namespace HotelMaster_Pro.Common.Utilities
 
                     // Save the workbook
                     workBook.SaveAs(saveFileDialog.FileName);
-
+                    Process.Start(saveFileDialog.FileName);
                 }
                 cursor = Cursors.Default;
                 MessageBox.Show("Billing report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -609,6 +613,8 @@ namespace HotelMaster_Pro.Common.Utilities
                     };
                     reservationTable.SetWidths(new float[] { 1f, 2f });
 
+                    AddTableCell(reservationTable, "Reservation Number:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
+                    AddTableCell(reservationTable, reservationId.ToString(), normalFont);
                     AddTableCell(reservationTable, "Guest Name:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
                     AddTableCell(reservationTable, lblGuestValue, normalFont);
                     AddTableCell(reservationTable, "Room Number:", subHeaderFont, iTextSharp.text.BaseColor.LIGHT_GRAY);
@@ -753,6 +759,10 @@ namespace HotelMaster_Pro.Common.Utilities
 
                     document.Close();
                     writer.Close();
+
+                    Process.Start(saveFileDialog.FileName);
+                    
+                    
                 }
                 cursor = Cursors.Default;
                 MessageBox.Show("Billing report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -777,6 +787,35 @@ namespace HotelMaster_Pro.Common.Utilities
                 BackgroundColor = backgroundColor
             };
             table.AddCell(cell);
+        }
+        public static void ColorizeRows(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                if (row.Cells["DaysOverdue"].Value != null)
+                {
+                    int daysOverdue = Convert.ToInt32(row.Cells["DaysOverdue"].Value);
+
+                    if (daysOverdue >= 7)
+                    {
+                        // Critical - Dark Red
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 200, 200);
+                        row.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(220, 150, 150);
+                    }
+                    else if (daysOverdue >= 3)
+                    {
+                        // Warning - Orange
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 230, 200);
+                        row.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 200, 150);
+                    }
+                    else
+                    {
+                        // Recent - Light Yellow
+                        row.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 250, 205);
+                        row.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 235, 180);
+                    }
+                }
+            }
         }
     }
 }

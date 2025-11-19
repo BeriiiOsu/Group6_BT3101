@@ -53,6 +53,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             // Setup Check-Out Grid
             dgvCheckOutList.ReadOnly = true;
             dgvCheckOutList.AllowUserToAddRows = false;
+            dgvCheckOutList.MultiSelect = false;
             if (dgvCheckOutList.Columns.Count > 0)
             {
                 if (dgvCheckOutList.Columns.Contains("ReservationID"))
@@ -113,6 +114,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             {
                 dgv.ClearSelection();
                 dgv.Rows[e.RowIndex].Selected = true;
+                dgv.CurrentCell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
                 Functions.CheckOutGridColorSetter(dgvCheckOutList);
 
                 selectedReservationId = Convert.ToInt32(dgv.Rows[e.RowIndex].Cells["ReservationID"].Value);
@@ -182,6 +184,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 string guestName = dgvCheckOutList.CurrentRow.Cells["GuestName"].Value.ToString();
                 FormAddServiceCharge formAddService = new FormAddServiceCharge(selectedReservationId, guestName);
                 if (formAddService.ShowDialog() == DialogResult.OK) MessageBox.Show("Service added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await LoadCheckOuts();
             }
             catch (Exception ex)
             {

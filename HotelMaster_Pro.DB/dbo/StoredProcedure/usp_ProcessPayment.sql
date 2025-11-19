@@ -20,6 +20,19 @@ BEGIN
         IF @TotalPaid >= @TotalAmount
         BEGIN
             UPDATE Billing SET BillingStatus = 'Paid' WHERE BillingID = @BillingID;
+
+			DECLARE @Status VARCHAR(20);
+			DECLARE @ReservationID INT;
+			DECLARE @Description NVARCHAR(MAX);
+
+			SELECT @Description = Description FROM Billing WHERE BillingID = @BillingID;
+			SELECT @ReservationID = ReservationID FROM Billing WHERE BillingID = @BillingID;
+			SELECT @Status = Status FROM Reservations WHERE ReservationID = @ReservationID;
+			IF @Status = 'Pending' AND @Description = 'Room Charges'
+			BEGIN
+				UPDATE Reservations SET Status = 'Confirmed' WHERE ReservationID = @ReservationID;
+			END
+
         END
 
         COMMIT TRANSACTION;

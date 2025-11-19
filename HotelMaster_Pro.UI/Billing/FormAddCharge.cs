@@ -49,6 +49,7 @@ namespace HotelMaster_Pro.UI.Billing
                 {
                     MessageBox.Show("Charge added successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     await Logs.LogInformationAsync($"Charge added: ReservationID={cm.ReservationID}, Amount={cm.Amount}, Description={cm.Description}");
+                    this.DialogResult = DialogResult.OK;
                     this.Close();
                 }
                 else

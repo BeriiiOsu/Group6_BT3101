@@ -63,7 +63,6 @@ namespace HotelMaster_Pro.UI
                 cdOccupiedRooms.BoldedDates = null;
                 List<DateTime> boldDates = new List<DateTime>();
                 dateRoomInfo = new Dictionary<DateTime, List<string>>();
-                cdOccupiedRooms.MinDate = DateTime.Today;
 
                 foreach (DataRow row in reservations.Rows)
                 {

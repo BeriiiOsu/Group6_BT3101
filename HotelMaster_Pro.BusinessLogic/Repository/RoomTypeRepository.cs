@@ -12,9 +12,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
         public async Task<DataTable> GetAllRoomsTypes()
         {
             var query = new StringBuilder();
-            query.Append("SELECT RoomTypeID, RoomTypeName, Description,\n");
-            query.Append("PricePerNight, MaxOccupancy\n");
-            query.Append("FROM RoomTypes ORDER BY RoomTypeName");
+            query.Append("SELECT * FROM vw_GetAllRoomTypes ORDER BY RoomTypeName");
             using (var dbUtil = new DatabaseUtil()) 
             {
                 await dbUtil.OpenConnectionAsync();

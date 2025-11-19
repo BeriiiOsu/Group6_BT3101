@@ -1,5 +1,6 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.UI.Billing;
 using Krypton.Toolkit;
 using System;
 using System.Data;
@@ -10,7 +11,9 @@ namespace HotelMaster_Pro.UI.Reservations
 {
     public partial class FormReservation : KryptonForm
     {
-        private int selectedReservationId = 0;
+        private int _selectedReservationId = 0;
+        private int _currentRoom = 0;
+        private DateTime _checkOutDate;
         public FormReservation()
         {
             InitializeComponent();
@@ -29,6 +32,7 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
+                await ProcessCheckInStatusUpdates();
                 DataTable reservationTable;
                 if(string.IsNullOrWhiteSpace(txtSearch.Text)) reservationTable = await reservationController.GetAllReservations();
                 else reservationTable = await reservationController.SearchReservations(txtSearch.Text);
@@ -39,23 +43,25 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 lblTotalReservations.Text = $"{reservationTable.Rows.Count}";
 
-                int pending = 0, checkedIn = 0, confirmed = 0;
+                int pending = 0, checkedIn = 0, confirmed = 0, awaitingCheckIn = 0;
                 foreach (DataRow row in reservationTable.Rows)
                 {
                     switch (row["Status"].ToString())
                     {
                         case "Pending": pending++; break;
-                        case "Checked-In": checkedIn++; break;
+                        case "CheckedIn": checkedIn++; break;
                         case "Confirmed": confirmed++; break;
+                        case "AwaitingCheckIn": awaitingCheckIn++; break;
                     }
                 }
                 lblPending.Text = $"{pending}";
                 lblCheckedIn.Text = $"{checkedIn}";
                 lblConfirmed.Text = $"{confirmed}";
+                lblAwaitingCheckins.Text = $"{awaitingCheckIn}";
             }
             catch (Exception ex)
             {
-                await HotelMaster_Pro.Common.Utilities.Logs.LogErrorAsync("Error loading reservations: " + ex.Message);
+                await Logs.LogErrorAsync("Error loading reservations: " + ex.Message);
                 MessageBox.Show($"Error loading reservations: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -64,6 +70,7 @@ namespace HotelMaster_Pro.UI.Reservations
         {
             dgvReservations.ReadOnly = true;
             dgvReservations.AllowUserToAddRows = false;
+            dgvReservations.MultiSelect = false;
             if (dgvReservations.Columns.Count > 0)
             {
                 dgvReservations.Columns["ReservationID"].Visible = false;
@@ -94,12 +101,39 @@ namespace HotelMaster_Pro.UI.Reservations
                 Functions.ReservationDataGridViewColorSetter(dgvReservations);
             }
         }
-
-        private async void btnNewReservation_Click(object sender, EventArgs e)
+        private async Task CheckAndApplyOverdueCharges()
         {
-            FormAddReservations formReservationDetails = new FormAddReservations();
-            formReservationDetails.ShowDialog();
-            await LoadReservations();
+            try
+            {
+                ReservationController reservationController = new ReservationController();
+                await reservationController.ProcessOverdueCharges();
+            }
+            catch (Exception ex){ await Logs.LogErrorAsync($"Error checking overdue charges: {ex.Message}"); }
+        }
+
+        private async Task ProcessCheckInStatusUpdates()
+        {
+            try
+            {
+                ReservationController reservationController = new ReservationController();
+                await reservationController.ProcessCheckInStatusUpdates();
+            }
+            catch (Exception ex) { await Logs.LogErrorAsync($"Error processing check-in status updates: {ex.Message}"); }
+        }
+
+        private void btnNewReservation_Click(object sender, EventArgs e)
+        {
+            //FormAddReservations formReservationDetails = new FormAddReservations();
+            //formReservationDetails.ShowDialog();
+            //await LoadReservations();
+            using (FormAddReservations formAddReservation = new FormAddReservations())
+            {
+                if(formAddReservation.ShowDialog() == DialogResult.OK)
+                {
+                    FormMain main = this.ParentForm as FormMain;
+                    main.OpenBillingFormWithReservationId(formAddReservation.NewReservationId);
+                }
+            }
         }
 
         private async void copyToolStripMenuItem_Click(object sender, EventArgs e)
@@ -121,7 +155,7 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
-                await reservationController.UpdateReservationStatus("Confirmed", selectedReservationId);
+                await reservationController.UpdateReservationStatus("Confirmed", _selectedReservationId);
                 await LoadReservations();
             }
             catch(Exception ex)
@@ -137,7 +171,7 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
-                await reservationController.CancelBooking("Cancelled", selectedReservationId);
+                await reservationController.CancelBooking("Cancelled", _selectedReservationId);
                 await LoadReservations();
             }catch(Exception ex)
             {
@@ -147,16 +181,14 @@ namespace HotelMaster_Pro.UI.Reservations
         }
         private async void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormEditReservations formReservation = new FormEditReservations();
+            FormTransferRoom formReservation = new FormTransferRoom(_selectedReservationId, _currentRoom, _checkOutDate);
             try
             {
-                if (selectedReservationId == 0)
+                if (_selectedReservationId == 0)
                 {
                     MessageBox.Show("No reservation selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                formReservation.selectedReservationId = selectedReservationId;
-                formReservation.selectedReservationRow = dgvReservations.CurrentRow;
                 formReservation.ShowDialog();
                 await LoadReservations();
             }
@@ -175,18 +207,19 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 grid.ClearSelection();
                 grid.Rows[e.RowIndex].Selected = true;
+                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
-                if (!grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("Pending")) confirmBookingToolStripMenuItem.Visible = false;
-                else confirmBookingToolStripMenuItem.Visible = true;
+                string status = grid.Rows[e.RowIndex].Cells["Status"].Value?.ToString() ?? "";
 
-                if(grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("CheckedIn") || grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("CheckedOut") || grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("Cancelled")) 
-                    cancelBookingToolStripMenuItem.Visible = false;
-                else cancelBookingToolStripMenuItem.Visible = true;
+                confirmBookingToolStripMenuItem.Visible = (status == "Pending");
 
-                if(grid.Rows[e.RowIndex].Cells["Status"].Value.Equals("CheckedOut")) editToolStripMenuItem.Visible = false;
-                else editToolStripMenuItem.Visible = true;
+                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Reserved" || status == "AwaitingCheckIn");
 
-                selectedReservationId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ReservationID"].Value);
+                editToolStripMenuItem.Visible = (status == "Pending" || status == "CheckedIn");
+
+                _selectedReservationId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ReservationID"].Value);
+                _currentRoom = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["RoomID"].Value);
+                _checkOutDate = Convert.ToDateTime(grid.Rows[e.RowIndex].Cells["CheckOutDate"].Value);
                 cmsRightClick.Show(Cursor.Position);
             }
         }
@@ -199,10 +232,28 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 tmp.Stop();
                 await LoadReservations();
+                //await CheckAndApplyOverdueCharges();
+                await ProcessCheckInStatusUpdates();
             }
             finally {  tmp.Start(); }
         }
 
-        
+        private async void btnViewOverdue_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                FormOverdueCheckouts formOverdue = new FormOverdueCheckouts();
+                formOverdue.ShowDialog();
+
+                await LoadReservations();
+
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Viewed overdue checkouts report");
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error opening overdue checkouts form: {ex.Message}");
+                MessageBox.Show($"Error opening overdue checkouts: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }

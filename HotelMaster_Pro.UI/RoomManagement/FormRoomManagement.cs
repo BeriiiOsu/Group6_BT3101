@@ -47,6 +47,7 @@ namespace HotelMaster_Pro.UI
             // Setup Rooms Grid
             dgvRoomDetails.ReadOnly = true;
             dgvRoomDetails.AllowUserToAddRows = false;
+            dgvRoomDetails.MultiSelect = false;
             if (dgvRoomDetails.Columns.Count > 0)
             {
                 dgvRoomDetails.Columns["RoomID"].Visible = false;
@@ -69,7 +70,8 @@ namespace HotelMaster_Pro.UI
             // Setup Room Types Grid
             dgvRoomTypeList.ReadOnly = true;
             dgvRoomTypeList.AllowUserToAddRows = false;
-            if(dgvRoomTypeList.Columns.Count > 0)
+            dgvRoomTypeList.MultiSelect = false;
+            if (dgvRoomTypeList.Columns.Count > 0)
             {
                 dgvRoomTypeList.Columns["RoomTypeID"].Visible = false;
                 dgvRoomTypeList.Columns["RoomTypeName"].HeaderText = "Type Name";
@@ -325,7 +327,8 @@ namespace HotelMaster_Pro.UI
             {
                 grid.ClearSelection();
                 grid.Rows[e.RowIndex].Selected = true;
-                
+                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
+
                 selectedRoomId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["RoomID"].Value);
                 contextMenuStrip1.Show(Cursor.Position);
             }
@@ -339,7 +342,8 @@ namespace HotelMaster_Pro.UI
             {
                 grid.ClearSelection();
                 grid.Rows[e.RowIndex].Selected = true;
-                
+                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
+
                 selectedRoomTypeId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["RoomTypeID"].Value);
                 contextMenuStrip2.Show(Cursor.Position);
             }

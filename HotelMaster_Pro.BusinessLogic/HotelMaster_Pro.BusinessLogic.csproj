@@ -66,6 +66,7 @@
     <Compile Include="Controller\RoomController.cs" />
     <Compile Include="Controller\RoomTypeController.cs" />
     <Compile Include="Controller\ServiceController.cs" />
+    <Compile Include="Controller\TransferRoomController.cs" />
     <Compile Include="Controller\UserController.cs" />
     <Compile Include="Exceptions\CheckInForm\InvalidReservationIdException.cs" />
     <Compile Include="Exceptions\CheckOutForm\InvalidBalanceException.cs" />
@@ -117,6 +118,7 @@
     <Compile Include="Repository\RoomRepository.cs" />
     <Compile Include="Repository\RoomTypeRepository.cs" />
     <Compile Include="Repository\ServiceRepository.cs" />
+    <Compile Include="Repository\TransferRoomRepository.cs" />
     <Compile Include="Repository\UserRepository.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

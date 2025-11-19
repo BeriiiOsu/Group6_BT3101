@@ -22,7 +22,7 @@ BEGIN
 	WHERE 
 		-- room is occupied on the selected date
 		@SelectedDate >= CAST(res.CheckInDate AS DATE)
-		AND @SelectedDate < CAST(res.CheckOutDate AS DATE)
+		AND @SelectedDate <= CAST(res.CheckOutDate AS DATE)
 		AND res.Status IN ('Confirmed', 'CheckedIn', 'Pending')
 	ORDER BY 
 		r.RoomNumber;

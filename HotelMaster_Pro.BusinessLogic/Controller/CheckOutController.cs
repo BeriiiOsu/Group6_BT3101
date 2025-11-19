@@ -17,16 +17,17 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         {
             if (balance > 0)
             {
-                DialogResult result = MessageBox.Show(
-                    $"Guest has an outstanding balance of ₱{balance:N2}.\n\n" +
-                    "Do you want to proceed with check-out?\n" +
-                    "YES - Proceed with unpaid balance\n" +
-                    "NO - Cancel and process payment first",
-                    "Outstanding Balance",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                //DialogResult result = MessageBox.Show(
+                //    $"Guest has an outstanding balance of ₱{balance:N2}.\n\n" +
+                //    "Do you want to proceed with check-out?\n" +
+                //    "YES - Proceed with unpaid balance\n" +
+                //    "NO - Cancel and process payment first",
+                //    "Outstanding Balance",
+                //    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
-                if (result == DialogResult.No) throw new InvalidBalanceException("Please process payment before check-out.");
-                return true;
+                //if (result == DialogResult.No) 
+                throw new InvalidBalanceException("Please process payment before check-out.");
+                //return true;
             }
             return false;
         }

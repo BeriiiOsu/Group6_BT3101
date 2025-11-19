@@ -69,6 +69,7 @@ namespace HotelMaster_Pro.UI
         {
             dgvGuestList.ReadOnly = true;
             dgvGuestList.AllowUserToAddRows = false;
+            dgvGuestList.MultiSelect = false;
             if (dgvGuestList.Columns.Count > 0)
             {
                 dgvGuestList.Columns["GuestID"].Visible = false;
@@ -92,6 +93,7 @@ namespace HotelMaster_Pro.UI
             {
                 grid.ClearSelection();
                 grid.Rows[e.RowIndex].Selected = true;
+                grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
                 selectedGuestId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["GuestID"].Value);
                 cmsRightClick.Show(Cursor.Position);

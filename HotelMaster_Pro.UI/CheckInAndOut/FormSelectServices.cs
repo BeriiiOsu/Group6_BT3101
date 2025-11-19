@@ -45,6 +45,8 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
         {
             dgvServiceList.ReadOnly = true;
             dgvServiceList.AllowUserToAddRows = false;
+            dgvServiceList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvServiceList.MultiSelect = false;
             dgvServiceList.Columns["ServiceID"].Visible = false;
             dgvServiceList.Columns["ServiceName"].HeaderText = "Service Name";
             dgvServiceList.Columns["Description"].HeaderText = "Description";

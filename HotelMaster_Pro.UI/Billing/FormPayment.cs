@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using HotelMaster_Pro.BusinessLogic.Controller;
+﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
+using System;
+using System.Drawing;
+using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI.Billing
 {
@@ -64,7 +58,7 @@ namespace HotelMaster_Pro.UI.Billing
 
         private void LoadComponents()
         {
-            lblPayingFor.Text = $"Paying for: {description}";
+            txtDescription.Text = $"{description}";
             lblAmountDue.Text = $"Amount Due: ₱{amount:N2}";
             numPaymentReceived.Value = amount;
             //numPaymentReceived.Select(0, numPaymentReceived.Value.ToString().Length);
