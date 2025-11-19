@@ -127,10 +127,10 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             else return await _reservationRepository.LoadAllAvailableRooms();
         }
 
-        public async Task SaveReservationDetails(ReservationModel reservationModel, string guestName)
+        public async Task<int> SaveReservationDetails(ReservationModel reservationModel, string guestName)
         {
             _reservationRepository = new ReservationRepository();
-            try { await _reservationRepository.SaveReservationDetails(reservationModel, guestName); }
+            try { return await _reservationRepository.SaveReservationDetails(reservationModel, guestName); }
             catch (Exception ex)
             {
                 await Logs.LogErrorAsync("Error saving reservation details: " + ex.Message);

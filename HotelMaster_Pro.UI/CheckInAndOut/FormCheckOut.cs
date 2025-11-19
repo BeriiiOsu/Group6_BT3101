@@ -134,7 +134,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
                 var roomNumber = dgvCheckOutList.CurrentRow.Cells["RoomNumber"].Value.ToString();
                 decimal balance = Convert.ToDecimal(dgvCheckOutList.CurrentRow.Cells["Balance"].Value);
 
-                if (checkOutController.CheckBalance(balance))
+                if (!checkOutController.CheckBalance(balance))
                 {
                     if (! await checkOutController.ProcessCheckOut(selectedReservationId, guestName, roomNumber)) return;
                     await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Checked out reservation #{selectedReservationId} - Guest: {guestName}, Room: {roomNumber}");

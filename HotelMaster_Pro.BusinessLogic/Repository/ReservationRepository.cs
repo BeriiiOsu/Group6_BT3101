@@ -153,7 +153,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             }
         }
 
-        public async Task SaveReservationDetails(ReservationModel reservationModel, string guestName)
+        public async Task<int> SaveReservationDetails(ReservationModel reservationModel, string guestName)
         {
             using (var dbUtil = new DatabaseUtil())
             {
@@ -162,7 +162,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 try
                 {
                     var query = new StringBuilder();
-                    if (reservationModel.ReservationId != 0) return;
+                    //if (reservationModel.ReservationId != 0) return;
                     SqlParameter[] parameters = new SqlParameter[]
                     {
                         new SqlParameter("@GuestID", reservationModel.GuestId),
@@ -179,6 +179,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     int newReservationId = Convert.ToInt32(parameters[5].Value);
                     await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Created reservation #{newReservationId} for {guestName}");
                     MessageBox.Show($"Reservation #{newReservationId} created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return newReservationId;
                 }
                 catch (Exception)
                 {

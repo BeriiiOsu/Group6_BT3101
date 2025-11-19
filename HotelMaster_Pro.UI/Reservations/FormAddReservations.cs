@@ -16,7 +16,7 @@ namespace HotelMaster_Pro.UI.Reservations
         public DataGridViewRow selectedReservationRow { get; set; }
         private DataTable roomsTable;
         private int selectedGuestId = 0;
-
+        public int NewReservationId { get; set; }
         public FormAddReservations()
         {
             InitializeComponent();
@@ -198,10 +198,10 @@ namespace HotelMaster_Pro.UI.Reservations
                         CheckOutDate = dtpCheckOut.Value,
                         CreatedBy = SessionManager.CurrentUser.userId
                     };
-                await reservationController.SaveReservationDetails(rm, lblGuestName.Text);
-
-                this.Close();
-            }catch(Exception ex)
+                NewReservationId = await reservationController.SaveReservationDetails(rm, lblGuestName.Text);
+                this.DialogResult = DialogResult.OK;
+            }
+            catch(Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 await Logs.LogErrorAsync($"Error adding reservation: {ex.Message}");
