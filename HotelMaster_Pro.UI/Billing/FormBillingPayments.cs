@@ -19,6 +19,7 @@ namespace HotelMaster_Pro.UI.Billing
         public FormBillingPayments()
         {
             InitializeComponent();
+            btnCharge.Visible = false;
             btnExportExcel.Visible = false;
             btnExportPDF.Visible = false;
         }
@@ -266,6 +267,7 @@ namespace HotelMaster_Pro.UI.Billing
             {
                 reservationId = (int)cbReservation.SelectedValue;
                 await UpdateBilingInfo(reservationId);
+                btnCharge.Visible = true;
                 btnExportExcel.Visible = true;
                 btnExportPDF.Visible = true;
             }

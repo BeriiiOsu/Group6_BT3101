@@ -1,5 +1,6 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.UI.Billing;
 using Krypton.Toolkit;
 using System;
 using System.Data;
@@ -120,11 +121,19 @@ namespace HotelMaster_Pro.UI.Reservations
             catch (Exception ex) { await Logs.LogErrorAsync($"Error processing check-in status updates: {ex.Message}"); }
         }
 
-        private async void btnNewReservation_Click(object sender, EventArgs e)
+        private void btnNewReservation_Click(object sender, EventArgs e)
         {
-            FormAddReservations formReservationDetails = new FormAddReservations();
-            formReservationDetails.ShowDialog();
-            await LoadReservations();
+            //FormAddReservations formReservationDetails = new FormAddReservations();
+            //formReservationDetails.ShowDialog();
+            //await LoadReservations();
+            using (FormAddReservations formAddReservation = new FormAddReservations())
+            {
+                if(formAddReservation.ShowDialog() == DialogResult.OK)
+                {
+                    FormMain main = this.ParentForm as FormMain;
+                    main.OpenBillingFormWithReservationId(formAddReservation.NewReservationId);
+                }
+            }
         }
 
         private async void copyToolStripMenuItem_Click(object sender, EventArgs e)

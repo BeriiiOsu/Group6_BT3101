@@ -5,4 +5,4 @@
        FROM Reservations r
        INNER JOIN Guests g ON r.GuestID = g.GuestID
        INNER JOIN Rooms rm ON r.RoomID = rm.RoomID
-       WHERE r.Status IN('Pending', 'CheckedIn', 'CheckedOut', 'Confirmed')
+       WHERE r.Status IN('Pending', 'AwaitingCheckIn', 'CheckedIn', 'CheckedOut', 'Confirmed')
