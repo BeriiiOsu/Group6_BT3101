@@ -39,6 +39,7 @@
             this.dgvPaymentHistory = new Krypton.Toolkit.KryptonDataGridView();
             this.kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             this.kryptonGroupBox3 = new Krypton.Toolkit.KryptonGroupBox();
+            this.btnExportPDF = new Krypton.Toolkit.KryptonButton();
             this.btnCharge = new Krypton.Toolkit.KryptonButton();
             this.lblStatusValue = new System.Windows.Forms.Label();
             this.lblCheckOutValue = new System.Windows.Forms.Label();
@@ -64,8 +65,6 @@
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.cmsBillingItems = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.processPaymentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.btnExportPDF = new Krypton.Toolkit.KryptonButton();
-            this.btnExportExcel = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
@@ -104,7 +103,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1315, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1319, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 13;
             // 
@@ -126,7 +125,7 @@
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 48);
             this.kryptonPanel2.Name = "kryptonPanel2";
             this.kryptonPanel2.Padding = new System.Windows.Forms.Padding(10);
-            this.kryptonPanel2.Size = new System.Drawing.Size(1315, 581);
+            this.kryptonPanel2.Size = new System.Drawing.Size(1319, 569);
             this.kryptonPanel2.TabIndex = 45;
             // 
             // kryptonPanel4
@@ -137,7 +136,7 @@
             this.kryptonPanel4.Location = new System.Drawing.Point(619, 10);
             this.kryptonPanel4.Name = "kryptonPanel4";
             this.kryptonPanel4.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.kryptonPanel4.Size = new System.Drawing.Size(686, 561);
+            this.kryptonPanel4.Size = new System.Drawing.Size(690, 549);
             this.kryptonPanel4.TabIndex = 1;
             // 
             // kryptonGroupBox2
@@ -148,7 +147,7 @@
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvBillingItems);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(681, 270);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(685, 258);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -171,7 +170,7 @@
             this.dgvBillingItems.Name = "dgvBillingItems";
             this.dgvBillingItems.ReadOnly = true;
             this.dgvBillingItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvBillingItems.Size = new System.Drawing.Size(671, 240);
+            this.dgvBillingItems.Size = new System.Drawing.Size(675, 228);
             this.dgvBillingItems.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvBillingItems.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvBillingItems.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -181,12 +180,12 @@
             // kryptonGroupBox4
             // 
             this.kryptonGroupBox4.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonGroupBox4.Location = new System.Drawing.Point(5, 270);
+            this.kryptonGroupBox4.Location = new System.Drawing.Point(5, 258);
             // 
             // kryptonGroupBox4.Panel
             // 
             this.kryptonGroupBox4.Panel.Controls.Add(this.dgvPaymentHistory);
-            this.kryptonGroupBox4.Size = new System.Drawing.Size(681, 291);
+            this.kryptonGroupBox4.Size = new System.Drawing.Size(685, 291);
             this.kryptonGroupBox4.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox4.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox4.StateCommon.Border.Rounding = 12F;
@@ -209,7 +208,7 @@
             this.dgvPaymentHistory.Name = "dgvPaymentHistory";
             this.dgvPaymentHistory.ReadOnly = true;
             this.dgvPaymentHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPaymentHistory.Size = new System.Drawing.Size(671, 261);
+            this.dgvPaymentHistory.Size = new System.Drawing.Size(675, 261);
             this.dgvPaymentHistory.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvPaymentHistory.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvPaymentHistory.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -223,7 +222,7 @@
             this.kryptonPanel3.Location = new System.Drawing.Point(10, 10);
             this.kryptonPanel3.Name = "kryptonPanel3";
             this.kryptonPanel3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.kryptonPanel3.Size = new System.Drawing.Size(609, 561);
+            this.kryptonPanel3.Size = new System.Drawing.Size(609, 549);
             this.kryptonPanel3.TabIndex = 0;
             // 
             // kryptonGroupBox3
@@ -233,7 +232,6 @@
             // 
             // kryptonGroupBox3.Panel
             // 
-            this.kryptonGroupBox3.Panel.Controls.Add(this.btnExportExcel);
             this.kryptonGroupBox3.Panel.Controls.Add(this.btnExportPDF);
             this.kryptonGroupBox3.Panel.Controls.Add(this.btnCharge);
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblStatusValue);
@@ -249,7 +247,7 @@
             this.kryptonGroupBox3.Panel.Controls.Add(this.lblReservationLabel);
             this.kryptonGroupBox3.Panel.Controls.Add(this.btnSelectReservation);
             this.kryptonGroupBox3.Panel.Controls.Add(this.cbReservation);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(604, 361);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(604, 349);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -260,10 +258,33 @@
             this.kryptonGroupBox3.TabIndex = 48;
             this.kryptonGroupBox3.Values.Heading = "Reservation Selection";
             // 
+            // btnExportPDF
+            // 
+            this.btnExportPDF.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExportPDF.Location = new System.Drawing.Point(384, 283);
+            this.btnExportPDF.Name = "btnExportPDF";
+            this.btnExportPDF.OverrideDefault.Back.Color1 = System.Drawing.Color.LightGreen;
+            this.btnExportPDF.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnExportPDF.OverrideDefault.Border.Rounding = 12F;
+            this.btnExportPDF.Size = new System.Drawing.Size(92, 33);
+            this.btnExportPDF.StateCommon.Back.Color1 = System.Drawing.Color.Salmon;
+            this.btnExportPDF.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnExportPDF.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnExportPDF.StateCommon.Border.Rounding = 12F;
+            this.btnExportPDF.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnExportPDF.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExportPDF.StateCommon.Content.ShortText.MultiLineH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.btnExportPDF.StateCommon.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.btnExportPDF.StateCommon.Content.ShortText.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.btnExportPDF.TabIndex = 59;
+            this.btnExportPDF.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnExportPDF.Values.Text = "Export as PDF";
+            this.btnExportPDF.Click += new System.EventHandler(this.btnExportPDF_Click);
+            // 
             // btnCharge
             // 
             this.btnCharge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCharge.Location = new System.Drawing.Point(482, 295);
+            this.btnCharge.Location = new System.Drawing.Point(482, 283);
             this.btnCharge.Name = "btnCharge";
             this.btnCharge.OverrideDefault.Back.Color1 = System.Drawing.Color.LightGreen;
             this.btnCharge.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
@@ -290,9 +311,9 @@
             this.lblStatusValue.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatusValue.Location = new System.Drawing.Point(131, 285);
             this.lblStatusValue.Name = "lblStatusValue";
-            this.lblStatusValue.Size = new System.Drawing.Size(32, 18);
+            this.lblStatusValue.Size = new System.Drawing.Size(13, 18);
             this.lblStatusValue.TabIndex = 57;
-            this.lblStatusValue.Text = "N/A";
+            this.lblStatusValue.Text = "-";
             // 
             // lblCheckOutValue
             // 
@@ -301,9 +322,9 @@
             this.lblCheckOutValue.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCheckOutValue.Location = new System.Drawing.Point(131, 245);
             this.lblCheckOutValue.Name = "lblCheckOutValue";
-            this.lblCheckOutValue.Size = new System.Drawing.Size(32, 18);
+            this.lblCheckOutValue.Size = new System.Drawing.Size(13, 18);
             this.lblCheckOutValue.TabIndex = 56;
-            this.lblCheckOutValue.Text = "N/A";
+            this.lblCheckOutValue.Text = "-";
             // 
             // lblCheckInValue
             // 
@@ -312,9 +333,9 @@
             this.lblCheckInValue.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCheckInValue.Location = new System.Drawing.Point(131, 205);
             this.lblCheckInValue.Name = "lblCheckInValue";
-            this.lblCheckInValue.Size = new System.Drawing.Size(32, 18);
+            this.lblCheckInValue.Size = new System.Drawing.Size(13, 18);
             this.lblCheckInValue.TabIndex = 55;
-            this.lblCheckInValue.Text = "N/A";
+            this.lblCheckInValue.Text = "-";
             // 
             // lblRoomValue
             // 
@@ -323,9 +344,9 @@
             this.lblRoomValue.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRoomValue.Location = new System.Drawing.Point(131, 165);
             this.lblRoomValue.Name = "lblRoomValue";
-            this.lblRoomValue.Size = new System.Drawing.Size(32, 18);
+            this.lblRoomValue.Size = new System.Drawing.Size(13, 18);
             this.lblRoomValue.TabIndex = 54;
-            this.lblRoomValue.Text = "N/A";
+            this.lblRoomValue.Text = "-";
             // 
             // lblGuestValue
             // 
@@ -334,9 +355,9 @@
             this.lblGuestValue.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblGuestValue.Location = new System.Drawing.Point(131, 125);
             this.lblGuestValue.Name = "lblGuestValue";
-            this.lblGuestValue.Size = new System.Drawing.Size(32, 18);
+            this.lblGuestValue.Size = new System.Drawing.Size(13, 18);
             this.lblGuestValue.TabIndex = 53;
-            this.lblGuestValue.Text = "N/A";
+            this.lblGuestValue.Text = "-";
             // 
             // lblStatusLabel
             // 
@@ -447,7 +468,7 @@
             // kryptonGroupBox1
             // 
             this.kryptonGroupBox1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonGroupBox1.Location = new System.Drawing.Point(0, 361);
+            this.kryptonGroupBox1.Location = new System.Drawing.Point(0, 349);
             // 
             // kryptonGroupBox1.Panel
             // 
@@ -563,57 +584,11 @@
             this.processPaymentToolStripMenuItem.Text = "Process Payment";
             this.processPaymentToolStripMenuItem.Click += new System.EventHandler(this.processPaymentToolStripMenuItem_Click);
             // 
-            // btnExportPDF
-            // 
-            this.btnExportPDF.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExportPDF.Location = new System.Drawing.Point(260, 295);
-            this.btnExportPDF.Name = "btnExportPDF";
-            this.btnExportPDF.OverrideDefault.Back.Color1 = System.Drawing.Color.LightGreen;
-            this.btnExportPDF.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
-            this.btnExportPDF.OverrideDefault.Border.Rounding = 12F;
-            this.btnExportPDF.Size = new System.Drawing.Size(92, 33);
-            this.btnExportPDF.StateCommon.Back.Color1 = System.Drawing.Color.Salmon;
-            this.btnExportPDF.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnExportPDF.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnExportPDF.StateCommon.Border.Rounding = 12F;
-            this.btnExportPDF.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnExportPDF.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExportPDF.StateCommon.Content.ShortText.MultiLineH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.btnExportPDF.StateCommon.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.btnExportPDF.StateCommon.Content.ShortText.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.btnExportPDF.TabIndex = 59;
-            this.btnExportPDF.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnExportPDF.Values.Text = "Export as PDF";
-            this.btnExportPDF.Click += new System.EventHandler(this.btnExportPDF_Click);
-            // 
-            // btnExportExcel
-            // 
-            this.btnExportExcel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExportExcel.Location = new System.Drawing.Point(358, 295);
-            this.btnExportExcel.Name = "btnExportExcel";
-            this.btnExportExcel.OverrideDefault.Back.Color1 = System.Drawing.Color.LightGreen;
-            this.btnExportExcel.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
-            this.btnExportExcel.OverrideDefault.Border.Rounding = 12F;
-            this.btnExportExcel.Size = new System.Drawing.Size(92, 33);
-            this.btnExportExcel.StateCommon.Back.Color1 = System.Drawing.Color.DarkSeaGreen;
-            this.btnExportExcel.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnExportExcel.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnExportExcel.StateCommon.Border.Rounding = 12F;
-            this.btnExportExcel.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnExportExcel.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExportExcel.StateCommon.Content.ShortText.MultiLineH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.btnExportExcel.StateCommon.Content.ShortText.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.btnExportExcel.StateCommon.Content.ShortText.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.btnExportExcel.TabIndex = 60;
-            this.btnExportExcel.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnExportExcel.Values.Text = "Export as XLSX";
-            this.btnExportExcel.Click += new System.EventHandler(this.btnExportExcel_Click);
-            // 
             // FormBillingPayments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1315, 629);
+            this.ClientSize = new System.Drawing.Size(1319, 617);
             this.CloseBox = false;
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
@@ -699,6 +674,5 @@
         private Krypton.Toolkit.KryptonButton btnCharge;
         private Krypton.Toolkit.KryptonPanel kryptonPanel5;
         private Krypton.Toolkit.KryptonButton btnExportPDF;
-        private Krypton.Toolkit.KryptonButton btnExportExcel;
     }
 }

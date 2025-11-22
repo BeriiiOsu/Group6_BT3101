@@ -1,6 +1,6 @@
 ﻿CREATE PROCEDURE [dbo].[usp_GetRoomAvailability]
-    @CheckInDate DATE,
-    @CheckOutDate DATE
+    @CheckInDate DATETIME,
+    @CheckOutDate DATETIME
 AS
 BEGIN
     SELECT 

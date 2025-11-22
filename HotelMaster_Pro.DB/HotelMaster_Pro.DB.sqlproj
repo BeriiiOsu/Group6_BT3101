@@ -62,6 +62,7 @@
     <Folder Include="dbo\StoredProcedure" />
     <Folder Include="dbo\Indexes" />
     <Folder Include="dbo\Views" />
+    <Folder Include="bin\" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Users.sql" />
@@ -120,5 +121,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="dbo\StoredProcedure\usp_ProcessCheckInStatusUpdates.sql" />
+    <None Include="bin\HotelMaster_Pro.DB.publish.xml" />
   </ItemGroup>
 </Project>

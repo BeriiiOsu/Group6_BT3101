@@ -32,7 +32,7 @@ namespace HotelMaster_Pro.UI
             cbFilterColumn.Items.Clear();
             cbFilterColumn.Items.Add("Gender");
             cbFilterColumn.Items.Add("Phone");
-            cbFilterColumn.Items.Add("YearOfBirth");
+            cbFilterColumn.Items.Add("Email");
 
             cbFilterValue.Enabled = false;
             btnClear.Enabled = false;

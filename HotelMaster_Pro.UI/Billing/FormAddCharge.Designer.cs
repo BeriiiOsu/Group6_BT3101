@@ -111,11 +111,11 @@
             // 
             this.kryptonLabel2.Location = new System.Drawing.Point(25, 238);
             this.kryptonLabel2.Name = "kryptonLabel2";
-            this.kryptonLabel2.Size = new System.Drawing.Size(45, 16);
+            this.kryptonLabel2.Size = new System.Drawing.Size(95, 16);
             this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
             this.kryptonLabel2.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel2.TabIndex = 47;
-            this.kryptonLabel2.Values.Text = "Date: *";
+            this.kryptonLabel2.Values.Text = "Date Reported: *";
             // 
             // dtpServiceDate
             // 
@@ -124,7 +124,7 @@
             this.dtpServiceDate.CalendarTodayDate = new System.DateTime(((long)(0)));
             this.dtpServiceDate.CustomFormat = "MMMM dd, yyyy hh:mm tt";
             this.dtpServiceDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpServiceDate.Location = new System.Drawing.Point(116, 238);
+            this.dtpServiceDate.Location = new System.Drawing.Point(131, 238);
             this.dtpServiceDate.MinDate = new System.DateTime(1900, 1, 1, 0, 0, 0, 0);
             this.dtpServiceDate.Name = "dtpServiceDate";
             this.dtpServiceDate.Size = new System.Drawing.Size(299, 32);
@@ -154,7 +154,7 @@
             0,
             0,
             0});
-            this.numAmount.Location = new System.Drawing.Point(116, 186);
+            this.numAmount.Location = new System.Drawing.Point(131, 186);
             this.numAmount.Maximum = new decimal(new int[] {
             1000000,
             0,
@@ -166,7 +166,7 @@
             0,
             0});
             this.numAmount.Name = "numAmount";
-            this.numAmount.Size = new System.Drawing.Size(299, 24);
+            this.numAmount.Size = new System.Drawing.Size(294, 24);
             this.numAmount.StateCommon.Content.Font = new System.Drawing.Font("Arial Narrow", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numAmount.TabIndex = 44;
             this.numAmount.ThousandsSeparator = true;
@@ -182,10 +182,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtDescription.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDescription.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.txtDescription.Location = new System.Drawing.Point(116, 24);
+            this.txtDescription.Location = new System.Drawing.Point(131, 24);
             this.txtDescription.Multiline = true;
             this.txtDescription.Name = "txtDescription";
-            this.txtDescription.Size = new System.Drawing.Size(368, 136);
+            this.txtDescription.Size = new System.Drawing.Size(353, 136);
             this.txtDescription.StateActive.Border.Color1 = System.Drawing.Color.Black;
             this.txtDescription.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
             this.txtDescription.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));

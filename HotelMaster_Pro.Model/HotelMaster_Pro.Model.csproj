@@ -51,6 +51,7 @@
   <ItemGroup>
     <Compile Include="AddServiceModel.cs" />
     <Compile Include="BillingModel.cs" />
+    <Compile Include="BillingPaymentItem.cs" />
     <Compile Include="ChargeModel.cs" />
     <Compile Include="GuestModel.cs" />
     <Compile Include="PaymentModel.cs" />
