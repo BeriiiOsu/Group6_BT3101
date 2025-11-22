@@ -27,7 +27,8 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         {
             ServiceRepository _serviceRepository = new ServiceRepository();
             if (newService == null) throw new ServiceNullException();
-            if (string.IsNullOrWhiteSpace(newService.ServiceName)) throw new ServiceNameEmptyException();
+            if (string.IsNullOrWhiteSpace(newService.ServiceName)) throw new ServiceEmptyException();
+            if (string.IsNullOrWhiteSpace(newService.ServiceCategory)) throw new ServiceEmptyException();
             if (newService.Price <= 0) throw new ServicePriceInvalidException();
             return true;
 
