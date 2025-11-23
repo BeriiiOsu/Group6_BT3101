@@ -179,7 +179,7 @@ namespace HotelMaster_Pro.UI.Reservations
                 MessageBox.Show($"Error cancelling booking: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private async void editToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void transferRoomToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormTransferRoom formReservation = new FormTransferRoom(_selectedReservationId, _currentRoom, _checkOutDate);
             try
@@ -211,7 +211,7 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 string status = grid.Rows[e.RowIndex].Cells["Status"].Value?.ToString() ?? "";
 
-                confirmBookingToolStripMenuItem.Visible = (status == "Pending");
+                //confirmBookingToolStripMenuItem.Visible = (status == "Pending");
 
                 cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Reserved" || status == "AwaitingCheckIn");
 

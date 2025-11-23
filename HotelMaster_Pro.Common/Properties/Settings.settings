@@ -8,5 +8,11 @@
     <Setting Name="GLOBAL_IV" Type="System.String" Scope="User">
       <Value Profile="(Default)">HotelMasterPro96</Value>
     </Setting>
+    <Setting Name="SYSTEM_EMAIL" Type="System.String" Scope="User">
+      <Value Profile="(Default)">TFaNhbg07FxbDRdzFyVi12pJ97iqL/EuFE+Lt+Xpt0I=</Value>
+    </Setting>
+    <Setting Name="SYSTEM_PASSWORD" Type="System.String" Scope="User">
+      <Value Profile="(Default)">6rARQ6Y2MnNkT+gMVNHgUvJ4IfCEw6oi/QnSkmn5cBQ=</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

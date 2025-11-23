@@ -29,9 +29,9 @@ namespace HotelMaster_Pro.UI.Billing
         public FormBillingPayments(int reservationId) : this() { this.reservationId = reservationId; }
         private async void FormBillingPayments_Load(object sender, EventArgs e)
         {
+            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Opened Billing and Payment Management");
             if (reservationId > 0) LoadReservationBilling(reservationId);
             else await LoadActiveReservations();
-            await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, "Opened Billing and Payment Management");
         }
 
         private async Task LoadActiveReservations()

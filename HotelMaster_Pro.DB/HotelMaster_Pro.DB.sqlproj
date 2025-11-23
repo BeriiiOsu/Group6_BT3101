@@ -114,6 +114,8 @@
     <Build Include="dbo\StoredProcedure\usp_GetActiveReservationsForTransfer.sql" />
     <Build Include="dbo\StoredProcedure\usp_GetAvailableRoomsForTransfer.sql" />
     <Build Include="dbo\StoredProcedure\usp_ApplyDailyOverdueCharges.sql" />
+    <Build Include="dbo\StoredProcedure\usp_GetDetailsForEmail.sql" />
+    <Build Include="dbo\StoredProcedure\usp_ProcessMultiplePayments.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />

@@ -249,7 +249,5 @@ namespace HotelMaster_Pro.UI.Reservations
                 await Logs.LogErrorAsync($"Error adding reservation: {ex.Message}");
             }
         }
-
-        
     }
 }

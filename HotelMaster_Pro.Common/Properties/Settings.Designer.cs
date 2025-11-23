@@ -43,5 +43,29 @@ namespace HotelMaster_Pro.Common.Properties {
                 this["GLOBAL_IV"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("TFaNhbg07FxbDRdzFyVi12pJ97iqL/EuFE+Lt+Xpt0I=")]
+        public string SYSTEM_EMAIL {
+            get {
+                return ((string)(this["SYSTEM_EMAIL"]));
+            }
+            set {
+                this["SYSTEM_EMAIL"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("6rARQ6Y2MnNkT+gMVNHgUvJ4IfCEw6oi/QnSkmn5cBQ=")]
+        public string SYSTEM_PASSWORD {
+            get {
+                return ((string)(this["SYSTEM_PASSWORD"]));
+            }
+            set {
+                this["SYSTEM_PASSWORD"] = value;
+            }
+        }
     }
 }
