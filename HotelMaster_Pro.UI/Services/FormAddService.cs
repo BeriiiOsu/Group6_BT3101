@@ -38,7 +38,7 @@ namespace HotelMaster_Pro.UI.Services
             try
             {
                 selectedServiceId = Convert.ToInt32(serviceDataRow.Cells["ServiceID"].Value);
-                txtServiceName.Text = serviceDataRow.Cells["ServiceName"].Value?.ToString() ?? "";
+                txtServiceCategory.Text = serviceDataRow.Cells["ServiceName"].Value?.ToString() ?? "";
                 txtDescription.Text = serviceDataRow.Cells["Description"].Value?.ToString() ?? "";
                 numPrice.Value = Convert.ToDecimal(serviceDataRow.Cells["Price"].Value);
             }
@@ -51,7 +51,7 @@ namespace HotelMaster_Pro.UI.Services
 
         private void ClearForms()
         {
-            txtServiceName.Text = string.Empty;
+            txtServiceCategory.Text = string.Empty;
             txtDescription.Text = string.Empty;
             numPrice.Value = 0;
         }
@@ -64,7 +64,8 @@ namespace HotelMaster_Pro.UI.Services
             ServiceModel newService = new ServiceModel
             {
                 ServiceID = selectedServiceId,
-                ServiceName = txtServiceName.Text.Trim(),
+                ServiceName = txtServiceCategory.Text.Trim(),
+                ServiceCategory = txtServiceCategory.Text.Trim(),
                 Description = txtDescription.Text.Trim(),
                 Price = numPrice.Value
             };
@@ -89,10 +90,10 @@ namespace HotelMaster_Pro.UI.Services
                     }
                 }
             }
-            catch (ServiceNameEmptyException ex)
+            catch (ServiceEmptyException ex)
             {
                 await Logs.LogErrorAsync("Service Validation Error: Service name is required.");
-                txtServiceName.Focus();
+                txtServiceCategory.Focus();
                 Functions.Shake(this);
             }
             catch (ServicePriceInvalidException ex)

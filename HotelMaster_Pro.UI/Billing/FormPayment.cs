@@ -1,7 +1,9 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -12,12 +14,22 @@ namespace HotelMaster_Pro.UI.Billing
         private int billingId;
         private decimal amount;
         private string description;
+        private List<BillingPaymentItem> _batchItems;
+        private bool _isBatchMode = false;
 
         public FormPayment(int billingId, decimal amount, string description)
         {
             this.billingId = billingId;
             this.amount = amount;
             this.description = description;
+            InitializeComponent();
+        }
+        public FormPayment(List<BillingPaymentItem> items, decimal totalAmount, string description)
+        {
+            this._batchItems = items;
+            this.amount = totalAmount;
+            this.description = description;
+            this._isBatchMode = true;
             InitializeComponent();
         }
 
@@ -27,6 +39,13 @@ namespace HotelMaster_Pro.UI.Billing
             try
             {
                 if (!paymentController.ValidatePayment(amount, numAmountToPay.Value, numPaymentReceived.Value)) return;
+                if (_isBatchMode && numAmountToPay.Value != amount)
+                {
+                    MessageBox.Show("Partial payments are not allowed for batch transactions. Please pay the full amount or select bills individually.",
+                        "Restriction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    numAmountToPay.Value = amount;
+                    return;
+                }
                 decimal change = numPaymentReceived.Value - numAmountToPay.Value;
                 if (change > 0)
                 {
@@ -41,10 +60,23 @@ namespace HotelMaster_Pro.UI.Billing
                     if (result == DialogResult.No) return;
                 }
 
-                bool isComplete = await paymentController.ProcessPayment(billingId, numAmountToPay.Value, cmbPaymentMethod.Text);
+                bool isComplete = false;
+                if (_isBatchMode)
+                {
+                    isComplete = await paymentController.ProcessMultiplePayment(_batchItems, cmbPaymentMethod.Text);
+
+                    if (isComplete)
+                        await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed batch payment for {_batchItems.Count} items. Total: ₱{numAmountToPay.Value:N2}");
+                }
+                else
+                {
+                    isComplete = await paymentController.ProcessPayment(billingId, numAmountToPay.Value, cmbPaymentMethod.Text);
+
+                    if (isComplete)
+                        await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed payment for Billing ID {billingId}, Amount: ₱{numAmountToPay.Value:N2}");
+                }
                 if (isComplete)
                 {
-                    await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed payment for Billing ID {billingId}, Amount: ₱{numAmountToPay.Value:N2}, Method: {cmbPaymentMethod.Text}");
                     this.DialogResult = DialogResult.OK;
                     this.Close();
                 }
@@ -65,7 +97,11 @@ namespace HotelMaster_Pro.UI.Billing
 
             numAmountToPay.Maximum = amount * 2;
             numAmountToPay.Value = amount;
-
+            if (_isBatchMode)
+            {
+                numAmountToPay.Enabled = false;
+                txtDescription.Text += $" ({_batchItems.Count} items)";
+            }
             CalculateChange();
         }
 
