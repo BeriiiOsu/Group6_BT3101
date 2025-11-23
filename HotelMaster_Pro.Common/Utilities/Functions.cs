@@ -1,10 +1,20 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Spreadsheet;
+using iTextSharp.text;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using MimeKit;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.Common.Utilities
@@ -540,6 +550,54 @@ namespace HotelMaster_Pro.Common.Utilities
             }
 
         }
+        private static string SetPathReservations(string guestName, int reservationId)
+        {
+            try
+            {
+                string folderName = ConfigurationManager.AppSettings["ReservationRecords"];
+
+                if (string.IsNullOrEmpty(folderName))
+                    folderName = "Reservation_RecordsPDF";
+                string projectPath = AppDomain.CurrentDomain.BaseDirectory;
+
+                string saveDirectory = Path.Combine(projectPath, folderName);
+
+                if (!Directory.Exists(saveDirectory))  Directory.CreateDirectory(saveDirectory);
+                
+                string cleanGuestName = string.Join("_", guestName.Split(Path.GetInvalidFileNameChars()));
+                string fileName = $"Reservation_RecordsPDF_{reservationId}_{cleanGuestName}_{DateTime.Now:yyyyMMdd}.pdf";
+                return Path.Combine(saveDirectory, fileName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error saving PDF: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                throw ex;
+            }
+        }
+        private static string SetPathBilling(string guestName, int reservationId)
+        {
+            try
+            {
+                string folderName = ConfigurationManager.AppSettings["BiilingRecords"];
+
+                if (string.IsNullOrEmpty(folderName))
+                    folderName = "Billing_RecordsPDF";
+                string projectPath = AppDomain.CurrentDomain.BaseDirectory;
+
+                string saveDirectory = Path.Combine(projectPath, folderName);
+
+                if (!Directory.Exists(saveDirectory)) Directory.CreateDirectory(saveDirectory);
+
+                string cleanGuestName = string.Join("_", guestName.Split(Path.GetInvalidFileNameChars()));
+                string fileName = $"Billing_RecordsPDF_{reservationId}_{cleanGuestName}_{DateTime.Now:yyyyMMdd}.pdf";
+                return Path.Combine(saveDirectory, fileName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error saving PDF: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                throw ex;
+            }
+        }
         public static async void ExportReservationToPdf(
     int reservationId,
     string guestName,
@@ -554,18 +612,12 @@ namespace HotelMaster_Pro.Common.Utilities
         {
             try
             {
-                SaveFileDialog saveFileDialog = new SaveFileDialog
-                {
-                    Filter = "PDF Files (*.pdf)|*.pdf",
-                    FileName = $"Reservation_Voucher_{reservationId}_{guestName}_{DateTime.Now:yyyyMMdd}.pdf",
-                    Title = "Export Reservation Voucher"
-                };
-
-                if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+                string filePath = SetPathReservations(guestName, reservationId);
+                if (string.IsNullOrEmpty(filePath)) return;
 
                 Cursor.Current = Cursors.WaitCursor;
 
-                using (var stream = new System.IO.FileStream(saveFileDialog.FileName, System.IO.FileMode.Create))
+                using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     iTextSharp.text.Document document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 30, 30, 40, 40);
                     iTextSharp.text.pdf.PdfWriter writer = iTextSharp.text.pdf.PdfWriter.GetInstance(document, stream);
@@ -573,7 +625,7 @@ namespace HotelMaster_Pro.Common.Utilities
                     document.Open();
 
                     //FONTS
-                    string fontPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+                    string fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
                     iTextSharp.text.pdf.BaseFont baseFont = iTextSharp.text.pdf.BaseFont.CreateFont(fontPath, iTextSharp.text.pdf.BaseFont.IDENTITY_H, iTextSharp.text.pdf.BaseFont.EMBEDDED);
 
                     var titleFont = new iTextSharp.text.Font(baseFont, 22, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.DARK_GRAY);
@@ -667,7 +719,7 @@ namespace HotelMaster_Pro.Common.Utilities
                     document.Close();
                     writer.Close();
 
-                    Process.Start(saveFileDialog.FileName);
+                    Process.Start(filePath);
                 }
 
                 Cursor.Current = Cursors.Default;
@@ -697,16 +749,11 @@ namespace HotelMaster_Pro.Common.Utilities
         {
             try
             {
-                SaveFileDialog saveFileDialog = new SaveFileDialog
-                {
-                    Filter = "PDF Files (*.pdf)|*.pdf",
-                    FileName = $"BillingReport_Reservation_{reservationId}_{DateTime.Now:MMMM dd yyyy hh mm tt}.pdf",
-                    Title = "Export Billing Report to PDF"
-                };
-                if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+                string filePath = SetPathBilling(lblGuestValue, reservationId);
+                if (string.IsNullOrEmpty(filePath)) return;
                 cursor = Cursors.WaitCursor;
                 //iTextSharp library
-                using (var stream = new System.IO.FileStream(saveFileDialog.FileName, System.IO.FileMode.Create))
+                using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     iTextSharp.text.Document document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 25, 25, 30, 30);
                     iTextSharp.text.pdf.PdfWriter writer = iTextSharp.text.pdf.PdfWriter.GetInstance(document, stream);
@@ -714,7 +761,7 @@ namespace HotelMaster_Pro.Common.Utilities
                     document.Open();
 
                     // fonts
-                    string fontPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+                    string fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
                     iTextSharp.text.pdf.BaseFont baseFont = iTextSharp.text.pdf.BaseFont.CreateFont(fontPath, iTextSharp.text.pdf.BaseFont.IDENTITY_H, iTextSharp.text.pdf.BaseFont.EMBEDDED);
 
                     var titleFont = new iTextSharp.text.Font(baseFont, 18, iTextSharp.text.Font.BOLD);
@@ -860,16 +907,31 @@ namespace HotelMaster_Pro.Common.Utilities
 
                     var summaryTable = new iTextSharp.text.pdf.PdfPTable(2)
                     {
-                        WidthPercentage = 60,
-                        HorizontalAlignment = iTextSharp.text.Element.ALIGN_LEFT,
-                        SpacingAfter = 10f
+                        WidthPercentage = 100,
+                        //HorizontalAlignment = iTextSharp.text.Element.ALIGN_CENTER,
+                        SpacingAfter = 15f
                     };
                     summaryTable.SetWidths(new float[] { 1f, 1f });
 
                     AddTableCell(summaryTable, "Total Charges:", subHeaderFont);
-                    AddTableCell(summaryTable, lblTotalChargesValue, normalFont);
+                    //AddTableCell(summaryTable, lblTotalChargesValue, normalFont);
+                    var lblTotalChargesValueCell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(lblTotalChargesValue, normalFont))
+                    {
+                        Padding = 5,
+                    };
+                    lblTotalChargesValueCell.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    summaryTable.AddCell(lblTotalChargesValueCell);
+
+
                     AddTableCell(summaryTable, "Total Paid:", subHeaderFont);
-                    AddTableCell(summaryTable, lblTotalPaidValue, normalFont);
+                    //AddTableCell(summaryTable, lblTotalPaidValue, normalFont);
+                    var lblTotalPaidValueCell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(lblTotalPaidValue, normalFont))
+                    {
+                        Padding = 5,
+                    };
+                    lblTotalPaidValueCell.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    summaryTable.AddCell(lblTotalPaidValueCell);
+
 
                     //balance with color
                     decimal balance = decimal.Parse(lblTotalBalanceValue.Replace("₱", "").Replace(",", ""));
@@ -882,7 +944,13 @@ namespace HotelMaster_Pro.Common.Utilities
                         balanceFont.Color = iTextSharp.text.BaseColor.GREEN;
 
                     AddTableCell(summaryTable, "Balance:", subHeaderFont);
-                    AddTableCell(summaryTable, lblTotalBalanceValue, balanceFont);
+                    //AddTableCell(summaryTable, lblTotalBalanceValue, balanceFont);
+                    var lblTotalBalanceValueCell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(lblTotalBalanceValue, balanceFont))
+                    {
+                        Padding = 5,
+                    };
+                    lblTotalBalanceValueCell.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    summaryTable.AddCell(lblTotalBalanceValueCell);
 
                     document.Add(summaryTable);
 
@@ -900,7 +968,7 @@ namespace HotelMaster_Pro.Common.Utilities
                     document.Close();
                     writer.Close();
 
-                    Process.Start(saveFileDialog.FileName);
+                    Process.Start(filePath);
                     
                     
                 }
@@ -926,6 +994,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 Padding = 5,
                 BackgroundColor = backgroundColor
             };
+
             table.AddCell(cell);
         }
         public static void ColorizeRows(DataGridView dgv)
@@ -956,6 +1025,195 @@ namespace HotelMaster_Pro.Common.Utilities
                     }
                 }
             }
+        }
+
+        public static async Task SendPaymentConfirmationEmail(
+            string emailAddress,
+            int reservationId, 
+            string guestName, 
+            DateTime checkInDate,
+            DateTime checkOutDate,
+            string roomTypeName,
+            decimal totalAmount,
+            Cursor cursor
+            )
+        {
+            cursor = Cursors.WaitCursor;
+            if (! await CheckInternetConnection()) return; 
+
+            try
+            {
+                var emailBody = GetTemplate();
+
+                emailBody = emailBody.Replace("[Reservation_ID]", $"{reservationId}");
+                emailBody = emailBody.Replace("[Guest_Name]", $"{guestName}");
+
+                emailBody = emailBody.Replace("[Check_in_Date]", $"{checkInDate}");
+                emailBody = emailBody.Replace("[Check_out_Date]", $"{$"{checkOutDate}"}");
+                emailBody = emailBody.Replace("[Room_Type_Name]", $"{roomTypeName}");
+                //emailBody = emailBody.Replace("[Number_of_Guests]", "2");
+                string totalAmountFormatted = totalAmount.ToString("N2");
+                emailBody = emailBody.Replace("[Total_Amount]", $"₱ {totalAmountFormatted}");
+
+                var message = new MimeMessage();
+                message.From.Add(new MailboxAddress("HotelMaster Pro", EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL)));
+                message.To.Add(new MailboxAddress("", emailAddress));
+                message.Subject = "Reservation Confirmation";
+
+                var builder = new BodyBuilder();
+                builder.HtmlBody = emailBody.ToString();
+
+                message.Body = builder.ToMessageBody();
+
+                //SEND
+                using (var client = new SmtpClient())
+                {
+                    await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
+                    await client.AuthenticateAsync(EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL),EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_PASSWORD));
+                    await client.SendAsync(message);
+                    await client.DisconnectAsync(true);
+                }
+
+                MessageBox.Show("Email Sent Successfully!");
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}");
+            }
+            finally
+            {
+                cursor = Cursors.Default;
+            }
+        }
+        public static async Task<bool> CheckInternetConnection()
+        {
+            try
+            {
+                using (var ping = new Ping())
+                {
+                    var reply = ping.Send("8.8.8.8", 2000);
+
+                    return reply != null && reply.Status == IPStatus.Success;
+                }
+            }
+            catch (PingException)
+            {
+                MessageBox.Show("No internet connection detected. Email will not send.");
+                await Logs.LogErrorAsync("No internet connection detected. Email will not send.");
+                return false;
+            }
+        }
+        private static StringBuilder GetTemplate()
+        {
+            var builder = new StringBuilder();
+            return builder.Append(@"
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset=""UTF-8"">
+    <title>Reservation Confirmation</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f4f4f4; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; /* Centers inline elements inside body */
+        }
+        .brand-header { 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: #ffffff; 
+            text-decoration: none; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <table width=""600"" align=""center"" cellpadding=""0"" cellspacing=""0"" 
+           style=""margin: 20px auto; background-color: #ffffff;
+                  border: 1px solid #dddddd; border-radius: 8px; overflow: hidden; text-align:center;"">
+
+        <tr>
+            <td style=""padding: 30px 20px; background-color: #0B5394;"" align=""center"">
+                <span class=""brand-header"">HotelMaster_Pro</span>
+            </td>
+        </tr>
+
+        <tr>
+            <td align=""center"" style=""padding: 20px; background-color: #6FA8DC; color: #ffffff;"">
+                <h1 style=""margin: 0; font-size: 24px; font-weight: normal;"">Reservation Confirmed</h1>
+                <p style=""margin: 5px 0 0 0; font-size: 14px; color: #ecf0f1;"">Ref: <strong>[Reservation_ID]</strong></p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style=""padding: 30px;"" align=""center"">
+
+                <p style=""font-size: 16px; color: #333333; margin-bottom: 20px; text-align:center;"">
+                    Dear <strong>[Guest_Name]</strong>,
+                </p>
+
+                <p style=""font-size: 15px; color: #555555; line-height: 1.6; text-align:center; max-width: 500px; margin:auto;"">
+                    Thank you for choosing us! We are thrilled to confirm your booking. 
+                    Your room has been reserved and our team is preparing for your arrival.
+                </p>
+
+                <!-- Keep details table left-aligned internally for readability -->
+                <table width=""100%"" cellpadding=""0"" cellspacing=""0"" 
+                       style=""background-color: #f9f9f9; border: 1px solid #eeeeee;
+                              border-radius: 4px; margin-top: 20px; text-align:left;"">
+
+                    <tr>
+                        <td style=""padding: 15px; border-bottom: 1px solid #eeeeee;"">
+                            <strong>Check-In:</strong><br>
+                            <span style=""color: #2c3e50;"">[Check_in_Date]</span>
+                        </td>
+                        <td style=""padding: 15px; border-bottom: 1px solid #eeeeee;"">
+                            <strong>Check-Out:</strong><br>
+                            <span style=""color: #2c3e50;"">[Check_out_Date]</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style=""padding: 15px; border-bottom: 1px solid #eeeeee;"">
+                            <strong>Room Type:</strong><br>
+                            <span style=""color: #2c3e50;"">[Room_Type_Name]</span>
+                        </td>
+                        <td style=""padding: 15px; border-bottom: 1px solid #eeeeee;"">
+                            <strong>Guests:</strong><br>
+                            <span style=""color: #2c3e50;"">[Number_of_Guests]</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan=""2"" style=""padding: 15px; background-color: #ecf0f1; border-radius: 0 0 4px 4px;"">
+                            <strong style=""color: #2c3e50;"">Total:</strong>
+                            <span style=""color: #e74c3c; font-size: 16px;"">[Total_Amount]</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style=""margin-top: 25px; font-size: 14px; color: #777777;"">
+                    *Please present a valid government ID upon check-in.
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td align=""center"" style=""padding: 20px; background-color: #eeeeee; color: #777777; font-size: 12px;"">
+                <p style=""margin: 0;"">&copy; 2025 HotelMaster_Pro Management System</p>
+                <p style=""margin: 5px 0;"">Balayan Batangas, Philippines | hotelmasterpro.main@gmail.com | +(63)9123456789</p>
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>
+");
         }
     }
 }

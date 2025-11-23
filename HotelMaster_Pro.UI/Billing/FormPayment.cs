@@ -35,6 +35,11 @@ namespace HotelMaster_Pro.UI.Billing
 
         private async void btnProcess_Click(object sender, EventArgs e)
         {
+            this.Cursor = Cursors.WaitCursor;
+            btnProcess.Enabled = false;
+            btnCancel.Enabled = false;
+            btnProcess.Visible = false;
+            btnCancel.Visible = false;
             PaymentController paymentController = new PaymentController();
             try
             {
@@ -63,14 +68,14 @@ namespace HotelMaster_Pro.UI.Billing
                 bool isComplete = false;
                 if (_isBatchMode)
                 {
-                    isComplete = await paymentController.ProcessMultiplePayment(_batchItems, cmbPaymentMethod.Text);
+                    isComplete = await paymentController.ProcessMultiplePayment(_batchItems, cmbPaymentMethod.Text, this.Cursor);
 
                     if (isComplete)
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed batch payment for {_batchItems.Count} items. Total: ₱{numAmountToPay.Value:N2}");
                 }
                 else
                 {
-                    isComplete = await paymentController.ProcessPayment(billingId, numAmountToPay.Value, cmbPaymentMethod.Text);
+                    isComplete = await paymentController.ProcessPayment(billingId, numAmountToPay.Value, cmbPaymentMethod.Text, this.Cursor);
 
                     if (isComplete)
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed payment for Billing ID {billingId}, Amount: ₱{numAmountToPay.Value:N2}");
@@ -85,6 +90,14 @@ namespace HotelMaster_Pro.UI.Billing
             {
                 MessageBox.Show($"An error occurred while processing the payment: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 await Logs.LogErrorAsync($"Error processing payment for Billing ID {billingId}: {ex}");
+            }
+            finally
+            {
+                btnProcess.Enabled = true;
+                btnCancel.Enabled = true;
+                btnProcess.Visible = true;
+                btnCancel.Visible = true;
+                this.Cursor = Cursors.Default;
             }
         }
 

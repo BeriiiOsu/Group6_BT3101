@@ -54,11 +54,11 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         dbUtil.CommitTransaction();
                         return result;
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         dbUtil.RollbackTransaction();
                         await Logs.LogErrorAsync("Error occurred while saving guest information.");
-                        throw;
+                        throw new Exception(ex.Message);
                     }
                 }
             }
