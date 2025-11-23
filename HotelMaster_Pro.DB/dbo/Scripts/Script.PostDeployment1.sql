@@ -72,15 +72,15 @@ VALUES
 
 
 
-INSERT INTO RoomTypes (RoomTypeName, Description, PricePerNight, MaxOccupancy) VALUES
-('Single', 'Single bed room with basic amenities', 4350.00, 1),
-('Studio', 'Compact room with kitchenette and workspace', 5510.00, 1),
-('Twin', 'Two single beds, perfect for friends', 6380.00, 2),
-('Double', 'Double bed room with city view', 6960.00, 2),
-('Deluxe', 'Premium room with ocean view and balcony', 10440.00, 3),
-('Family', 'Large room with multiple beds for families', 11600.00, 5),
-('Suite', 'Luxury suite with living area and kitchenette', 14500.00, 4),
-('Honeymoon Suite', 'Romantic suite with king bed and spa bath', 16240.00, 2);
+INSERT INTO RoomTypes (RoomTypeName, Description, PricePerNight, MaxOccupancy, NumberOfBeds) VALUES
+('Single', 'Single bed room with basic amenities', 4350.00, 1, 1),
+('Studio', 'Compact room with kitchenette and workspace', 5510.00, 1, 1),
+('Twin', 'Two single beds, perfect for friends', 6380.00, 2, 2),
+('Double', 'Double bed room with city view', 6960.00, 2, 1),
+('Deluxe', 'Premium room with ocean view and balcony', 10440.00, 3, 2),
+('Family', 'Large room with multiple beds for families', 11600.00, 5, 3),
+('Suite', 'Luxury suite with living area and kitchenette', 14500.00, 4, 2),
+('Honeymoon Suite', 'Romantic suite with king bed and spa bath', 16240.00, 2, 1);
 
 
 INSERT INTO Rooms (RoomNumber, RoomTypeID, Status) VALUES

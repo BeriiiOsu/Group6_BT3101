@@ -1,4 +1,5 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -30,7 +31,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
-        public async Task<int> SaveRoomTypeDetails(int selectedRoomTypeId, string txtTypeName, string txtDescription, decimal numPricePerNight, int numMaxOccupancy)
+        public async Task<int> SaveRoomTypeDetails(RoomTypeModel roomTypeModel)
         {
             using (var dbUtil = new DatabaseUtil())
             {
@@ -41,38 +42,39 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 
                     SqlParameter[] parameters = new SqlParameter[]
                     {
-                        new SqlParameter("@RoomTypeName", txtTypeName),
-                        new SqlParameter("@Description", txtDescription),
-                        new SqlParameter("@PricePerNight", numPricePerNight),
-                        new SqlParameter("@MaxOccupancy", numMaxOccupancy)
+                        new SqlParameter("@RoomTypeName", roomTypeModel.RoomTypeName),
+                        new SqlParameter("@Description", roomTypeModel.Description),
+                        new SqlParameter("@PricePerNight", roomTypeModel.PricePerNight),
+                        new SqlParameter("@MaxOccupancy", roomTypeModel.MaxOccupancy),
+                        new SqlParameter("@NumberOfBeds", roomTypeModel.NumberOfBeds)
                     };
                     var query = new StringBuilder();
-                    if (selectedRoomTypeId == 0) // New type
+                    if (roomTypeModel.RoomTypeID == 0) // New type
                     {
-                        query.Append("INSERT INTO RoomTypes (RoomTypeName, Description, PricePerNight, MaxOccupancy)\n");
-                        query.Append("VALUES (@RoomTypeName, @Description, @PricePerNight, @MaxOccupancy)");
+                        query.Append("INSERT INTO RoomTypes (RoomTypeName, Description, PricePerNight, MaxOccupancy, NumberOfBeds)\n");
+                        query.Append("VALUES (@RoomTypeName, @Description, @PricePerNight, @MaxOccupancy, @NumberOfBeds)");
 
                         await dbUtil.ExecuteNonQueryAsync(query.ToString(), parameters);
                         dbUtil.CommitTransaction();
 
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username,
-                                $"Added new room type: {txtTypeName}");
+                                $"Added new room type: {roomTypeModel.RoomTypeName}");
                         return 1;
                     }
                     else // Update existing
                     {
                         query.Append("UPDATE RoomTypes SET RoomTypeName = @RoomTypeName,\n");
                         query.Append("Description = @Description, PricePerNight = @PricePerNight,\n");
-                        query.Append("MaxOccupancy = @MaxOccupancy\n");
+                        query.Append("MaxOccupancy = @MaxOccupancy, NumberOfBeds = @NumberOfBeds\n");
                         query.Append("WHERE RoomTypeID = @RoomTypeID\n");
 
                         Array.Resize(ref parameters, parameters.Length + 1);
-                        parameters[parameters.Length - 1] = new SqlParameter("@RoomTypeID", selectedRoomTypeId);
+                        parameters[parameters.Length - 1] = new SqlParameter("@RoomTypeID", roomTypeModel.RoomTypeID);
 
                         await dbUtil.ExecuteNonQueryAsync(query.ToString(), parameters);
                         dbUtil.CommitTransaction();
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username,
-                                $"Updated room type: {txtTypeName}");
+                                $"Updated room type: {roomTypeModel.RoomTypeName}");
                         return 2;
                     }
                 }

@@ -93,6 +93,7 @@
     <Compile Include="Exceptions\ReservationForm\InvalidStatusSelectionException.cs" />
     <Compile Include="Exceptions\RoomForm\InvalidRoomNumberException.cs" />
     <Compile Include="Exceptions\RoomForm\InvalidRoomIdException.cs" />
+    <Compile Include="Exceptions\RoomTypeForm\InvalidBedCountException.cs" />
     <Compile Include="Exceptions\RoomTypeForm\InvalidOccupancyValueException.cs" />
     <Compile Include="Exceptions\RoomTypeForm\InvalidPriceValueException.cs" />
     <Compile Include="Exceptions\RoomTypeForm\InvalidRoomTypeException.cs" />

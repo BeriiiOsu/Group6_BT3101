@@ -1,6 +1,7 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.BusinessLogic.Exceptions.RoomTypeForm;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
 using System;
 using System.Threading.Tasks;
@@ -32,10 +33,20 @@ namespace HotelMaster_Pro.UI.RoomManagement
             RoomTypeController roomTypeController = new RoomTypeController();
             try
             {
-                if (!roomTypeController.ValidatedRoomType(txtTypeName.Text, numPricePerNight.Value, (int)numMaxOccupancy.Value))
+                if (!roomTypeController.ValidatedRoomType(txtTypeName.Text, numPricePerNight.Value, (int)numMaxOccupancy.Value, (int)numNumBeds.Value))
                     return;
 
-                int result = await roomTypeController.SaveRoomTypeDetails(selectedRoomTypeId, txtTypeName.Text.Trim(), txtDescription?.Text.Trim(), numPricePerNight.Value, (int)numMaxOccupancy.Value);
+                RoomTypeModel roomTypeModel = new RoomTypeModel
+                {
+                    RoomTypeID = selectedRoomTypeId,
+                    RoomTypeName = txtTypeName.Text.Trim(),
+                    Description = txtDescription?.Text.Trim(),
+                    PricePerNight = numPricePerNight.Value,
+                    MaxOccupancy = (int)numMaxOccupancy.Value,
+                    NumberOfBeds = (int)numNumBeds.Value
+                };
+
+                int result = await roomTypeController.SaveRoomTypeDetails(roomTypeModel);
 
                 if (result == 1)
                 {
