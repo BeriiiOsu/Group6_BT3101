@@ -1,6 +1,7 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Exceptions.RoomTypeForm;
 using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using System;
 using System.Data;
 using System.Threading.Tasks;
@@ -43,21 +44,22 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new Exception("Error retrieving room type ID data.", ex);
             }
         }
-        public async Task<int> SaveRoomTypeDetails(int selectedRoomTypeId, string txtTypeName, string txtDescription, decimal numPricePerNight, int numMaxOccupancy)
+        public async Task<int> SaveRoomTypeDetails(RoomTypeModel roomTypeModel)
         {
             _roomTypeRepository = new RoomTypeRepository();
-            try { return await _roomTypeRepository.SaveRoomTypeDetails(selectedRoomTypeId, txtTypeName, txtDescription, numPricePerNight, numMaxOccupancy); }
+            try { return await _roomTypeRepository.SaveRoomTypeDetails(roomTypeModel); }
             catch (Exception ex)
             {
                 await Logs.LogErrorAsync("Error saving room type details: " + ex.Message);
                 throw new Exception("Error saving room type details.", ex);
             }
         }
-        public bool ValidatedRoomType(string txtTypeName, decimal numPrice, int numMaxOccupancy)
+        public bool ValidatedRoomType(string txtTypeName, decimal numPrice, int numMaxOccupancy, int numBeds)
         {
             if (string.IsNullOrWhiteSpace(txtTypeName)) throw new InvalidRoomTypeException();
             if (numPrice <= 0) throw new InvalidPriceValueException();
             if (numMaxOccupancy <= 0) throw new InvalidOccupancyValueException();
+            if( numBeds <= 0) throw new InvalidBedCountException();
             return true;
         }
     }

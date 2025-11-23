@@ -55,6 +55,7 @@ namespace HotelMaster_Pro.UI
                 dgvRoomDetails.Columns["RoomTypeName"].HeaderText = "Type";
                 dgvRoomDetails.Columns["PricePerNight"].HeaderText = "Rate";
                 dgvRoomDetails.Columns["MaxOccupancy"].HeaderText = "Max Occupancy";
+                dgvRoomDetails.Columns["NumberOfBeds"].HeaderText = "No. Beds";
                 dgvRoomDetails.Columns["Status"].HeaderText = "Status";
 
                 dgvRoomDetails.Columns["PricePerNight"].DefaultCellStyle.Format = "C2";
@@ -78,10 +79,11 @@ namespace HotelMaster_Pro.UI
                 dgvRoomTypeList.Columns["Description"].HeaderText = "Description";
                 dgvRoomTypeList.Columns["PricePerNight"].HeaderText = "Price/Night";
                 dgvRoomTypeList.Columns["MaxOccupancy"].HeaderText = "Max Occupancy";
+                dgvRoomTypeList.Columns["NumberOfBeds"].HeaderText = "Number of Beds";
                 dgvRoomTypeList.Columns["PricePerNight"].DefaultCellStyle.Format = "C2";
                 dgvRoomTypeList.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
 
-                Functions.AutoSizeColumnToFit(dgvRoomTypeList);
+                Functions.AutoSizeColumnToFitEqually(dgvRoomTypeList);
             }
             
         }
@@ -265,7 +267,7 @@ namespace HotelMaster_Pro.UI
             // Check if room type is being used
             try 
             {
-                if (MessageBox.Show($"Are you sure you want to delete room type '{dgvRoomTypeList.CurrentRow.Cells["RoomTypeName"]}'?\n\n" +
+                if (MessageBox.Show($"Are you sure you want to delete room type '{dgvRoomTypeList.CurrentRow.Cells["RoomTypeName"].Value}'?\n\n" +
                             "This action cannot be undone.", "Confirm Delete",
                             MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 {
