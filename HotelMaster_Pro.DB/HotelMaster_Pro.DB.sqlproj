@@ -116,11 +116,9 @@
     <Build Include="dbo\StoredProcedure\usp_ApplyDailyOverdueCharges.sql" />
     <Build Include="dbo\StoredProcedure\usp_GetDetailsForEmail.sql" />
     <Build Include="dbo\StoredProcedure\usp_ProcessMultiplePayments.sql" />
+    <Build Include="dbo\StoredProcedure\usp_ProcessCheckInStatusUpdates.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="dbo\StoredProcedure\usp_ProcessCheckInStatusUpdates.sql" />
   </ItemGroup>
 </Project>

@@ -256,6 +256,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     await dbUtil.ExecuteNonQueryAsync(query.ToString(), parameters);
                     dbUtil.CommitTransaction();
                     await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Changed reservation #{selectedReservationId} status to {newStatus}");
+
                     MessageBox.Show($"Reservation status updated to {newStatus}.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }catch(Exception ex)
                 {
@@ -295,6 +296,70 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 }
 
                 return (0, 0);
+            }
+        }
+
+        public async Task<bool> CancelReservationStatus(string newStatus, int selectedReservationId)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                var query = new StringBuilder();
+                try
+                {
+                    await dbUtil.OpenConnectionAsync();
+                    await dbUtil.BeginTransactionAsync();
+
+                    query.Append("UPDATE Reservations SET Status = @Status WHERE ReservationID = @ReservationID");
+                    SqlParameter[] parameters = new SqlParameter[]
+                    {
+                        new SqlParameter("@Status", newStatus),
+                        new SqlParameter("@ReservationID", selectedReservationId)
+                    };
+
+                    await dbUtil.ExecuteNonQueryAsync(query.ToString(), parameters);
+                    dbUtil.CommitTransaction();
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    await Logs.LogErrorAsync($"Error updating reservation status: {ex.Message}");
+                    dbUtil.RollbackTransaction();
+                    throw new Exception("Error updating reservation status.", ex);
+                }
+            }
+        }
+
+        public async Task<DataTable> GetReservationById(int selectedReservationId)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                var query = new StringBuilder();
+                try
+                {
+                    await dbUtil.OpenConnectionAsync();
+
+                    query.Append(@"SELECT 
+	                                r.ReservationID,
+	                                g.LastName + ', ' + g.FirstName AS 'GuestName',
+                                    g.Email,
+	                                rm.RoomNumber,
+	                                b.Amount
+                                   FROM Reservations r
+                                   INNER JOIN Guests g ON g.GuestID = r.GuestID
+                                   INNER JOIN Rooms rm ON rm.RoomID = r.RoomID
+                                   INNER JOIN Billing b ON b.ReservationID = r.ReservationID
+                                   WHERE r.ReservationID = @ReservationID");
+
+                    SqlParameter[] parameters = new SqlParameter[]
+                    {
+                        new SqlParameter("@ReservationID", selectedReservationId)
+                    };
+                    return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
+                } catch (Exception ex)
+                {
+                    await Logs.LogErrorAsync($"Error getting reservation by ID: {ex.Message}");
+                    throw new Exception("Error getting reservation by ID.", ex);
+                }
             }
         }
     }

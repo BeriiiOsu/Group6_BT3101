@@ -1,5 +1,4 @@
-﻿using DocumentFormat.OpenXml.Spreadsheet;
-using iTextSharp.text;
+﻿using iTextSharp.text;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -9,7 +8,6 @@ using System.Configuration;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
-using System.Globalization;
 using System.IO;
 using System.Net.NetworkInformation;
 using System.Text;
@@ -599,16 +597,17 @@ namespace HotelMaster_Pro.Common.Utilities
             }
         }
         public static async void ExportReservationToPdf(
-    int reservationId,
-    string guestName,
-    string roomNumber,
-    string roomType,
-    string checkIn,
-    string checkOut,
-    string nights,
-    string totalAmount,
-    string status,
-    string createdBy)
+            int reservationId,
+            string guestName,
+            string roomNumber,
+            string roomType,
+            string checkIn,
+            string checkOut,
+            string nights,
+            string totalAmount,
+            string status,
+            string createdBy
+            )
         {
             try
             {
@@ -983,6 +982,163 @@ namespace HotelMaster_Pro.Common.Utilities
                 await Logs.LogErrorAsync($"Error exporting billing report to PDF: {ex.Message}");
             }
         }
+
+        private static string SetPathCancellation(string guestName, int reservationId)
+        {
+            try
+            {
+                string folderName = ConfigurationManager.AppSettings["CancellationRecords"];
+                if (string.IsNullOrEmpty(folderName)) folderName = "Cancellation_RecordsPDF";
+
+                string projectPath = AppDomain.CurrentDomain.BaseDirectory;
+                string saveDirectory = Path.Combine(projectPath, folderName);
+
+                if (!Directory.Exists(saveDirectory)) Directory.CreateDirectory(saveDirectory);
+
+                string cleanGuestName = string.Join("_", guestName.Split(Path.GetInvalidFileNameChars()));
+                string fileName = $"CANCELLED_Res_{reservationId}_{cleanGuestName}_{DateTime.Now:yyyyMMdd_HHmm}.pdf";
+
+                return Path.Combine(saveDirectory, fileName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error creating path: {ex.Message}");
+                throw;
+            }
+        }
+
+        public static async void ExportCancellationToPdf(
+            int reservationId,
+            string guestName,
+            string roomNumber,
+            decimal totalPaid,
+            decimal refundAmount,
+            decimal cancellationFee,
+            string reason,
+            string processedBy)
+        {
+            try
+            {
+                string filePath = SetPathCancellation(guestName, reservationId);
+                if (string.IsNullOrEmpty(filePath)) return;
+
+                Cursor.Current = Cursors.WaitCursor;
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    var document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 30, 30, 40, 40);
+                    var writer = iTextSharp.text.pdf.PdfWriter.GetInstance(document, stream);
+
+                    document.Open();
+
+                    string fontPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+                    var baseFont = iTextSharp.text.pdf.BaseFont.CreateFont(fontPath, iTextSharp.text.pdf.BaseFont.IDENTITY_H, iTextSharp.text.pdf.BaseFont.EMBEDDED);
+
+                    var titleFont = new iTextSharp.text.Font(baseFont, 20, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.RED);
+                    var headerFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.BLACK);
+                    var labelFont = new iTextSharp.text.Font(baseFont, 10, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.GRAY);
+                    var contentFont = new iTextSharp.text.Font(baseFont, 11, iTextSharp.text.Font.NORMAL, iTextSharp.text.BaseColor.BLACK);
+
+                    var refundFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD, new iTextSharp.text.BaseColor(34, 139, 34));
+                    var feeFont = new iTextSharp.text.Font(baseFont, 11, iTextSharp.text.Font.NORMAL, iTextSharp.text.BaseColor.RED);
+
+                    // TITLE
+                    var title = new iTextSharp.text.Paragraph("CANCELLATION RECEIPT", titleFont);
+                    title.Alignment = iTextSharp.text.Element.ALIGN_CENTER;
+                    title.SpacingAfter = 10f;
+                    document.Add(title);
+
+                    var subTitle = new iTextSharp.text.Paragraph($"Ref No: {reservationId} | Date: {DateTime.Now:MMM dd, yyyy}", labelFont);
+                    subTitle.Alignment = iTextSharp.text.Element.ALIGN_CENTER;
+                    subTitle.SpacingAfter = 20f;
+                    document.Add(subTitle);
+
+                    //GUEST DETAILS TABLE
+                    var detailsTable = new iTextSharp.text.pdf.PdfPTable(2);
+                    detailsTable.WidthPercentage = 100;
+                    detailsTable.SetWidths(new float[] { 1f, 2f });
+                    detailsTable.SpacingAfter = 20f;
+
+                    void AddRow(string lbl, string val)
+                    {
+                        var c1 = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(lbl, labelFont)) { Border = 0, PaddingBottom = 5 };
+                        var c2 = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(val, contentFont)) { Border = 0, PaddingBottom = 5 };
+                        detailsTable.AddCell(c1);
+                        detailsTable.AddCell(c2);
+                    }
+
+                    AddRow("Guest Name:", guestName);
+                    AddRow("Room Number:", roomNumber);
+                    AddRow("Reason for Cancellation:", reason);
+
+                    document.Add(detailsTable);
+
+                    //SEPARATOR
+                    iTextSharp.text.pdf.draw.LineSeparator line = new iTextSharp.text.pdf.draw.LineSeparator(1f, 100f, iTextSharp.text.BaseColor.LIGHT_GRAY, iTextSharp.text.Element.ALIGN_CENTER, -1);
+                    document.Add(new iTextSharp.text.Chunk(line));
+                    document.Add(new iTextSharp.text.Paragraph("\n"));
+
+                    //REFUND CALCULATION TABLE
+                    var financeTable = new iTextSharp.text.pdf.PdfPTable(2);
+                    financeTable.WidthPercentage = 80;
+                    financeTable.HorizontalAlignment = iTextSharp.text.Element.ALIGN_CENTER;
+                    financeTable.SetWidths(new float[] { 3f, 2f });
+                    financeTable.SpacingBefore = 10f;
+
+                    // Header
+                    var h1 = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("Description", headerFont)) { BackgroundColor = iTextSharp.text.BaseColor.LIGHT_GRAY, Padding = 8 };
+                    var h2 = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("Amount", headerFont)) { BackgroundColor = iTextSharp.text.BaseColor.LIGHT_GRAY, Padding = 8, HorizontalAlignment = iTextSharp.text.Element.ALIGN_RIGHT };
+                    financeTable.AddCell(h1);
+                    financeTable.AddCell(h2);
+
+                    //Total Paid
+                    financeTable.AddCell(new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("Total Amount Paid by Guest", contentFont)) { Padding = 6 });
+                    financeTable.AddCell(new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("₱ " + totalPaid.ToString("N2"), contentFont)) { Padding = 6, HorizontalAlignment = iTextSharp.text.Element.ALIGN_RIGHT });
+
+                    //Cancellation Fee (Red)
+                    financeTable.AddCell(new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("Less: Cancellation Fee (25%)", contentFont)) { Padding = 6 });
+                    financeTable.AddCell(new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("- ₱ " + cancellationFee.ToString("N2"), feeFont)) { Padding = 6, HorizontalAlignment = iTextSharp.text.Element.ALIGN_RIGHT });
+
+                    //Net Refund (Green)
+                    var totalLabel = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("TOTAL REFUND DUE", headerFont)) { Padding = 10, BorderWidthTop = 2 };
+                    var totalVal = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase("₱ " + refundAmount.ToString("N2"), refundFont)) { Padding = 10, BorderWidthTop = 2, HorizontalAlignment = iTextSharp.text.Element.ALIGN_RIGHT };
+
+                    financeTable.AddCell(totalLabel);
+                    financeTable.AddCell(totalVal);
+
+                    document.Add(financeTable);
+
+                    //DISCLAIMER
+                    document.Add(new iTextSharp.text.Paragraph("\n\n"));
+                    var disclaimer = new iTextSharp.text.Paragraph(
+                        "POLICY ACKNOWLEDGMENT: \n" +
+                        "This document serves as proof of cancellation. The refund amount shown above (75% of total paid) " +
+                        "has been processed according to company policy. Please allow 3-5 banking days for the reversal.",
+                        new iTextSharp.text.Font(baseFont, 9, iTextSharp.text.Font.ITALIC, iTextSharp.text.BaseColor.GRAY));
+                    disclaimer.Alignment = iTextSharp.text.Element.ALIGN_JUSTIFIED;
+                    document.Add(disclaimer);
+
+                    //FOOTER
+                    document.Add(new iTextSharp.text.Paragraph("\n\n\n"));
+                    var processedLine = new iTextSharp.text.Paragraph($"Processed by: {processedBy}", contentFont);
+                    document.Add(processedLine);
+
+                    document.Close();
+                    writer.Close();
+
+                    Process.Start(filePath);
+                }
+
+                Cursor.Current = Cursors.Default;
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Exported Cancellation PDF for ID: {reservationId}");
+            }
+            catch (Exception ex)
+            {
+                Cursor.Current = Cursors.Default;
+                MessageBox.Show($"Error exporting PDF: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private static void AddTableCell(
             iTextSharp.text.pdf.PdfPTable table,
             string text,
@@ -1043,7 +1199,7 @@ namespace HotelMaster_Pro.Common.Utilities
 
             try
             {
-                var emailBody = GetTemplate();
+                var emailBody = GetReservationTemplate();
 
                 emailBody = emailBody.Replace("[Reservation_ID]", $"{reservationId}");
                 emailBody = emailBody.Replace("[Guest_Name]", $"{guestName}");
@@ -1086,6 +1242,65 @@ namespace HotelMaster_Pro.Common.Utilities
                 cursor = Cursors.Default;
             }
         }
+
+        public static async Task SendCancellationEmail(
+            string emailAddress,
+            int reservationId,
+            string guestName,
+            string roomNumber,
+            decimal totalPaid,
+            Cursor cursor
+            )
+        {
+            cursor = Cursors.WaitCursor;
+            if (!await CheckInternetConnection()) return;
+
+            try
+            {
+                decimal refundPercentage = 0.75m;
+                decimal refundAmount = totalPaid * refundPercentage;
+                decimal cancellationFee = totalPaid - refundAmount;
+
+                var emailBody = GetCancellationTemplate();
+
+                emailBody = emailBody.Replace("[Reservation_ID]", $"{reservationId}");
+                emailBody = emailBody.Replace("[Guest_Name]", $"{guestName}");
+                emailBody = emailBody.Replace("[Room_Number]", $"{roomNumber}");
+
+                emailBody = emailBody.Replace("[Total_Paid]", $"₱ {totalPaid:N2}");
+                emailBody = emailBody.Replace("[Refund_Amount]", $"₱ {refundAmount:N2}");
+                emailBody = emailBody.Replace("[Cancellation_Fee]", $"₱ {cancellationFee:N2}");
+                emailBody = emailBody.Replace("[Date_Cancelled]", DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt"));
+
+                var message = new MimeMessage();
+                message.From.Add(new MailboxAddress("HotelMaster Pro", EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL)));
+                message.To.Add(new MailboxAddress("", emailAddress));
+                message.Subject = $"Cancellation Processed - Ref: {reservationId}";
+
+                var builder = new BodyBuilder();
+                builder.HtmlBody = emailBody.ToString();
+                message.Body = builder.ToMessageBody();
+
+                //Send
+                using (var client = new SmtpClient())
+                {
+                    await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
+                    await client.AuthenticateAsync(EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL), EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_PASSWORD));
+                    await client.SendAsync(message);
+                    await client.DisconnectAsync(true);
+                }
+
+                MessageBox.Show("Cancellation notification sent to guest.", "Email Sent", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error sending cancellation email: {ex.Message}");
+            }
+            finally
+            {
+                cursor = Cursors.Default;
+            }
+        }
         public static async Task<bool> CheckInternetConnection()
         {
             try
@@ -1104,7 +1319,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 return false;
             }
         }
-        private static StringBuilder GetTemplate()
+        private static StringBuilder GetReservationTemplate()
         {
             var builder = new StringBuilder();
             return builder.Append(@"
@@ -1152,7 +1367,7 @@ namespace HotelMaster_Pro.Common.Utilities
         <tr>
             <td style=""padding: 30px;"" align=""center"">
 
-                <p style=""font-size: 16px; color: #333333; margin-bottom: 20px; text-align:center;"">
+                <p style=""font-size: 16px; color: #333333; margin-bottom: 20px; text-align:left;"">
                     Dear <strong>[Guest_Name]</strong>,
                 </p>
 
@@ -1204,13 +1419,93 @@ namespace HotelMaster_Pro.Common.Utilities
 
         <tr>
             <td align=""center"" style=""padding: 20px; background-color: #eeeeee; color: #777777; font-size: 12px;"">
-                <p style=""margin: 0;"">&copy; 2025 HotelMaster_Pro Management System</p>
+                <p style=""margin: 0;"">&copy; 2025 HotelMaster_Pro Reservation System</p>
                 <p style=""margin: 5px 0;"">Balayan Batangas, Philippines | hotelmasterpro.main@gmail.com | +(63)9123456789</p>
             </td>
         </tr>
 
     </table>
 
+</body>
+</html>
+");
+        }
+        private static StringBuilder GetCancellationTemplate()
+        {
+            var builder = new StringBuilder();
+            return builder.Append(@"
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset=""UTF-8"">
+    <title>Reservation Cancellation</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #f4f4f4; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        /* Responsive adjustments usually go here, but inline styles are used for email compatibility */
+    </style>
+</head>
+<body>
+    <table width=""600"" align=""center"" cellpadding=""0"" cellspacing=""0"" 
+           style=""margin: 20px auto; background-color: #ffffff; border: 1px solid #dddddd; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"">
+        
+        <tr>
+            <td style=""padding: 30px 20px; background-color: #0B5394; text-align: center;"">
+                <span style=""font-size: 26px; font-weight: bold; color: #ffffff; letter-spacing: 1px;"">HotelMaster_Pro</span>
+            </td>
+        </tr>
+        
+        <tr>
+            <td align=""center"" style=""padding: 15px; background-color: #6FA8DC; color: #ffffff;"">
+                <h1 style=""margin: 0; font-size: 20px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;"">Cancellation Confirmed</h1>
+                <p style=""margin: 5px 0 0 0; font-size: 13px; opacity: 0.9;"">Ref: <strong>[Reservation_ID]</strong></p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style=""padding: 40px 30px;"">
+                <p style=""font-size: 16px; color: #333333; margin-top: 0;"">Dear <strong>[Guest_Name]</strong>,</p>
+                
+                <p style=""font-size: 15px; color: #555555; line-height: 1.6;"">
+                    We are writing to confirm that your reservation for Room <strong>[Room_Number]</strong> has been successfully cancelled as of <strong>[Date_Cancelled]</strong>.
+                </p>
+
+                <p style=""font-size: 15px; color: #555555; line-height: 1.6;"">
+                    In accordance with our cancellation policy, a fee of 25% has been applied. The remaining <strong>75% of the total amount paid</strong> has been initiated for refund.
+                </p>
+
+                <table width=""100%"" cellpadding=""12"" cellspacing=""0"" 
+                       style=""background-color: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 6px; margin-top: 25px; margin-bottom: 25px;"">
+                    <tr>
+                        <td style=""border-bottom: 1px solid #e0e0e0; color: #555;"">Total Amount Paid:</td>
+                        <td style=""border-bottom: 1px solid #e0e0e0; text-align: right; color: #333;""><strong>[Total_Paid]</strong></td>
+                    </tr>
+                    <tr>
+                        <td style=""border-bottom: 1px solid #e0e0e0; color: #555;"">Less: Cancellation Fee (25%):</td>
+                        <td style=""border-bottom: 1px solid #e0e0e0; text-align: right; color: #7f8c8d;"">-[Cancellation_Fee]</td>
+                    </tr>
+                    <tr>
+                        <td style=""background-color: #ecf0f1; border-bottom-left-radius: 6px; color: #0B5394; font-weight: bold;"">Total Refund Amount:</td>
+                        <td style=""background-color: #ecf0f1; border-bottom-right-radius: 6px; text-align: right; font-size: 18px; color: #27ae60; font-weight: bold;"">[Refund_Amount]</td>
+                    </tr>
+                </table>
+
+                <p style=""font-size: 13px; color: #777777; line-height: 1.5;"">
+                    The refund has been processed to your original method of payment. Please allow <strong>3-5 business days</strong> for the funds to appear in your account, depending on your bank's processing times.
+                </p>
+                
+                <p style=""font-size: 15px; color: #333333; margin-top: 30px;"" align=""center"";>
+                    We hope to have the opportunity to welcome you in the future.
+                </p>
+            </td>
+        </tr>
+        
+        <tr>
+            <td align=""center"" style=""padding: 20px; background-color: #f4f4f4; border-top: 1px solid #dddddd; color: #888888; font-size: 12px;"">
+                <p style=""margin: 0;"">&copy; 2025 HotelMaster_Pro System. All rights reserved.</p>
+                <p style=""margin: 5px 0 0 0;"">Need help? Contact us at hotelmasterpro.main@gmail.com</p>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
 ");

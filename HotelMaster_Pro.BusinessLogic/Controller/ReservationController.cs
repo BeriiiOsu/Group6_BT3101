@@ -6,6 +6,7 @@ using System;
 using System.Data;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
 {
@@ -243,6 +244,38 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (currentRow == null || currentRow.Cells["ReservationID"].Value == null)
                 throw new InvalidOperationException("Please select a valid reservation.");
             return true;
+        }
+        public bool isValidReason(string txtReason)
+        {
+            if (string.IsNullOrWhiteSpace(txtReason))
+            {
+                MessageBox.Show("Please enter a reason for cancellation.", "Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return true;
+            }
+            return false;
+        }
+        public async Task<bool> ProcessCancellation(int selectedReservationId)
+        {
+            if (selectedReservationId == 0) throw new Exception("Invalid ReservationID");
+            _reservationRepository = new ReservationRepository();
+            try { return await _reservationRepository.CancelReservationStatus("Cancelled", selectedReservationId); }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error cancelling booking: {ex.Message}");
+                throw new Exception($"Error cancelling booking: {ex.Message}");
+            }
+        }
+
+        public async Task<DataTable> GetReservationById(int selectedReservationId)
+        {
+            if (selectedReservationId == 0) throw new Exception("Invalid ReservationID");
+            _reservationRepository = new ReservationRepository();
+            try { return await _reservationRepository.GetReservationById(selectedReservationId); }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error getting reservation: {ex.Message}");
+                throw new Exception($"Error getting reservation: {ex.Message}");
+            }
         }
     }
 }
