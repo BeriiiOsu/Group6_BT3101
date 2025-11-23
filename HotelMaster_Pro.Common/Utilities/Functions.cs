@@ -1204,7 +1204,7 @@ namespace HotelMaster_Pro.Common.Utilities
 
         <tr>
             <td align=""center"" style=""padding: 20px; background-color: #eeeeee; color: #777777; font-size: 12px;"">
-                <p style=""margin: 0;"">&copy; 2025 HotelMaster_Pro Management System</p>
+                <p style=""margin: 0;"">&copy; 2025 HotelMaster_Pro Reservation System</p>
                 <p style=""margin: 5px 0;"">Balayan Batangas, Philippines | hotelmasterpro.main@gmail.com | +(63)9123456789</p>
             </td>
         </tr>
