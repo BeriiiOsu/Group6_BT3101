@@ -29,7 +29,7 @@ namespace HotelMaster_Pro.UI.Reservations
         {
             ReservationController reservationController = new ReservationController();
             lblAvailableRoomsCount.Text = "Loading...";
-            lblAvailableRoomsDates.Text = $"Available Rooms for {CheckInDate:MMMM dd, yyyy} to {CheckOutDate:MMMM dd, yyyy}";
+            lblAvailableRoomsDates.Text = $"Available Rooms for {CheckInDate:MMMM dd, yyyy hh:mm tt} to {CheckOutDate:MMMM dd, yyyy hh:mm tt}";
             try
             {
                 DataTable roomsTable = await reservationController.GetAvailableRooms(CheckInDate, CheckOutDate);

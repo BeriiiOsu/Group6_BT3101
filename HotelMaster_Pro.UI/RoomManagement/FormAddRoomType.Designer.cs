@@ -44,6 +44,8 @@
             this.label10 = new System.Windows.Forms.Label();
             this.kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
             this.kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
+            this.numNumBeds = new Krypton.Toolkit.KryptonNumericUpDown();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox6)).BeginInit();
@@ -130,11 +132,12 @@
             // 
             // kryptonGroupBox5
             // 
-            this.kryptonGroupBox5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.kryptonGroupBox5.Location = new System.Drawing.Point(0, 0);
+            this.kryptonGroupBox5.Location = new System.Drawing.Point(0, 6);
             // 
             // kryptonGroupBox5.Panel
             // 
+            this.kryptonGroupBox5.Panel.Controls.Add(this.numNumBeds);
+            this.kryptonGroupBox5.Panel.Controls.Add(this.label1);
             this.kryptonGroupBox5.Panel.Controls.Add(this.numMaxOccupancy);
             this.kryptonGroupBox5.Panel.Controls.Add(this.numPricePerNight);
             this.kryptonGroupBox5.Panel.Controls.Add(this.txtDescription);
@@ -143,7 +146,7 @@
             this.kryptonGroupBox5.Panel.Controls.Add(this.label8);
             this.kryptonGroupBox5.Panel.Controls.Add(this.label9);
             this.kryptonGroupBox5.Panel.Controls.Add(this.label10);
-            this.kryptonGroupBox5.Size = new System.Drawing.Size(492, 296);
+            this.kryptonGroupBox5.Size = new System.Drawing.Size(492, 343);
             this.kryptonGroupBox5.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox5.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox5.StateCommon.Border.Rounding = 12F;
@@ -191,7 +194,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.numPricePerNight.DecimalPlaces = 2;
             this.numPricePerNight.Increment = new decimal(new int[] {
-            1,
+            1000,
             0,
             0,
             0});
@@ -202,7 +205,7 @@
             0,
             0});
             this.numPricePerNight.Minimum = new decimal(new int[] {
-            0,
+            1,
             0,
             0,
             0});
@@ -212,7 +215,7 @@
             this.numPricePerNight.TabIndex = 24;
             this.numPricePerNight.ThousandsSeparator = true;
             this.numPricePerNight.Value = new decimal(new int[] {
-            0,
+            1,
             0,
             0,
             0});
@@ -317,7 +320,7 @@
             this.kryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 48);
             this.kryptonPanel2.Name = "kryptonPanel2";
-            this.kryptonPanel2.Size = new System.Drawing.Size(492, 296);
+            this.kryptonPanel2.Size = new System.Drawing.Size(492, 352);
             this.kryptonPanel2.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel2.TabIndex = 33;
             // 
@@ -325,7 +328,7 @@
             // 
             this.kryptonPanel3.Controls.Add(this.kryptonGroupBox6);
             this.kryptonPanel3.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.kryptonPanel3.Location = new System.Drawing.Point(0, 347);
+            this.kryptonPanel3.Location = new System.Drawing.Point(0, 403);
             this.kryptonPanel3.MaximumSize = new System.Drawing.Size(492, 88);
             this.kryptonPanel3.MinimumSize = new System.Drawing.Size(492, 88);
             this.kryptonPanel3.Name = "kryptonPanel3";
@@ -333,22 +336,63 @@
             this.kryptonPanel3.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel3.TabIndex = 34;
             // 
+            // numNumBeds
+            // 
+            this.numNumBeds.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.numNumBeds.Increment = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numNumBeds.Location = new System.Drawing.Point(178, 253);
+            this.numNumBeds.Maximum = new decimal(new int[] {
+            100,
+            0,
+            0,
+            0});
+            this.numNumBeds.Minimum = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.numNumBeds.Name = "numNumBeds";
+            this.numNumBeds.Size = new System.Drawing.Size(275, 24);
+            this.numNumBeds.StateCommon.Content.Font = new System.Drawing.Font("Arial Narrow", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numNumBeds.TabIndex = 27;
+            this.numNumBeds.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(40, 253);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(124, 17);
+            this.label1.TabIndex = 26;
+            this.label1.Text = "Number of Beds *";
+            // 
             // FormAddRoomType
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(492, 405);
+            this.ClientSize = new System.Drawing.Size(492, 491);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel3);
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Location = new System.Drawing.Point(0, 0);
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(506, 450);
+            this.MaximumSize = new System.Drawing.Size(506, 506);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(506, 450);
+            this.MinimumSize = new System.Drawing.Size(506, 506);
             this.Name = "FormAddRoomType";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.FormAddRoomType_Load);
@@ -390,5 +434,7 @@
         private System.Windows.Forms.Label label10;
         private Krypton.Toolkit.KryptonPanel kryptonPanel2;
         private Krypton.Toolkit.KryptonPanel kryptonPanel3;
+        private Krypton.Toolkit.KryptonNumericUpDown numNumBeds;
+        private System.Windows.Forms.Label label1;
     }
 }

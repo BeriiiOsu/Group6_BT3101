@@ -4,5 +4,7 @@
 		RoomTypeID, 
 		RoomTypeName, 
 		Description,
-		PricePerNight, MaxOccupancy
+		PricePerNight, 
+		MaxOccupancy,
+		NumberOfBeds
 	FROM RoomTypes 

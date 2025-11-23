@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using HotelMaster_Pro.BusinessLogic.Controller;
+﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
+using System;
+using System.Text;
+using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI.Billing
 {
@@ -31,6 +25,8 @@ namespace HotelMaster_Pro.UI.Billing
 
         private async void btnAdd_Click(object sender, EventArgs e)
         {
+            btnAdd.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
             AddChargeController addChargeController = new AddChargeController();
             try
             {
@@ -62,6 +58,11 @@ namespace HotelMaster_Pro.UI.Billing
             {
                 MessageBox.Show($"An error occurred.\n\nError Details: {ex.Message}", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 await Logs.LogErrorAsync($"Error during validation in Add Charge: {ex.Message}");
+            }
+            finally
+            {
+                btnAdd.Enabled = true;
+                this.Cursor = Cursors.Default;
             }
         }
 

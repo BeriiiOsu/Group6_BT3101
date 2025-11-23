@@ -171,6 +171,7 @@ namespace HotelMaster_Pro.UI
                 dgvAvailableRooms.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
 
                 dgvAvailableRooms.Columns["MaxOccupancy"].HeaderText = "Max Occupancy";
+                dgvAvailableRooms.Columns["NumberOfBeds"].HeaderText = "# Beds";
                 dgvAvailableRooms.Columns["Status"].HeaderText = "Room Status";
             }
             Functions.RoomDataGridViewColorSetter(dgvAvailableRooms);

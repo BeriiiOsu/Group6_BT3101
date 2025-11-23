@@ -540,6 +540,146 @@ namespace HotelMaster_Pro.Common.Utilities
             }
 
         }
+        public static async void ExportReservationToPdf(
+    int reservationId,
+    string guestName,
+    string roomNumber,
+    string roomType,
+    string checkIn,
+    string checkOut,
+    string nights,
+    string totalAmount,
+    string status,
+    string createdBy)
+        {
+            try
+            {
+                SaveFileDialog saveFileDialog = new SaveFileDialog
+                {
+                    Filter = "PDF Files (*.pdf)|*.pdf",
+                    FileName = $"Reservation_Voucher_{reservationId}_{guestName}_{DateTime.Now:yyyyMMdd}.pdf",
+                    Title = "Export Reservation Voucher"
+                };
+
+                if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+
+                Cursor.Current = Cursors.WaitCursor;
+
+                using (var stream = new System.IO.FileStream(saveFileDialog.FileName, System.IO.FileMode.Create))
+                {
+                    iTextSharp.text.Document document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 30, 30, 40, 40);
+                    iTextSharp.text.pdf.PdfWriter writer = iTextSharp.text.pdf.PdfWriter.GetInstance(document, stream);
+
+                    document.Open();
+
+                    //FONTS
+                    string fontPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), "arial.ttf");
+                    iTextSharp.text.pdf.BaseFont baseFont = iTextSharp.text.pdf.BaseFont.CreateFont(fontPath, iTextSharp.text.pdf.BaseFont.IDENTITY_H, iTextSharp.text.pdf.BaseFont.EMBEDDED);
+
+                    var titleFont = new iTextSharp.text.Font(baseFont, 22, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.DARK_GRAY);
+                    var headerFont = new iTextSharp.text.Font(baseFont, 12, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.WHITE);
+                    var labelFont = new iTextSharp.text.Font(baseFont, 10, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.GRAY);
+                    var contentFont = new iTextSharp.text.Font(baseFont, 11, iTextSharp.text.Font.NORMAL, iTextSharp.text.BaseColor.BLACK);
+                    var footerFont = new iTextSharp.text.Font(baseFont, 8, iTextSharp.text.Font.ITALIC, iTextSharp.text.BaseColor.GRAY);
+
+                    //HEADER
+                    var title = new iTextSharp.text.Paragraph("RESERVATION CONFIRMATION", titleFont)
+                    {
+                        Alignment = iTextSharp.text.Element.ALIGN_CENTER,
+                        SpacingAfter = 20f
+                    };
+                    document.Add(title);
+
+                    //STATUS BANNER
+                    iTextSharp.text.pdf.PdfPTable statusTable = new iTextSharp.text.pdf.PdfPTable(1);
+                    statusTable.WidthPercentage = 100;
+
+                    iTextSharp.text.BaseColor statusColor = iTextSharp.text.BaseColor.GRAY;
+                    if (status == "Confirmed") statusColor = new iTextSharp.text.BaseColor(34, 139, 34); 
+                    else if (status == "Pending") statusColor = new iTextSharp.text.BaseColor(255, 140, 0); 
+                    else if (status == "Cancelled") statusColor = iTextSharp.text.BaseColor.RED;
+
+                    iTextSharp.text.pdf.PdfPCell statusCell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(status.ToUpper(), new iTextSharp.text.Font(baseFont, 14, iTextSharp.text.Font.BOLD, iTextSharp.text.BaseColor.WHITE)));
+                    statusCell.BackgroundColor = statusColor;
+                    statusCell.HorizontalAlignment = iTextSharp.text.Element.ALIGN_CENTER;
+                    statusCell.Padding = 8f;
+                    statusCell.Border = 0;
+                    statusTable.AddCell(statusCell);
+                    document.Add(statusTable);
+
+                    document.Add(new iTextSharp.text.Paragraph("\n")); 
+
+                    //DETAILS TABLE
+                    var mainTable = new iTextSharp.text.pdf.PdfPTable(2);
+                    mainTable.WidthPercentage = 100;
+                    mainTable.SetWidths(new float[] { 1f, 1f });
+                    mainTable.SpacingBefore = 10f;
+
+                    // Helper to add rows
+                    void AddRow(string label, string value)
+                    {
+                        var c1 = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(label, labelFont));
+                        c1.Border = iTextSharp.text.Rectangle.BOTTOM_BORDER;
+                        c1.BorderColor = iTextSharp.text.BaseColor.LIGHT_GRAY;
+                        c1.PaddingBottom = 5f;
+                        c1.PaddingTop = 5f;
+
+                        var c2 = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(value, contentFont));
+                        c2.Border = iTextSharp.text.Rectangle.BOTTOM_BORDER;
+                        c2.BorderColor = iTextSharp.text.BaseColor.LIGHT_GRAY;
+                        c2.PaddingBottom = 5f;
+                        c2.PaddingTop = 5f;
+                        c2.HorizontalAlignment = iTextSharp.text.Element.ALIGN_RIGHT;
+
+                        mainTable.AddCell(c1);
+                        mainTable.AddCell(c2);
+                    }
+
+                    AddRow("Reservation ID", reservationId.ToString());
+                    AddRow("Guest Name", guestName);
+                    AddRow("Room Number", roomNumber);
+                    AddRow("Room Type", roomType);
+                    AddRow("Check-In Date", checkIn);
+                    AddRow("Check-Out Date", checkOut);
+                    AddRow("Length of Stay", $"{nights} Night(s)");
+                    AddRow("Total Amount", totalAmount);
+
+                    document.Add(mainTable);
+
+                    // FOOTER 
+                    document.Add(new iTextSharp.text.Paragraph("\n\n\n"));
+
+                    var importantNote = new iTextSharp.text.Paragraph("IMPORTANT NOTICE:", labelFont);
+                    document.Add(importantNote);
+
+                    var terms = new iTextSharp.text.Paragraph(
+                        "Please present this voucher upon arrival at the front desk. " +
+                        "Check-in time is 2:00 PM and Check-out time is 12:00 PM. " +
+                        "For any modifications to this booking, please contact us immediately.", footerFont);
+                    terms.Alignment = iTextSharp.text.Element.ALIGN_JUSTIFIED;
+                    document.Add(terms);
+
+                    //GENERATED BY 
+                    var genLine = new iTextSharp.text.Paragraph($"\n\nIssued by: {createdBy} | Date: {DateTime.Now:MMMM dd, yyyy hh:mm tt}", footerFont);
+                    genLine.Alignment = iTextSharp.text.Element.ALIGN_CENTER;
+                    document.Add(genLine);
+
+                    document.Close();
+                    writer.Close();
+
+                    Process.Start(saveFileDialog.FileName);
+                }
+
+                Cursor.Current = Cursors.Default;
+                await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Exported reservation voucher for ID: {reservationId}");
+            }
+            catch (Exception ex)
+            {
+                Cursor.Current = Cursors.Default;
+                MessageBox.Show($"An error occurred while exporting PDF: {ex.Message}", "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error exporting reservation PDF: {ex.Message}");
+            }
+        }
         public static async void ExportToPdfBilling(
             int reservationId,
             Cursor cursor,

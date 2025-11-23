@@ -217,6 +217,8 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 editToolStripMenuItem.Visible = (status == "Pending" || status == "CheckedIn");
 
+                printReservationToolStripMenuItem.Visible = (status == "Confirmed" || status == "AwaitingCheckIn");
+
                 _selectedReservationId = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ReservationID"].Value);
                 _currentRoom = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["RoomID"].Value);
                 _checkOutDate = Convert.ToDateTime(grid.Rows[e.RowIndex].Cells["CheckOutDate"].Value);
@@ -253,6 +255,53 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 await Logs.LogErrorAsync($"Error opening overdue checkouts form: {ex.Message}");
                 MessageBox.Show($"Error opening overdue checkouts: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private async void printReservationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvReservations.CurrentRow == null) return;
+
+            try
+            {
+                int resId = Convert.ToInt32(dgvReservations.CurrentRow.Cells["ReservationID"].Value);
+                string guest = dgvReservations.CurrentRow.Cells["GuestName"].Value?.ToString() ?? "N/A";
+                string roomNum = dgvReservations.CurrentRow.Cells["RoomNumber"].Value?.ToString() ?? "N/A";
+                string roomType = dgvReservations.CurrentRow.Cells["RoomTypeName"].Value?.ToString() ?? "N/A";
+
+                DateTime dtCheckIn = Convert.ToDateTime(dgvReservations.CurrentRow.Cells["CheckInDate"].Value);
+                DateTime dtCheckOut = Convert.ToDateTime(dgvReservations.CurrentRow.Cells["CheckOutDate"].Value);
+
+                string checkIn = dtCheckIn.ToString("MMMM dd, yyyy hh:mm tt");
+                string checkOut = dtCheckOut.ToString("MMMM dd, yyyy hh:mm tt");
+
+                string nights = dgvReservations.CurrentRow.Cells["Nights"].Value?.ToString() ?? "0";
+
+                decimal amount = 0;
+                if (dgvReservations.CurrentRow.Cells["TotalAmount"].Value != DBNull.Value)
+                    amount = Convert.ToDecimal(dgvReservations.CurrentRow.Cells["TotalAmount"].Value);
+                string total = amount.ToString("C2", new System.Globalization.CultureInfo("fil-PH"));
+
+                string status = dgvReservations.CurrentRow.Cells["Status"].Value?.ToString() ?? "Unknown";
+                string createdBy = dgvReservations.CurrentRow.Cells["CreatedBy"].Value?.ToString() ?? SessionManager.CurrentUser.username;
+
+                Functions.ExportReservationToPdf(
+                    resId,
+                    guest,
+                    roomNum,
+                    roomType,
+                    checkIn,
+                    checkOut,
+                    nights,
+                    total,
+                    status,
+                    createdBy
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error preparing data for print: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error preparing reservation data for print: {ex.Message}");
             }
         }
     }

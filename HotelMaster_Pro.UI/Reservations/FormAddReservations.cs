@@ -16,6 +16,7 @@ namespace HotelMaster_Pro.UI.Reservations
         public DataGridViewRow selectedReservationRow { get; set; }
         private DataTable roomsTable;
         private int selectedGuestId = 0;
+        private bool isUpdating = false;
         public int NewReservationId { get; set; }
         public FormAddReservations()
         {
@@ -25,21 +26,62 @@ namespace HotelMaster_Pro.UI.Reservations
         private async void FormEditReservations_Load(object sender, EventArgs e)
         {
             lblHeader.Text = "Add Reservation";
+            LoadDates();
             dtpCheckIn.MinDate = DateTime.Now;
             await LoadGuest();
             await ReservationDetails();            
         }
+
+        private void LoadDates()
+        {
+            dtpCheckIn.MinDate = DateTime.Now.Date;
+            DateTime defaultCheckIn = DateTime.Now.Date.AddHours(14);
+            DateTime defaultCheckOut = DateTime.Now.Date.AddDays(1).AddHours(11);
+            isUpdating = true;
+            dtpCheckIn.Value = defaultCheckIn;
+            dtpCheckOut.Value = defaultCheckOut;
+            isUpdating = false;
+        }
+
         private async void dtpCheckIn_ValueChanged(object sender, EventArgs e)
         {
-            dtpCheckOut.MinDate = dtpCheckIn.Value.AddDays(1);
-            if (dtpCheckOut.Value <= dtpCheckIn.Value)
-            {
-                dtpCheckOut.Value = dtpCheckIn.Value.AddDays(1);
-            }
-            await ReservationDetails();
+            if (isUpdating) return;
 
+            DateTime currentCheckIn = dtpCheckIn.Value;
+            DateTime adjustedCheckIn = currentCheckIn;
+
+            if (currentCheckIn.Hour < 12)
+                adjustedCheckIn = new DateTime(currentCheckIn.Year, currentCheckIn.Month, currentCheckIn.Day, 12, 0, 0);
+            
+            else if (currentCheckIn.Hour >= 14 && currentCheckIn.Minute > 0 || currentCheckIn.Hour > 14)
+                adjustedCheckIn = new DateTime(currentCheckIn.Year, currentCheckIn.Month, currentCheckIn.Day, 14, 0, 0);
+            
+
+            if (dtpCheckIn.Value != adjustedCheckIn)
+            {
+                isUpdating = true;
+                dtpCheckIn.Value = adjustedCheckIn;
+                isUpdating = false;
+            }
+            dtpCheckOut.MinDate = dtpCheckIn.Value.Date.AddDays(1);
+
+            await ReservationDetails();
         }
-        private async void dtpCheckOut_ValueChanged(object sender, EventArgs e) { await ReservationDetails(); }
+        private async void dtpCheckOut_ValueChanged(object sender, EventArgs e) 
+        {
+            if (isUpdating) return;
+
+            DateTime currentCheckOut = dtpCheckOut.Value;
+
+            if ((currentCheckOut.Hour == 11 && currentCheckOut.Minute > 0) || currentCheckOut.Hour > 11)
+            {
+                isUpdating = true;
+                dtpCheckOut.Value = new DateTime(currentCheckOut.Year, currentCheckOut.Month, currentCheckOut.Day, 11, 0, 0);
+                isUpdating = false;
+            }
+
+            await ReservationDetails();
+        }
         private async void cbRoom_SelectedIndexChangedAsync(object sender, EventArgs e) { await UpdateRoomInfo(); }
         private void dgvGuestView_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
@@ -72,8 +114,8 @@ namespace HotelMaster_Pro.UI.Reservations
             else
             {
                 cbRoom.DataSource = null;
-                lblRoomType.Text = "N/A";
-                lblRate.Text = "N/A";
+                lblRoomType.Text = "-";
+                lblRate.Text = "-";
                 lblTotal.Text = "₱0.00";
                 await Logs.LogWarningAsync("No rooms found in database");
             }
@@ -111,7 +153,7 @@ namespace HotelMaster_Pro.UI.Reservations
 
                     if (selectedRow != null)
                     {
-                        string roomType = selectedRow["RoomTypeName"]?.ToString() ?? "N/A";
+                        string roomType = selectedRow["RoomTypeName"]?.ToString() ?? "-";
                         decimal rate = Convert.ToDecimal(selectedRow["PricePerNight"] ?? 0);
                         int nights = Math.Max(1, (dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days);
                         decimal total = rate * nights;
@@ -138,9 +180,9 @@ namespace HotelMaster_Pro.UI.Reservations
         }
         private void ClearRoomInfo()
         {
-            lblRoomType.Text = "N/A";
-            lblRate.Text = "N/A";
-            lblTotal.Text = "0.00";
+            lblRoomType.Text = "-";
+            lblRate.Text = "-";
+            lblTotal.Text = "₱0.00";
         }
         private async Task LoadGuest()
         {

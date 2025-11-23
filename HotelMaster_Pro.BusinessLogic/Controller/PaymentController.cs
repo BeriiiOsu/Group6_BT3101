@@ -1,9 +1,8 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace HotelMaster_Pro.BusinessLogic.Controller
@@ -30,6 +29,15 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if(numAmountToPay <= 0) throw new ArgumentException("Amount to pay must be greater than zero.");
             if(numPaymentReceived < numAmountToPay) throw new ArgumentException("Payment received is insufficient for the amount to be paid.");
             return true;
+        }
+        public async Task<bool> ProcessMultiplePayment(List<BillingPaymentItem> items, string paymentMethod)
+        {
+            try { return await _paymentRepository.ProcessMultiplePayment(items, paymentMethod); }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error processing multiple payments: {ex.Message}");
+                throw new Exception($"Error processing multiple payments: {ex.Message}");
+            }
         }
     }
 }

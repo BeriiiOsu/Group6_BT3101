@@ -72,15 +72,15 @@ VALUES
 
 
 
-INSERT INTO RoomTypes (RoomTypeName, Description, PricePerNight, MaxOccupancy) VALUES
-('Single', 'Single bed room with basic amenities', 4350.00, 1),
-('Studio', 'Compact room with kitchenette and workspace', 5510.00, 1),
-('Twin', 'Two single beds, perfect for friends', 6380.00, 2),
-('Double', 'Double bed room with city view', 6960.00, 2),
-('Deluxe', 'Premium room with ocean view and balcony', 10440.00, 3),
-('Family', 'Large room with multiple beds for families', 11600.00, 5),
-('Suite', 'Luxury suite with living area and kitchenette', 14500.00, 4),
-('Honeymoon Suite', 'Romantic suite with king bed and spa bath', 16240.00, 2);
+INSERT INTO RoomTypes (RoomTypeName, Description, PricePerNight, MaxOccupancy, NumberOfBeds) VALUES
+('Single', 'Single bed room with basic amenities', 4350.00, 1, 1),
+('Studio', 'Compact room with kitchenette and workspace', 5510.00, 1, 1),
+('Twin', 'Two single beds, perfect for friends', 6380.00, 2, 2),
+('Double', 'Double bed room with city view', 6960.00, 2, 1),
+('Deluxe', 'Premium room with ocean view and balcony', 10440.00, 3, 2),
+('Family', 'Large room with multiple beds for families', 11600.00, 5, 3),
+('Suite', 'Luxury suite with living area and kitchenette', 14500.00, 4, 2),
+('Honeymoon Suite', 'Romantic suite with king bed and spa bath', 16240.00, 2, 1);
 
 
 INSERT INTO Rooms (RoomNumber, RoomTypeID, Status) VALUES
@@ -115,18 +115,40 @@ INSERT INTO Rooms (RoomNumber, RoomTypeID, Status) VALUES
 ('604', 5, 'Available'),
 ('605', 6, 'Available');
 
-INSERT INTO Services (ServiceName, Description, Price) VALUES
-('Room Service', 'In-room dining service', 1467.50),
-('Laundry', 'Laundry and dry cleaning service', 880.50),
-('Mini Bar', 'In-room refreshments', 1761.00),
-('Gym Access', '24-hour fitness center access', 880.50),
-('Spa Treatment', 'Relaxing spa and massage services', 4696.00),
-('Airport Transfer', 'Transportation to/from airport', 2935.00),
-('Breakfast', 'Continental breakfast', 1174.00),
-('Lunch', 'Lunch service', 2054.50),
-('Dinner', 'Dinner service', 2641.50),
-('Wi-Fi Premium', 'High-speed internet access', 587.00),
-('Parking', 'Secure parking service', 880.50);
+INSERT INTO Services (ServiceName, Description, Price, ServiceCategory) VALUES
+-- DINING & F&B (Food & Beverage)
+('Breakfast Buffet', 'Daily international breakfast buffet per person', 850.00, 'Dining'),
+('Filipino Breakfast', 'Tapsilog, Longsilog, or Tocilog with coffee', 450.00, 'Dining'),
+('Club Sandwich', 'Triple-decker sandwich with fries', 550.00, 'Room Service'),
+('Crispy Pata Platter', 'Deep-fried pork knuckles (Good for 2-3)', 1250.00, 'Room Service'),
+('Halo-Halo Special', 'Traditional shaved ice dessert with ube ice cream', 350.00, 'Room Service'),
+('San Miguel Bucket', 'Bucket of 6 local beers', 750.00, 'Mini Bar'),
+('Bottled Water (L)', '1 Liter premium mineral water', 120.00, 'Mini Bar'),
+('Mini Bar - Soda', 'Canned soda (Coke/Sprite/Royal)', 150.00, 'Mini Bar'),
+('Mini Bar - Chips', 'Imported potato chips', 200.00, 'Mini Bar'),
+
+-- WELLNESS & RECREATION
+('Hilot Massage', 'Traditional Filipino massage (60 mins)', 1800.00, 'Spa/Wellness'),
+('Swedish Massage', 'Relaxing oil massage (60 mins)', 1500.00, 'Spa/Wellness'),
+('Deep Tissue Massage', 'Therapeutic muscle relief (90 mins)', 2500.00, 'Spa/Wellness'),
+('Gym Day Pass', 'Access to fitness center for non-registered guests', 500.00, 'Recreation'),
+('Pool Cabana Rental', 'Private cabana rental with towel service (4 hours)', 1200.00, 'Recreation'),
+
+-- HOUSEKEEPING & AMENITIES
+('Extra Bed', 'Roll-away bed with linens per night', 1500.00, 'Housekeeping'),
+('Laundry - Wash & Fold', 'Regular laundry service (per kg)', 250.00, 'Laundry'),
+('Dry Cleaning - Suit', 'Professional dry cleaning for suit/barong', 800.00, 'Laundry'),
+('Pressing Service', 'Ironing service per item', 150.00, 'Laundry'),
+('Lost Key Card Fee', 'Replacement for lost or damaged key card', 500.00, 'Miscellaneous'),
+('Late Check-out', 'Extension of stay until 6:00 PM', 2000.00, 'Miscellaneous'),
+
+-- TRANSPORT & BUSINESS
+('Airport Transfer (Sedan)', 'Pick-up/Drop-off NAIA Terminals (Max 3 pax)', 2500.00, 'Transportation'),
+('Airport Transfer (Van)', 'Pick-up/Drop-off NAIA Terminals (Max 8 pax)', 4500.00, 'Transportation'),
+('Car Rental with Driver', 'City usage per 8 hours', 6000.00, 'Transportation'),
+('Valet Parking', 'Overnight valet parking fee', 300.00, 'Parking'),
+('Conference Room A', 'Function room rental per hour', 3500.00, 'Business Center'),
+('Printing Service', 'Document printing (Color, per page)', 25.00, 'Business Center');
 
 --INSERT INTO Reservations (GuestID, RoomID, CheckInDate, CheckOutDate, Status, CreatedBy) VALUES
 --(1, 1, '2025-11-10', '2025-11-13', 'Confirmed', 2),

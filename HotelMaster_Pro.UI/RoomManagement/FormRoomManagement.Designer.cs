@@ -116,7 +116,7 @@
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvRoomDetails);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(575, 264);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(567, 249);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -138,7 +138,7 @@
             this.dgvRoomDetails.Name = "dgvRoomDetails";
             this.dgvRoomDetails.RowHeadersWidth = 51;
             this.dgvRoomDetails.RowTemplate.Height = 24;
-            this.dgvRoomDetails.Size = new System.Drawing.Size(565, 234);
+            this.dgvRoomDetails.Size = new System.Drawing.Size(557, 219);
             this.dgvRoomDetails.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRoomDetails.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRoomDetails.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -154,7 +154,7 @@
             // kryptonGroupBox3.Panel
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvRoomTypeList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(489, 264);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(485, 249);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -176,7 +176,7 @@
             this.dgvRoomTypeList.Name = "dgvRoomTypeList";
             this.dgvRoomTypeList.RowHeadersWidth = 51;
             this.dgvRoomTypeList.RowTemplate.Height = 24;
-            this.dgvRoomTypeList.Size = new System.Drawing.Size(479, 234);
+            this.dgvRoomTypeList.Size = new System.Drawing.Size(475, 219);
             this.dgvRoomTypeList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRoomTypeList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRoomTypeList.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -189,7 +189,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1089, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1077, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 10;
             // 
@@ -331,7 +331,7 @@
             // btnAddRoomType
             // 
             this.btnAddRoomType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddRoomType.Location = new System.Drawing.Point(957, 11);
+            this.btnAddRoomType.Location = new System.Drawing.Point(945, 11);
             this.btnAddRoomType.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddRoomType.Name = "btnAddRoomType";
             this.btnAddRoomType.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
@@ -355,9 +355,9 @@
             this.panelFooter.Controls.Add(this.txtSearch);
             this.panelFooter.Controls.Add(this.btnNew);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 449);
+            this.panelFooter.Location = new System.Drawing.Point(0, 434);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1089, 60);
+            this.panelFooter.Size = new System.Drawing.Size(1077, 60);
             this.panelFooter.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
             this.panelFooter.TabIndex = 44;
             // 
@@ -368,7 +368,7 @@
             this.panelMain.Location = new System.Drawing.Point(0, 175);
             this.panelMain.Name = "panelMain";
             this.panelMain.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
-            this.panelMain.Size = new System.Drawing.Size(1089, 274);
+            this.panelMain.Size = new System.Drawing.Size(1077, 259);
             this.panelMain.TabIndex = 45;
             // 
             // kryptonSplitContainer1
@@ -384,8 +384,8 @@
             // kryptonSplitContainer1.Panel2
             // 
             this.kryptonSplitContainer1.Panel2.Controls.Add(this.kryptonGroupBox3);
-            this.kryptonSplitContainer1.Size = new System.Drawing.Size(1069, 264);
-            this.kryptonSplitContainer1.SplitterDistance = 575;
+            this.kryptonSplitContainer1.Size = new System.Drawing.Size(1057, 249);
+            this.kryptonSplitContainer1.SplitterDistance = 567;
             this.kryptonSplitContainer1.TabIndex = 0;
             // 
             // kryptonGroupBox7
@@ -587,7 +587,7 @@
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 48);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(10, 3, 10, 3);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(1089, 127);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(1077, 127);
             this.flowLayoutPanel1.TabIndex = 43;
             this.flowLayoutPanel1.WrapContents = false;
             // 
@@ -596,14 +596,13 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1097, 520);
+            this.ClientSize = new System.Drawing.Size(1077, 494);
             this.ControlBox = false;
             this.Controls.Add(this.panelMain);
             this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.kryptonPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Location = new System.Drawing.Point(0, 0);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.MinimizeBox = false;

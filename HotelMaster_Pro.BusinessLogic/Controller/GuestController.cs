@@ -78,7 +78,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         }
         public async Task<List<string>> GetDistinctGuestValues(string columnName)
         {
-            var allowedColumns = new List<string> { "Gender", "Phone", "YearOfBirth" };
+            var allowedColumns = new List<string> { "Gender", "Phone", "Email" };
             if (!allowedColumns.Contains(columnName)) throw new ArgumentException("Invalid column name for filtering."); 
             return await _guestRepository.GetDistinctValues(columnName);
         }
@@ -105,9 +105,9 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                         safeColumnName = "Phone";
                         parameters.Add(new SqlParameter("@FilterValue", filterValue));
                         break;
-                    case "YearOfBirth":
-                        conditions.Add("YEAR(DateOfBirth) = @FilterValue");
-                        parameters.Add(new SqlParameter("@FilterValue", Convert.ToInt32(filterValue)));
+                    case "Email":
+                        conditions.Add("Email = @FilterValue");
+                        parameters.Add(new SqlParameter("@FilterValue", filterValue));
                         break;
                 }
                 if (!string.IsNullOrEmpty(safeColumnName)) conditions.Add($"{safeColumnName} = @FilterValue"); 

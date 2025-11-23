@@ -40,7 +40,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     var query = new StringBuilder();
                     query.Append("SELECT * FROM Services ");
                     query.Append("WHERE ServiceName LIKE @SearchTerm ");
-                    query.Append("OR Description LIKE @SearchTerm ");
+                    query.Append("OR ServiceCategory LIKE @SearchTerm ");
                     query.Append("OR Price LIKE @SearchTerm ");
                     var parameters = new List<SqlParameter>
                     {
@@ -96,6 +96,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         var parameters = new List<SqlParameter>
                         {
                             new SqlParameter("@ServiceName", newService.ServiceName),
+                            new SqlParameter("@ServiceCategory", newService.ServiceCategory),
                             new SqlParameter("@Description", newService.Description),
                             new SqlParameter("@Price", newService.Price)
                         };
@@ -110,6 +111,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         {
                             new SqlParameter("@ServiceID", newService.ServiceID),
                             new SqlParameter("@ServiceName", newService.ServiceName),
+                            new SqlParameter("@ServiceCategory", newService.ServiceCategory),
                             new SqlParameter("@Description", newService.Description),
                             new SqlParameter("@Price", newService.Price)
                         };

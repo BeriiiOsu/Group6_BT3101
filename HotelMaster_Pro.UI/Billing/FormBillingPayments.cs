@@ -1,10 +1,13 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
+using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -20,7 +23,7 @@ namespace HotelMaster_Pro.UI.Billing
         {
             InitializeComponent();
             btnCharge.Visible = false;
-            btnExportExcel.Visible = false;
+            //btnExportExcel.Visible = false;
             btnExportPDF.Visible = false;
         }
         public FormBillingPayments(int reservationId) : this() { this.reservationId = reservationId; }
@@ -124,7 +127,8 @@ namespace HotelMaster_Pro.UI.Billing
             // Setup Billing Grid
             dgvBillingItems.ReadOnly = true;
             dgvBillingItems.AllowUserToAddRows = false;
-            dgvBillingItems.MultiSelect = false;
+            dgvBillingItems.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvBillingItems.MultiSelect = true;
             if (dgvBillingItems.Columns.Count > 0)
             {
                 dgvBillingItems.Columns["BillingID"].Visible = false;
@@ -164,11 +168,11 @@ namespace HotelMaster_Pro.UI.Billing
         }
         private void ClearReservationInto()
         {
-            lblGuestValue.Text = "N/A";
-            lblRoomValue.Text = "N/A";
-            lblCheckInValue.Text = "N/A";
-            lblCheckOutValue.Text = "N/A";
-            lblStatusValue.Text = "N/A";
+            lblGuestValue.Text = "-";
+            lblRoomValue.Text = "-";
+            lblCheckInValue.Text = "-";
+            lblCheckOutValue.Text = "-";
+            lblStatusValue.Text = "-";
         }
         private void ClearFields()
         {
@@ -233,15 +237,47 @@ namespace HotelMaster_Pro.UI.Billing
             {
                 if (!billingController.ValidteRow(dgvBillingItems.CurrentRow)) return;
 
-                int billingId = Convert.ToInt32(dgvBillingItems.CurrentRow.Cells["BillingID"].Value);
-                decimal amount = Convert.ToDecimal(dgvBillingItems.CurrentRow.Cells["Amount"].Value);
-                string description = dgvBillingItems.CurrentRow.Cells["Description"].Value?.ToString();
-
-                FormPayment formPayment = new FormPayment(billingId, amount, description);
-                if(formPayment.ShowDialog() == DialogResult.OK)
+                if(dgvBillingItems.SelectedRows.Count == 1)
                 {
-                    await UpdateBilingInfo(reservationId);
-                    MessageBox.Show("Payment processed successfully!", "Payment Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    int billingId = Convert.ToInt32(dgvBillingItems.CurrentRow.Cells["BillingID"].Value);
+                    decimal amount = Convert.ToDecimal(dgvBillingItems.CurrentRow.Cells["Amount"].Value);
+                    string description = dgvBillingItems.CurrentRow.Cells["Description"].Value?.ToString();
+
+                    FormPayment formPayment = new FormPayment(billingId, amount, description);
+                    if (formPayment.ShowDialog() == DialogResult.OK)
+                    {
+                        await UpdateBilingInfo(reservationId);
+                        await Logs.LogInformationAsync($"Processed payment for Billing ID: {billingId}, Amount: ₱{amount:N2}");
+                        MessageBox.Show("Payment processed successfully!", "Payment Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    List<BillingPaymentItem> billingPaymentItems = new List<BillingPaymentItem>();
+                    decimal totalBatchAmount = 0;
+                    var desc = new StringBuilder();
+                    foreach (DataGridViewRow row in dgvBillingItems.SelectedRows)
+                    {
+                        if (row.Cells["BillingStatus"].Value?.ToString() == "Unpaid")
+                        {
+                            billingPaymentItems.Add(new BillingPaymentItem
+                            {
+                                BillingID = Convert.ToInt32(row.Cells["BillingID"].Value),
+                                Amount = Convert.ToDecimal(row.Cells["Amount"].Value)
+                            });
+                            desc.AppendLine(row.Cells["Description"].Value?.ToString());
+                            totalBatchAmount += Convert.ToDecimal(row.Cells["Amount"].Value);
+                        }
+                        
+                    }
+                    FormPayment formPayment = new FormPayment(billingPaymentItems, totalBatchAmount, desc.ToString());
+                    if (formPayment.ShowDialog() == DialogResult.OK)
+                    {
+                        await UpdateBilingInfo(reservationId);
+                        await Logs.LogInformationAsync($"Processed batch payment for {billingPaymentItems.Count} items. Total Amount: ₱{totalBatchAmount:N2}");
+                        MessageBox.Show("Batch payment processed successfully!", "Payment Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    billingPaymentItems.Clear();
                 }
             }
             catch (Exception ex)
@@ -268,7 +304,7 @@ namespace HotelMaster_Pro.UI.Billing
                 reservationId = (int)cbReservation.SelectedValue;
                 await UpdateBilingInfo(reservationId);
                 btnCharge.Visible = true;
-                btnExportExcel.Visible = true;
+                //btnExportExcel.Visible = true;
                 btnExportPDF.Visible = true;
             }
         }
@@ -278,12 +314,32 @@ namespace HotelMaster_Pro.UI.Billing
             KryptonDataGridView dgv = sender as KryptonDataGridView;
             if (e.RowIndex >= 0 && e.Button == MouseButtons.Right)
             {
-                dgv.ClearSelection();
-                dgv.Rows[e.RowIndex].Selected = true;
-                dgv.CurrentCell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                //dgv.ClearSelection();
+                //dgv.Rows[e.RowIndex].Selected = true;
+                //dgv.CurrentCell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                DataGridViewRow clickedRow = dgv.Rows[e.RowIndex];
+                if (!clickedRow.Selected)
+                {
+                    dgv.ClearSelection();
+                    clickedRow.Selected = true;
+                    dgv.CurrentCell = clickedRow.Cells[e.ColumnIndex];
+                }
+                bool hasUnpaidItems = false;
+                foreach (DataGridViewRow row in dgv.SelectedRows)
+                {
+                    if (row.Cells["BillingStatus"].Value.ToString().Equals("Unpaid"))
+                    {
+                        hasUnpaidItems = true;
+                        break;
+                    }
+                }
+                if (hasUnpaidItems)
+                    processPaymentToolStripMenuItem.Visible = true;
+                else
+                    processPaymentToolStripMenuItem.Visible = false;
 
-                if (!dgv.Rows[e.RowIndex].Cells["BillingStatus"].Value.ToString().Equals("Unpaid")) processPaymentToolStripMenuItem.Visible = false;
-                else processPaymentToolStripMenuItem.Visible = true;
+                //if (!dgv.Rows[e.RowIndex].Cells["BillingStatus"].Value.ToString().Equals("Unpaid")) processPaymentToolStripMenuItem.Visible = false;
+                //else processPaymentToolStripMenuItem.Visible = true;
                 cmsBillingItems.Show(Cursor.Position);
             }
         }
@@ -308,24 +364,24 @@ namespace HotelMaster_Pro.UI.Billing
                 );
         }
 
-        private void btnExportExcel_Click(object sender, EventArgs e)
-        {
-            BillingController billingController = new BillingController();
-            if (!billingController.ValidateReservationId(reservationId)) return;
-            Functions.ExportToExcelBilling(
-                reservationId,
-                this.Cursor,
-                lblGuestValue.Text,
-                lblRoomValue.Text,
-                lblCheckInValue.Text,
-                lblCheckOutValue.Text,
-                lblStatusValue.Text,
-                billingTable,
-                paymentsTable,
-                lblTotalChargesValue.Text,
-                lblTotalPaidValue.Text,
-                lblTotalBalanceValue.Text
-                );
-        }
+        //private void btnExportExcel_Click(object sender, EventArgs e)
+        //{
+        //    BillingController billingController = new BillingController();
+        //    if (!billingController.ValidateReservationId(reservationId)) return;
+        //    Functions.ExportToExcelBilling(
+        //        reservationId,
+        //        this.Cursor,
+        //        lblGuestValue.Text,
+        //        lblRoomValue.Text,
+        //        lblCheckInValue.Text,
+        //        lblCheckOutValue.Text,
+        //        lblStatusValue.Text,
+        //        billingTable,
+        //        paymentsTable,
+        //        lblTotalChargesValue.Text,
+        //        lblTotalPaidValue.Text,
+        //        lblTotalBalanceValue.Text
+        //        );
+        //}
     }
 }
