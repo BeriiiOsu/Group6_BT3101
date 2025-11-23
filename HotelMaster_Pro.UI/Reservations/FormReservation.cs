@@ -171,7 +171,23 @@ namespace HotelMaster_Pro.UI.Reservations
             ReservationController reservationController = new ReservationController();
             try
             {
-                await reservationController.CancelBooking("Cancelled", _selectedReservationId);
+                //await reservationController.CancelBooking("Cancelled", _selectedReservationId);
+                DataTable table = await reservationController.GetReservationById(_selectedReservationId);
+                if(table.Rows.Count == 0)
+                {
+                    MessageBox.Show("Reservation not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                DataRow row = table.Rows[0];
+                string guestName = row["GuestName"].ToString();
+                string email = row["Email"].ToString();
+                string roomNumber = row["RoomNumber"].ToString();
+                decimal totalPaid = row["Amount"] != DBNull.Value ? Convert.ToDecimal(row["Amount"]) : 0;
+                FormCancellation formCancellation = new FormCancellation(_selectedReservationId, guestName, email, roomNumber, totalPaid);
+                if(formCancellation.ShowDialog() == DialogResult.OK)
+                {
+                    await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Cancelled reservation ID {_selectedReservationId} for guest '{guestName}'");
+                }
                 await LoadReservations();
             }catch(Exception ex)
             {
@@ -213,7 +229,7 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 //confirmBookingToolStripMenuItem.Visible = (status == "Pending");
 
-                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Reserved" || status == "AwaitingCheckIn");
+                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Confirmed" || status == "AwaitingCheckIn");
 
                 editToolStripMenuItem.Visible = (status == "Pending" || status == "CheckedIn");
 

@@ -151,6 +151,12 @@
     <Compile Include="FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reservations\FormCancellation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reservations\FormCancellation.Designer.cs">
+      <DependentUpon>FormCancellation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reservations\FormTransferRoom.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -271,6 +277,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reservations\FormAddReservations.resx">
       <DependentUpon>FormAddReservations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reservations\FormCancellation.resx">
+      <DependentUpon>FormCancellation.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reservations\FormOverdueCheckouts.resx">
       <DependentUpon>FormOverdueCheckouts.cs</DependentUpon>
