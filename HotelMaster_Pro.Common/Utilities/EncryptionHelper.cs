@@ -7,7 +7,7 @@ namespace HotelMaster_Pro.Common.Utilities
 {
     public static class EncryptionHelper
     {
-        public static string EncryptPassword(string text)
+        public static string EncryptText(string text)
         {
             if(string.IsNullOrEmpty(text)) throw new ArgumentException(nameof(text));
 
@@ -35,7 +35,7 @@ namespace HotelMaster_Pro.Common.Utilities
             }
         }
 
-        public static string DecryptPassword(string text)
+        public static string DecryptText(string text)
         {
             if (string.IsNullOrEmpty(text)) throw new ArgumentNullException(nameof(text));
 

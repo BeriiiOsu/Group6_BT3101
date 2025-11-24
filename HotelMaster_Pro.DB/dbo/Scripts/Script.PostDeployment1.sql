@@ -10,12 +10,12 @@ Post-Deployment Script Template
 --------------------------------------------------------------------------------------
 */
 INSERT INTO Users (Username, Password, FullName, Role, IsActive) VALUES
-('GaryAdmin', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
-('PatrickAdmin', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
-('ChrisAdmin', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
-('Garyfrontdesk', '24apQePBGsENIQ3QUcpbJQ==', 'Gary Aguilar', 'FrontDesk', 1),
-('Patrickfrontdesk', '24apQePBGsENIQ3QUcpbJQ==', 'John Patrick Admana', 'FrontDesk', 1),
-('Chrisfrontdesk', '24apQePBGsENIQ3QUcpbJQ==', 'Christine Sandoval', 'FrontDesk', 1);
+('pK9h2XUr+RYAMvwlnfNTpQ==', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
+('zQLrRMTbaT4gjGEkHYaPrA==', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
+('pYZd90y1FVid5Mf80ocnUg==', 'lxexlsZBhD2qh8//mHb2hg==', 'System Administrator', 'Admin', 1),
+('HpVN6DoVEiU2bxSRBYfQIw==', '24apQePBGsENIQ3QUcpbJQ==', 'Gary Aguilar', 'FrontDesk', 1),
+('Ue8I5/92aevGxAeuhInZnEccBhOiIegzJIUFAFfQko8=', '24apQePBGsENIQ3QUcpbJQ==', 'John Patrick Admana', 'FrontDesk', 1),
+('1soUygs+r+jpYpRX1x9JxA==', '24apQePBGsENIQ3QUcpbJQ==', 'Christine Sandoval', 'FrontDesk', 1);
 
 INSERT INTO [dbo].[Guests] (FirstName, LastName, DateOfBirth, Gender, Phone, Email, [Address], EmergencyContact)
 VALUES

@@ -49,8 +49,8 @@ namespace HotelMaster_Pro.UI.User
             try
             {
                 selectedUserId = Convert.ToInt32(userDataRow.Cells["UserID"].Value);
-                txtUsername.Text = userDataRow.Cells["Username"].Value?.ToString() ?? "";
-                txtPassword.Text = EncryptionHelper.DecryptPassword(userDataRow.Cells["Password"].Value?.ToString());
+                txtUsername.Text = EncryptionHelper.DecryptText(userDataRow.Cells["Username"].Value?.ToString() ?? "");
+                txtPassword.Text = EncryptionHelper.DecryptText(userDataRow.Cells["Password"].Value?.ToString());
                 txtFullName.Text = userDataRow.Cells["FullName"].Value?.ToString() ?? "";
 
                 string roleValue = userDataRow.Cells["Role"].Value?.ToString() ?? "";

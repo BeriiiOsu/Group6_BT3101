@@ -1212,7 +1212,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 emailBody = emailBody.Replace("[Total_Amount]", $"₱ {totalAmountFormatted}");
 
                 var message = new MimeMessage();
-                message.From.Add(new MailboxAddress("HotelMaster Pro", EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL)));
+                message.From.Add(new MailboxAddress("HotelMaster Pro", EncryptionHelper.DecryptText(Properties.Settings.Default.SYSTEM_EMAIL)));
                 message.To.Add(new MailboxAddress("", emailAddress));
                 message.Subject = "Reservation Confirmation";
 
@@ -1225,7 +1225,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 using (var client = new SmtpClient())
                 {
                     await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
-                    await client.AuthenticateAsync(EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL),EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_PASSWORD));
+                    await client.AuthenticateAsync(EncryptionHelper.DecryptText(Properties.Settings.Default.SYSTEM_EMAIL),EncryptionHelper.DecryptText(Properties.Settings.Default.SYSTEM_PASSWORD));
                     await client.SendAsync(message);
                     await client.DisconnectAsync(true);
                 }
@@ -1273,7 +1273,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 emailBody = emailBody.Replace("[Date_Cancelled]", DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt"));
 
                 var message = new MimeMessage();
-                message.From.Add(new MailboxAddress("HotelMaster Pro", EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL)));
+                message.From.Add(new MailboxAddress("HotelMaster Pro", EncryptionHelper.DecryptText(Properties.Settings.Default.SYSTEM_EMAIL)));
                 message.To.Add(new MailboxAddress("", emailAddress));
                 message.Subject = $"Cancellation Processed - Ref: {reservationId}";
 
@@ -1285,7 +1285,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 using (var client = new SmtpClient())
                 {
                     await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
-                    await client.AuthenticateAsync(EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_EMAIL), EncryptionHelper.DecryptPassword(Properties.Settings.Default.SYSTEM_PASSWORD));
+                    await client.AuthenticateAsync(EncryptionHelper.DecryptText(Properties.Settings.Default.SYSTEM_EMAIL), EncryptionHelper.DecryptText(Properties.Settings.Default.SYSTEM_PASSWORD));
                     await client.SendAsync(message);
                     await client.DisconnectAsync(true);
                 }
