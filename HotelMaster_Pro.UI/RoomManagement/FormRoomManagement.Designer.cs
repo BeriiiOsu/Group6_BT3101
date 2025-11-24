@@ -44,11 +44,6 @@
             this.editRT = new System.Windows.Forms.ToolStripMenuItem();
             this.deleteRT = new System.Windows.Forms.ToolStripMenuItem();
             this.copyRT = new System.Windows.Forms.ToolStripMenuItem();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnNew = new Krypton.Toolkit.KryptonButton();
-            this.txtSearch = new Krypton.Toolkit.KryptonTextBox();
-            this.btnAddRoomType = new Krypton.Toolkit.KryptonButton();
-            this.panelFooter = new Krypton.Toolkit.KryptonPanel();
             this.panelMain = new Krypton.Toolkit.KryptonPanel();
             this.kryptonSplitContainer1 = new Krypton.Toolkit.KryptonSplitContainer();
             this.kryptonGroupBox7 = new Krypton.Toolkit.KryptonGroupBox();
@@ -64,6 +59,10 @@
             this.label5 = new System.Windows.Forms.Label();
             this.lblTotalTypes = new System.Windows.Forms.Label();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panelFooter = new Krypton.Toolkit.KryptonPanel();
+            this.btnAddRoomType = new Krypton.Toolkit.KryptonButton();
+            this.txtSearch = new Krypton.Toolkit.KryptonTextBox();
+            this.btnNew = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2.Panel)).BeginInit();
             this.kryptonGroupBox2.Panel.SuspendLayout();
@@ -78,9 +77,6 @@
             this.kryptonPanel1.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
             this.contextMenuStrip2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.panelFooter)).BeginInit();
-            this.panelFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelMain)).BeginInit();
             this.panelMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer1)).BeginInit();
@@ -106,6 +102,8 @@
             this.kryptonGroupBox11.Panel.SuspendLayout();
             this.kryptonGroupBox11.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.panelFooter)).BeginInit();
+            this.panelFooter.SuspendLayout();
             this.SuspendLayout();
             // 
             // kryptonGroupBox2
@@ -116,7 +114,7 @@
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvRoomDetails);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(567, 249);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(631, 407);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -138,7 +136,7 @@
             this.dgvRoomDetails.Name = "dgvRoomDetails";
             this.dgvRoomDetails.RowHeadersWidth = 51;
             this.dgvRoomDetails.RowTemplate.Height = 24;
-            this.dgvRoomDetails.Size = new System.Drawing.Size(557, 219);
+            this.dgvRoomDetails.Size = new System.Drawing.Size(621, 377);
             this.dgvRoomDetails.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRoomDetails.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRoomDetails.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -154,7 +152,7 @@
             // kryptonGroupBox3.Panel
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvRoomTypeList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(485, 249);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(545, 407);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -176,7 +174,7 @@
             this.dgvRoomTypeList.Name = "dgvRoomTypeList";
             this.dgvRoomTypeList.RowHeadersWidth = 51;
             this.dgvRoomTypeList.RowTemplate.Height = 24;
-            this.dgvRoomTypeList.Size = new System.Drawing.Size(475, 219);
+            this.dgvRoomTypeList.Size = new System.Drawing.Size(535, 377);
             this.dgvRoomTypeList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvRoomTypeList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvRoomTypeList.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -189,7 +187,7 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1077, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1201, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 10;
             // 
@@ -271,104 +269,14 @@
             this.copyRT.Text = "Copy";
             this.copyRT.Click += new System.EventHandler(this.copyRT_Click);
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pictureBox1.Image = global::HotelMaster_Pro.UI.Properties.Resources.hotelicon;
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(56, 60);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            // 
-            // btnNew
-            // 
-            this.btnNew.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnNew.Location = new System.Drawing.Point(318, 11);
-            this.btnNew.Margin = new System.Windows.Forms.Padding(2);
-            this.btnNew.Name = "btnNew";
-            this.btnNew.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
-            this.btnNew.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
-            this.btnNew.Size = new System.Drawing.Size(95, 38);
-            this.btnNew.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
-            this.btnNew.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnNew.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnNew.StateCommon.Border.Rounding = 12F;
-            this.btnNew.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnNew.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNew.TabIndex = 40;
-            this.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnNew.Values.Text = "Add Room";
-            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.txtSearch.CueHint.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(106)))), ((int)(((byte)(129)))));
-            this.txtSearch.CueHint.CueHintText = "Search Room";
-            this.txtSearch.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearch.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.txtSearch.Location = new System.Drawing.Point(62, 11);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(251, 38);
-            this.txtSearch.StateActive.Border.Color1 = System.Drawing.Color.Black;
-            this.txtSearch.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
-            this.txtSearch.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
-            this.txtSearch.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.txtSearch.StateCommon.Border.Rounding = 8F;
-            this.txtSearch.StateCommon.Border.Width = 1;
-            this.txtSearch.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
-            this.txtSearch.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.txtSearch.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.txtSearch.TabIndex = 39;
-            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
-            // 
-            // btnAddRoomType
-            // 
-            this.btnAddRoomType.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddRoomType.Location = new System.Drawing.Point(945, 11);
-            this.btnAddRoomType.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAddRoomType.Name = "btnAddRoomType";
-            this.btnAddRoomType.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
-            this.btnAddRoomType.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
-            this.btnAddRoomType.Size = new System.Drawing.Size(111, 38);
-            this.btnAddRoomType.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
-            this.btnAddRoomType.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
-            this.btnAddRoomType.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.btnAddRoomType.StateCommon.Border.Rounding = 12F;
-            this.btnAddRoomType.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
-            this.btnAddRoomType.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddRoomType.TabIndex = 42;
-            this.btnAddRoomType.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.btnAddRoomType.Values.Text = "Add Room Type";
-            this.btnAddRoomType.Click += new System.EventHandler(this.btnAddRoomType_Click);
-            // 
-            // panelFooter
-            // 
-            this.panelFooter.Controls.Add(this.pictureBox1);
-            this.panelFooter.Controls.Add(this.btnAddRoomType);
-            this.panelFooter.Controls.Add(this.txtSearch);
-            this.panelFooter.Controls.Add(this.btnNew);
-            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 434);
-            this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1077, 60);
-            this.panelFooter.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.panelFooter.TabIndex = 44;
-            // 
             // panelMain
             // 
             this.panelMain.Controls.Add(this.kryptonSplitContainer1);
             this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelMain.Location = new System.Drawing.Point(0, 175);
+            this.panelMain.Location = new System.Drawing.Point(0, 229);
             this.panelMain.Name = "panelMain";
             this.panelMain.Padding = new System.Windows.Forms.Padding(10, 0, 10, 10);
-            this.panelMain.Size = new System.Drawing.Size(1077, 259);
+            this.panelMain.Size = new System.Drawing.Size(1201, 417);
             this.panelMain.TabIndex = 45;
             // 
             // kryptonSplitContainer1
@@ -384,8 +292,8 @@
             // kryptonSplitContainer1.Panel2
             // 
             this.kryptonSplitContainer1.Panel2.Controls.Add(this.kryptonGroupBox3);
-            this.kryptonSplitContainer1.Size = new System.Drawing.Size(1057, 249);
-            this.kryptonSplitContainer1.SplitterDistance = 567;
+            this.kryptonSplitContainer1.Size = new System.Drawing.Size(1181, 407);
+            this.kryptonSplitContainer1.SplitterDistance = 631;
             this.kryptonSplitContainer1.TabIndex = 0;
             // 
             // kryptonGroupBox7
@@ -413,7 +321,7 @@
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.ForeColor = System.Drawing.Color.Black;
             this.label1.Location = new System.Drawing.Point(2, 9);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
@@ -460,7 +368,7 @@
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.ForeColor = System.Drawing.Color.Black;
             this.label2.Location = new System.Drawing.Point(2, 9);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
@@ -507,7 +415,7 @@
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.White;
+            this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.Location = new System.Drawing.Point(2, 9);
             this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
@@ -554,7 +462,7 @@
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.Transparent;
             this.label5.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.ForeColor = System.Drawing.Color.Black;
             this.label5.Location = new System.Drawing.Point(2, 9);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
@@ -587,16 +495,90 @@
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 48);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(10, 3, 10, 3);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(1077, 127);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(1201, 121);
             this.flowLayoutPanel1.TabIndex = 43;
             this.flowLayoutPanel1.WrapContents = false;
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Controls.Add(this.btnAddRoomType);
+            this.panelFooter.Controls.Add(this.txtSearch);
+            this.panelFooter.Controls.Add(this.btnNew);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelFooter.Location = new System.Drawing.Point(0, 169);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Size = new System.Drawing.Size(1201, 60);
+            this.panelFooter.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
+            this.panelFooter.TabIndex = 46;
+            // 
+            // btnAddRoomType
+            // 
+            this.btnAddRoomType.Location = new System.Drawing.Point(114, 11);
+            this.btnAddRoomType.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddRoomType.Name = "btnAddRoomType";
+            this.btnAddRoomType.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
+            this.btnAddRoomType.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnAddRoomType.Size = new System.Drawing.Size(111, 38);
+            this.btnAddRoomType.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
+            this.btnAddRoomType.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnAddRoomType.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnAddRoomType.StateCommon.Border.Rounding = 12F;
+            this.btnAddRoomType.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnAddRoomType.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddRoomType.TabIndex = 42;
+            this.btnAddRoomType.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnAddRoomType.Values.Text = "Add Room Type";
+            this.btnAddRoomType.Click += new System.EventHandler(this.btnAddRoomType_Click);
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.txtSearch.CueHint.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(106)))), ((int)(((byte)(129)))));
+            this.txtSearch.CueHint.CueHintText = "Search Room / RoomNumber / Status";
+            this.txtSearch.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearch.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.txtSearch.Location = new System.Drawing.Point(230, 11);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(280, 38);
+            this.txtSearch.StateActive.Border.Color1 = System.Drawing.Color.Black;
+            this.txtSearch.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
+            this.txtSearch.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
+            this.txtSearch.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.txtSearch.StateCommon.Border.Rounding = 8F;
+            this.txtSearch.StateCommon.Border.Width = 1;
+            this.txtSearch.StateCommon.Content.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(78)))), ((int)(((byte)(96)))));
+            this.txtSearch.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.txtSearch.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
+            this.txtSearch.TabIndex = 39;
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+            // 
+            // btnNew
+            // 
+            this.btnNew.Location = new System.Drawing.Point(15, 11);
+            this.btnNew.Margin = new System.Windows.Forms.Padding(2);
+            this.btnNew.Name = "btnNew";
+            this.btnNew.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
+            this.btnNew.OverrideDefault.Border.Color1 = System.Drawing.Color.Black;
+            this.btnNew.Size = new System.Drawing.Size(95, 38);
+            this.btnNew.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
+            this.btnNew.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Solid;
+            this.btnNew.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.btnNew.StateCommon.Border.Rounding = 12F;
+            this.btnNew.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
+            this.btnNew.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Arial Rounded MT Bold", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNew.TabIndex = 40;
+            this.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.btnNew.Values.Text = "Add Room";
+            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
             // 
             // FormRoomManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1077, 494);
+            this.ClientSize = new System.Drawing.Size(1201, 646);
             this.ControlBox = false;
             this.Controls.Add(this.panelMain);
             this.Controls.Add(this.panelFooter);
@@ -625,10 +607,6 @@
             this.kryptonPanel1.PerformLayout();
             this.contextMenuStrip1.ResumeLayout(false);
             this.contextMenuStrip2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.panelFooter)).EndInit();
-            this.panelFooter.ResumeLayout(false);
-            this.panelFooter.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.panelMain)).EndInit();
             this.panelMain.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer1.Panel1)).EndInit();
@@ -658,12 +636,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox11)).EndInit();
             this.kryptonGroupBox11.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.panelFooter)).EndInit();
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.PictureBox pictureBox1;
         private Krypton.Toolkit.KryptonPanel kryptonPanel1;
         private Krypton.Toolkit.KryptonLabel kryptonLabel1;
         private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox2;
@@ -679,10 +659,6 @@
         private System.Windows.Forms.ToolStripMenuItem editRT;
         private System.Windows.Forms.ToolStripMenuItem deleteRT;
         private System.Windows.Forms.ToolStripMenuItem copyRT;
-        private Krypton.Toolkit.KryptonButton btnNew;
-        private Krypton.Toolkit.KryptonTextBox txtSearch;
-        private Krypton.Toolkit.KryptonButton btnAddRoomType;
-        private Krypton.Toolkit.KryptonPanel panelFooter;
         private Krypton.Toolkit.KryptonPanel panelMain;
         private Krypton.Toolkit.KryptonSplitContainer kryptonSplitContainer1;
         private Krypton.Toolkit.KryptonGroupBox kryptonGroupBox7;
@@ -698,5 +674,9 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label lblTotalTypes;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private Krypton.Toolkit.KryptonPanel panelFooter;
+        private Krypton.Toolkit.KryptonButton btnAddRoomType;
+        private Krypton.Toolkit.KryptonTextBox txtSearch;
+        private Krypton.Toolkit.KryptonButton btnNew;
     }
 }
