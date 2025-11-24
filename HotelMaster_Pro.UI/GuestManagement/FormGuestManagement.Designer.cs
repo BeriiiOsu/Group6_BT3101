@@ -68,14 +68,14 @@
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(1473, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(1453, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 0;
             // 
             // kryptonLabel2
             // 
             this.kryptonLabel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel2.Location = new System.Drawing.Point(1215, 28);
+            this.kryptonLabel2.Location = new System.Drawing.Point(1195, 28);
             this.kryptonLabel2.Name = "kryptonLabel2";
             this.kryptonLabel2.Size = new System.Drawing.Size(258, 17);
             this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -104,7 +104,7 @@
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.kryptonPanel2);
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvGuestList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(1473, 658);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(1453, 658);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
@@ -127,7 +127,7 @@
             this.kryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel2.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel2.Name = "kryptonPanel2";
-            this.kryptonPanel2.Size = new System.Drawing.Size(1463, 84);
+            this.kryptonPanel2.Size = new System.Drawing.Size(1443, 84);
             this.kryptonPanel2.StateCommon.Color1 = System.Drawing.Color.Transparent;
             this.kryptonPanel2.TabIndex = 33;
             // 
@@ -155,7 +155,7 @@
             this.cbFilterValue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.cbFilterValue.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbFilterValue.DropDownWidth = 129;
-            this.cbFilterValue.Location = new System.Drawing.Point(1138, 16);
+            this.cbFilterValue.Location = new System.Drawing.Point(1118, 16);
             this.cbFilterValue.Name = "cbFilterValue";
             this.cbFilterValue.Size = new System.Drawing.Size(205, 33);
             this.cbFilterValue.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
@@ -169,7 +169,7 @@
             // kryptonLabel9
             // 
             this.kryptonLabel9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonLabel9.Location = new System.Drawing.Point(936, 33);
+            this.kryptonLabel9.Location = new System.Drawing.Point(916, 33);
             this.kryptonLabel9.Name = "kryptonLabel9";
             this.kryptonLabel9.Size = new System.Drawing.Size(54, 16);
             this.kryptonLabel9.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
@@ -194,7 +194,7 @@
             this.cbFilterColumn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.cbFilterColumn.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbFilterColumn.DropDownWidth = 129;
-            this.cbFilterColumn.Location = new System.Drawing.Point(996, 16);
+            this.cbFilterColumn.Location = new System.Drawing.Point(976, 16);
             this.cbFilterColumn.Name = "cbFilterColumn";
             this.cbFilterColumn.Size = new System.Drawing.Size(136, 33);
             this.cbFilterColumn.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
@@ -207,7 +207,7 @@
             // btnClear
             // 
             this.btnClear.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClear.Location = new System.Drawing.Point(1358, 14);
+            this.btnClear.Location = new System.Drawing.Point(1338, 14);
             this.btnClear.Margin = new System.Windows.Forms.Padding(2);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(95, 35);
@@ -225,7 +225,7 @@
             // txtSearch
             // 
             this.txtSearch.CueHint.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(106)))), ((int)(((byte)(129)))));
-            this.txtSearch.CueHint.CueHintText = "Search Guest";
+            this.txtSearch.CueHint.CueHintText = "Search Guest Name / Email / Phone";
             this.txtSearch.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearch.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.txtSearch.Location = new System.Drawing.Point(115, 11);
@@ -258,7 +258,7 @@
             this.dgvGuestList.Name = "dgvGuestList";
             this.dgvGuestList.RowHeadersWidth = 51;
             this.dgvGuestList.RowTemplate.Height = 24;
-            this.dgvGuestList.Size = new System.Drawing.Size(1463, 540);
+            this.dgvGuestList.Size = new System.Drawing.Size(1443, 540);
             this.dgvGuestList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvGuestList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvGuestList.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -306,7 +306,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(1473, 706);
+            this.ClientSize = new System.Drawing.Size(1453, 706);
             this.CloseBox = false;
             this.ControlBox = false;
             this.Controls.Add(this.kryptonGroupBox3);

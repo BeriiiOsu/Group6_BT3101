@@ -64,7 +64,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                         //CREATE USER
                         var parameters = new List<SqlParameter>
                 {
-                    new SqlParameter("@Username", newUser.username),
+                    new SqlParameter("@Username", EncryptionHelper.EncryptText(newUser.username)),
                     new SqlParameter("@Password", text),
                     new SqlParameter("@FullName", newUser.fullname),
                     new SqlParameter("@Role", newUser.role)

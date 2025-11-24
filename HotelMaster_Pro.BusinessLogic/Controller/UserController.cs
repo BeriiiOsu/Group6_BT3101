@@ -55,7 +55,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
                 throw new InvalidUsernameException();
             if (string.IsNullOrWhiteSpace(password))
                 throw new InvalidPasswordException();
-            return CheckUser(await userRepository.ValidateUser(username, EncryptionHelper.EncryptPassword(password)));
+            return CheckUser(await userRepository.ValidateUser(EncryptionHelper.EncryptText(username), EncryptionHelper.EncryptText(password)));
         }
 
         public bool ValidateAddUser(UserModel newUser, string text)
@@ -72,7 +72,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
 
         public async Task<string> SaveUser(UserModel newUser, string text)
         {
-            return await userRepository.SaveUser(newUser, EncryptionHelper.EncryptPassword(text));
+            return await userRepository.SaveUser(newUser, EncryptionHelper.EncryptText(text));
         }
 
         public async Task<DataTable> GetSearchUser(string searchTerm)

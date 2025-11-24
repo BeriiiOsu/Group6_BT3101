@@ -97,7 +97,9 @@ namespace HotelMaster_Pro.UI.RoomManagement
                 txtDescription.Text = row.Cells["Description"].Value?.ToString() ?? "";
                 numPricePerNight.Value = Convert.ToDecimal(row.Cells["PricePerNight"].Value);
                 numMaxOccupancy.Value = Convert.ToInt32(row.Cells["MaxOccupancy"].Value);
-            }catch(Exception e)
+                numNumBeds.Value = Convert.ToInt32(row.Cells["NumberOfBeds"].Value);
+            }
+            catch(Exception e)
             {
                 await Logs.LogErrorAsync($"Error displaying room type data: {e.Message}");  
                 MessageBox.Show($"An Error Occured: {e.Message}");
