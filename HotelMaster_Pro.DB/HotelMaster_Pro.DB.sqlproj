@@ -117,6 +117,7 @@
     <Build Include="dbo\StoredProcedure\usp_GetDetailsForEmail.sql" />
     <Build Include="dbo\StoredProcedure\usp_ProcessMultiplePayments.sql" />
     <Build Include="dbo\StoredProcedure\usp_ProcessCheckInStatusUpdates.sql" />
+    <Build Include="dbo\Tables\ReservationCompanions.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="dbo\Scripts\Script.PostDeployment1.sql" />

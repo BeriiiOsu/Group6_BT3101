@@ -2,8 +2,12 @@
 using HotelMaster_Pro.BusinessLogic.Repository;
 using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
+using Krypton.Toolkit;
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
@@ -266,7 +270,7 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             }
         }
 
-        public async Task<DataTable> GetReservationById(int selectedReservationId)
+        public async Task<DataTable>GetReservationById(int selectedReservationId)
         {
             if (selectedReservationId == 0) throw new Exception("Invalid ReservationID");
             _reservationRepository = new ReservationRepository();
@@ -275,6 +279,60 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             {
                 await Logs.LogErrorAsync($"Error getting reservation: {ex.Message}");
                 throw new Exception($"Error getting reservation: {ex.Message}");
+            }
+        }
+        public async Task AddCompanions(int reservationId, List<CompanionModel> companions)
+        {
+            if (companions == null || companions.Count == 0) return;
+
+            try { 
+                _reservationRepository = new ReservationRepository();
+                await _reservationRepository.AddCompanions(reservationId, companions); 
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error adding companions: {ex.Message}");
+                throw new Exception($"Error adding companions: {ex.Message}");
+            }
+        }
+
+        public bool ValidateCompanions(FlowLayoutPanel pnlCompanions)
+        {
+            foreach (KryptonGroupBox group in pnlCompanions.Controls.OfType<KryptonGroupBox>())
+            {
+                var txtName = group.Panel.Controls.OfType<KryptonTextBox>().FirstOrDefault(c => c.Name.StartsWith("txtCompName"));
+
+                if (txtName != null && string.IsNullOrWhiteSpace(txtName.Text))
+                {
+                    MessageBox.Show($"Please enter the Full Name for {group.Values.Heading}.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtName.Focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public async Task<DataTable> GetCompanions(int reservationId)
+        {
+            try { return await _reservationRepository.GetCompanions(reservationId); }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error retrieving companions: {ex.Message}");
+                throw new Exception($"Error retrieving companions: {ex.Message}");
+            }
+        }
+
+        public async Task<DataTable> GetCompanionGuestsByReservationId(int resId)
+        {
+            try 
+            {
+                _reservationRepository = new ReservationRepository();
+                return await _reservationRepository.GetCompanionGuestsByReservationId(resId);
+            }
+            catch (Exception ex)
+            {
+                await Logs.LogErrorAsync($"Error retrieving companion guests: {ex.Message}");
+                throw new Exception($"Error retrieving companion guests: {ex.Message}");
             }
         }
     }

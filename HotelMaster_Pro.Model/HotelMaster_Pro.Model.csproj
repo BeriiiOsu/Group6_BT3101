@@ -53,6 +53,7 @@
     <Compile Include="BillingModel.cs" />
     <Compile Include="BillingPaymentItem.cs" />
     <Compile Include="ChargeModel.cs" />
+    <Compile Include="CompanionModel.cs" />
     <Compile Include="GuestModel.cs" />
     <Compile Include="PaymentModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

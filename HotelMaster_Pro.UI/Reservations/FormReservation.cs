@@ -1,6 +1,5 @@
 ﻿using HotelMaster_Pro.BusinessLogic.Controller;
 using HotelMaster_Pro.Common.Utilities;
-using HotelMaster_Pro.UI.Billing;
 using Krypton.Toolkit;
 using System;
 using System.Data;
@@ -226,7 +225,7 @@ namespace HotelMaster_Pro.UI.Reservations
 
                 //confirmBookingToolStripMenuItem.Visible = (status == "Pending");
 
-                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Confirmed" || status == "AwaitingCheckIn");
+                cancelBookingToolStripMenuItem.Visible = (status == "Pending" || status == "Confirmed");
 
                 editToolStripMenuItem.Visible = (status == "Pending" || status == "CheckedIn");
 
@@ -296,8 +295,9 @@ namespace HotelMaster_Pro.UI.Reservations
                 string total = amount.ToString("C2", new System.Globalization.CultureInfo("fil-PH"));
 
                 string status = dgvReservations.CurrentRow.Cells["Status"].Value?.ToString() ?? "Unknown";
-                string createdBy = dgvReservations.CurrentRow.Cells["CreatedBy"].Value?.ToString() ?? SessionManager.CurrentUser.username;
+                string createdBy = dgvReservations.CurrentRow.Cells["CreatedBy"].Value?.ToString() ?? SessionManager.CurrentUser.fullname;
 
+                DataTable companion = await new ReservationController().GetCompanionGuestsByReservationId(resId);
                 Functions.ExportReservationToPdf(
                     resId,
                     guest,
@@ -308,13 +308,28 @@ namespace HotelMaster_Pro.UI.Reservations
                     nights,
                     total,
                     status,
-                    createdBy
+                    createdBy,
+                    companion
                 );
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error preparing data for print: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 await Logs.LogErrorAsync($"Error preparing reservation data for print: {ex.Message}");
+            }
+        }
+
+        private void viewDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_selectedReservationId == 0)
+            {
+                MessageBox.Show("Please select a reservation first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (FormReservationDetails detailsForm = new FormReservationDetails(_selectedReservationId))
+            {
+                detailsForm.ShowDialog();
             }
         }
     }
