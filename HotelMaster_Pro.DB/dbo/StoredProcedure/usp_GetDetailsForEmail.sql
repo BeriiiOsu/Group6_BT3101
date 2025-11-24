@@ -1,5 +1,5 @@
 ﻿CREATE PROCEDURE [dbo].[usp_GetDetailsForEmail]
-	 @BillingID int
+	 @BillingID INT
 AS
 	SELECT 
 		g.Email,
@@ -8,7 +8,10 @@ AS
 		r.CheckInDate,
 		r.CheckOutDate,
 		rt.RoomTypeName,
-		b.Amount
+		b.Amount,
+		(SELECT COUNT(*) 
+         FROM ReservationCompanions rc 
+         WHERE rc.ReservationID = r.ReservationID) AS 'NumberOfCompanions'
 	FROM Billing b
 	INNER JOIN Reservations r ON r.ReservationID = b.ReservationID
 	INNER JOIN Guests g ON g.GuestID = r.GuestID

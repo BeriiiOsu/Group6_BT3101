@@ -1,8 +1,11 @@
 ﻿using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -343,10 +346,17 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 	                                g.LastName + ', ' + g.FirstName AS 'GuestName',
                                     g.Email,
 	                                rm.RoomNumber,
-	                                b.Amount
+                                    rt.RoomTypeName,
+	                                b.Amount,
+                                    g.Phone,
+									r.CheckInDate,
+									r.CheckOutDate,
+									b.Amount,
+									r.Status
                                    FROM Reservations r
                                    INNER JOIN Guests g ON g.GuestID = r.GuestID
                                    INNER JOIN Rooms rm ON rm.RoomID = r.RoomID
+                                   INNER JOIN RoomTypes rt ON rt.RoomTypeID = rm.RoomTypeID
                                    INNER JOIN Billing b ON b.ReservationID = r.ReservationID
                                    WHERE r.ReservationID = @ReservationID");
 
@@ -360,6 +370,69 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                     await Logs.LogErrorAsync($"Error getting reservation by ID: {ex.Message}");
                     throw new Exception("Error getting reservation by ID.", ex);
                 }
+            }
+        }
+
+        public async Task AddCompanions(int reservationId, List<CompanionModel> companions)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                await dbUtil.BeginTransactionAsync();
+                try
+                {
+                    foreach (var person in companions)
+                    {
+                        string query = @"INSERT INTO ReservationCompanions (ReservationID, FullName, ContactNumber)
+                                             VALUES (@ReservationID, @FullName, @ContactNumber)";
+
+                        SqlParameter[] parameters = new SqlParameter[]
+                        {
+                                new SqlParameter("@ReservationID", reservationId),
+                                new SqlParameter("@FullName", person.FullName),
+                                new SqlParameter("@ContactNumber", person.ContactNumber)
+                        };
+                        await dbUtil.ExecuteNonQueryAsync(query, parameters);
+                    }
+                    dbUtil.CommitTransaction();
+                }
+                catch
+                {
+                    dbUtil.RollbackTransaction();
+                    throw;
+                }
+            }
+        }
+
+        public async Task<DataTable> GetCompanions(int reservationId)
+        {
+            using (var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                var query = new StringBuilder();
+                query.Append("SELECT FullName, ContactNumber FROM ReservationCompanions WHERE ReservationID = @ReservationID");
+
+                SqlParameter[] parameters = new SqlParameter[]
+                {
+                    new SqlParameter("@ReservationID", reservationId)
+                };
+
+                return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters); ;
+            }
+        }
+
+        public async Task<DataTable> GetCompanionGuestsByReservationId(int resId)
+        {
+            using(var dbUtil = new DatabaseUtil())
+            {
+                await dbUtil.OpenConnectionAsync();
+                var query = new StringBuilder();
+                query.Append("SELECT FullName, ContactNumber FROM ReservationCompanions WHERE ReservationID = @ReservationID");
+                SqlParameter[] parameters = new SqlParameter[]
+                {
+                    new SqlParameter("@ReservationID", resId)
+                };
+                return await dbUtil.ExecuteQueryAsync(query.ToString(), parameters);
             }
         }
     }

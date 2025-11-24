@@ -53,8 +53,9 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 DateTime checkOutDate = Convert.ToDateTime(row["CheckOutDate"]);
                 string roomType = row["RoomTypeName"].ToString();
                 decimal totalAmount = Convert.ToDecimal(row["Amount"]);
+                int numberOfGuests = Convert.ToInt32(row["NumberOfCompanions"]) + 1;
                 // Call email service to send confirmation email
-                await Functions.SendPaymentConfirmationEmail(email, reservationId, guestName, checkInDate, checkOutDate, roomType, totalAmount, cursor);
+                await Functions.SendPaymentConfirmationEmail(email, reservationId, guestName, checkInDate, checkOutDate, roomType, totalAmount, cursor, numberOfGuests);
             }
         }
 

@@ -62,6 +62,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.cmsRightClick = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cancelBookingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.printReservationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
@@ -101,7 +102,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.kryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
-            this.kryptonPanel1.Size = new System.Drawing.Size(993, 48);
+            this.kryptonPanel1.Size = new System.Drawing.Size(973, 48);
             this.kryptonPanel1.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel1.TabIndex = 12;
             // 
@@ -128,13 +129,13 @@ namespace HotelMaster_Pro.UI.Reservations
             this.kryptonPanel2.Name = "kryptonPanel2";
             this.kryptonPanel2.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueDarkMode;
             this.kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ControlGroupBox;
-            this.kryptonPanel2.Size = new System.Drawing.Size(993, 442);
+            this.kryptonPanel2.Size = new System.Drawing.Size(973, 416);
             this.kryptonPanel2.TabIndex = 13;
             // 
             // btnViewOverdue
             // 
             this.btnViewOverdue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnViewOverdue.Location = new System.Drawing.Point(857, 134);
+            this.btnViewOverdue.Location = new System.Drawing.Point(837, 134);
             this.btnViewOverdue.Margin = new System.Windows.Forms.Padding(2);
             this.btnViewOverdue.Name = "btnViewOverdue";
             this.btnViewOverdue.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(158)))), ((int)(((byte)(158)))), ((int)(((byte)(158)))));
@@ -155,7 +156,7 @@ namespace HotelMaster_Pro.UI.Reservations
             // btnNewReservation
             // 
             this.btnNewReservation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNewReservation.Location = new System.Drawing.Point(748, 134);
+            this.btnNewReservation.Location = new System.Drawing.Point(728, 134);
             this.btnNewReservation.Margin = new System.Windows.Forms.Padding(2);
             this.btnNewReservation.Name = "btnNewReservation";
             this.btnNewReservation.OverrideDefault.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(175)))), ((int)(((byte)(80)))));
@@ -206,7 +207,7 @@ namespace HotelMaster_Pro.UI.Reservations
             // kryptonGroupBox2.Panel
             // 
             this.kryptonGroupBox2.Panel.Controls.Add(this.dgvReservations);
-            this.kryptonGroupBox2.Size = new System.Drawing.Size(969, 253);
+            this.kryptonGroupBox2.Size = new System.Drawing.Size(949, 227);
             this.kryptonGroupBox2.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox2.StateCommon.Border.Rounding = 12F;
@@ -228,7 +229,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.dgvReservations.Name = "dgvReservations";
             this.dgvReservations.RowHeadersWidth = 51;
             this.dgvReservations.RowTemplate.Height = 24;
-            this.dgvReservations.Size = new System.Drawing.Size(959, 223);
+            this.dgvReservations.Size = new System.Drawing.Size(939, 197);
             this.dgvReservations.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvReservations.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvReservations.StateCommon.DataCell.Content.Font = new System.Drawing.Font("Arial", 11.25F);
@@ -248,7 +249,7 @@ namespace HotelMaster_Pro.UI.Reservations
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(10, 3, 10, 3);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(993, 127);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(973, 127);
             this.flowLayoutPanel1.TabIndex = 44;
             this.flowLayoutPanel1.WrapContents = false;
             // 
@@ -495,14 +496,14 @@ namespace HotelMaster_Pro.UI.Reservations
             // editToolStripMenuItem
             // 
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(163, 22);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.editToolStripMenuItem.Text = "Transfer Room";
             this.editToolStripMenuItem.Click += new System.EventHandler(this.transferRoomToolStripMenuItem_Click);
             // 
             // copyToolStripMenuItem
             // 
             this.copyToolStripMenuItem.Name = "copyToolStripMenuItem";
-            this.copyToolStripMenuItem.Size = new System.Drawing.Size(163, 22);
+            this.copyToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.copyToolStripMenuItem.Text = "Copy";
             this.copyToolStripMenuItem.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
             // 
@@ -510,33 +511,41 @@ namespace HotelMaster_Pro.UI.Reservations
             // 
             this.cmsRightClick.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cmsRightClick.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.viewDetailsToolStripMenuItem,
             this.cancelBookingToolStripMenuItem,
             this.editToolStripMenuItem,
             this.printReservationToolStripMenuItem,
             this.copyToolStripMenuItem});
             this.cmsRightClick.Name = "cmsRightClick";
-            this.cmsRightClick.Size = new System.Drawing.Size(164, 92);
+            this.cmsRightClick.Size = new System.Drawing.Size(181, 136);
             // 
             // cancelBookingToolStripMenuItem
             // 
             this.cancelBookingToolStripMenuItem.Name = "cancelBookingToolStripMenuItem";
-            this.cancelBookingToolStripMenuItem.Size = new System.Drawing.Size(163, 22);
+            this.cancelBookingToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.cancelBookingToolStripMenuItem.Text = "Cancel Booking";
             this.cancelBookingToolStripMenuItem.Click += new System.EventHandler(this.cancelBookingToolStripMenuItem_Click);
             // 
             // printReservationToolStripMenuItem
             // 
             this.printReservationToolStripMenuItem.Name = "printReservationToolStripMenuItem";
-            this.printReservationToolStripMenuItem.Size = new System.Drawing.Size(163, 22);
+            this.printReservationToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.printReservationToolStripMenuItem.Text = "Print Reservation";
             this.printReservationToolStripMenuItem.Click += new System.EventHandler(this.printReservationToolStripMenuItem_Click);
+            // 
+            // viewDetailsToolStripMenuItem
+            // 
+            this.viewDetailsToolStripMenuItem.Name = "viewDetailsToolStripMenuItem";
+            this.viewDetailsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.viewDetailsToolStripMenuItem.Text = "View Details";
+            this.viewDetailsToolStripMenuItem.Click += new System.EventHandler(this.viewDetailsToolStripMenuItem_Click);
             // 
             // FormReservation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(197)))), ((int)(((byte)(232)))));
-            this.ClientSize = new System.Drawing.Size(993, 490);
+            this.ClientSize = new System.Drawing.Size(973, 464);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel1);
@@ -618,5 +627,6 @@ namespace HotelMaster_Pro.UI.Reservations
         private Label label1;
         private Label lblAwaitingCheckins;
         private ToolStripMenuItem printReservationToolStripMenuItem;
+        private ToolStripMenuItem viewDetailsToolStripMenuItem;
     }
 }

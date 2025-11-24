@@ -3,7 +3,10 @@ using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -28,6 +31,7 @@ namespace HotelMaster_Pro.UI.Reservations
             lblHeader.Text = "Add Reservation";
             LoadDates();
             dtpCheckIn.MinDate = DateTime.Now;
+            numGuestCount.ValueChanged += NumGuestCount_ValueChanged;
             await LoadGuest();
             await ReservationDetails();            
         }
@@ -82,7 +86,38 @@ namespace HotelMaster_Pro.UI.Reservations
 
             await ReservationDetails();
         }
-        private async void cbRoom_SelectedIndexChangedAsync(object sender, EventArgs e) { await UpdateRoomInfo(); }
+        private async void cbRoom_SelectedIndexChangedAsync(object sender, EventArgs e) 
+        { 
+            await UpdateRoomInfo();
+            GetMaxGuestCount();
+            numGuestCount.Enabled = true;
+        }
+
+        private void GetMaxGuestCount()
+        {
+            if (cbRoom.SelectedIndex >= 0 && roomsTable != null && cbRoom.SelectedItem != null)
+            {
+                DataRowView selectedRow = (DataRowView)cbRoom.SelectedItem;
+                if (selectedRow != null)
+                {
+                    int maxGuests = Convert.ToInt32(selectedRow["MaxOccupancy"] ?? 1);
+                    numGuestCount.Maximum = maxGuests;
+                    if (numGuestCount.Value > maxGuests)
+                        numGuestCount.Value = maxGuests;
+                }
+                else
+                {
+                    numGuestCount.Maximum = 1;
+                    numGuestCount.Value = 1;
+                }
+            }
+            else
+            {
+                numGuestCount.Maximum = 1;
+                numGuestCount.Value = 1;
+            }
+        }
+
         private void dgvGuestView_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             KryptonDataGridView dgv = sender as KryptonDataGridView;
@@ -101,7 +136,7 @@ namespace HotelMaster_Pro.UI.Reservations
             cbStatus.Items.AddRange(status);
             cbStatus.SelectedIndex = 0;
             roomsTable = await reservationController.GetAvailableRooms(dtpCheckIn.Value, dtpCheckOut.Value);
-
+            
             if (roomsTable != null && roomsTable.Rows.Count > 0)
             {
                 cbRoom.DataSource = roomsTable;
@@ -232,7 +267,8 @@ namespace HotelMaster_Pro.UI.Reservations
             {
                 ReservationController reservationController = new ReservationController();
                 if (!reservationController.ValidatedReservation(lblGuestName.Text, cbRoom.Text)) return;
-                    ReservationModel rm = new ReservationModel()
+                if (!reservationController.ValidateCompanions(pnlCompanions)) return;
+                ReservationModel rm = new ReservationModel()
                     {
                         GuestId = selectedGuestId,
                         RoomId = int.Parse(cbRoom.SelectedValue.ToString()),
@@ -241,6 +277,10 @@ namespace HotelMaster_Pro.UI.Reservations
                         CreatedBy = SessionManager.CurrentUser.userId
                     };
                 NewReservationId = await reservationController.SaveReservationDetails(rm, lblGuestName.Text);
+                if (NewReservationId > 0)
+                {
+                    await SaveCompanions(NewReservationId);
+                }
                 this.DialogResult = DialogResult.OK;
             }
             catch(Exception ex)
@@ -249,5 +289,117 @@ namespace HotelMaster_Pro.UI.Reservations
                 await Logs.LogErrorAsync($"Error adding reservation: {ex.Message}");
             }
         }
+        #region Dynamic Companion Logic
+        private void NumGuestCount_ValueChanged(object sender, EventArgs e)
+        {
+            int count = (int)numGuestCount.Value;
+            GenerateCompanionFields(count);
+        }
+        private void GenerateCompanionFields(int count)
+        {
+            pnlCompanions.SuspendLayout();
+            pnlCompanions.Controls.Clear();
+
+            int companionCount = count - 1;
+
+            for (int i = 1; i <= companionCount; i++)
+            {
+                KryptonGroupBox group = new KryptonGroupBox();
+                group.Values.Heading = $"Companion #{i}";
+
+                group.Size = new Size(440, 135);
+
+                group.StateCommon.Back.Color1 = Color.FromArgb(111, 168, 220);
+                group.StateCommon.Border.Color1 = Color.Black;
+                group.StateCommon.Border.Rounding = 12F;
+                group.StateCommon.Border.Width = 1;
+                group.StateCommon.Content.ShortText.Color1 = Color.Black;
+                group.StateCommon.Content.ShortText.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular);
+
+                KryptonLabel lblName = new KryptonLabel()
+                {
+                    Text = "Full Name: *",
+                    Location = new Point(15, 16)
+                };
+                ApplyLabelStyle(lblName);
+
+                KryptonLabel lblPhone = new KryptonLabel()
+                {
+                    Text = "Contact #:",
+                    Location = new Point(15, 56)
+                };
+                ApplyLabelStyle(lblPhone);
+
+                KryptonTextBox txtName = new KryptonTextBox()
+                {
+                    Name = $"txtCompName_{i}",
+                    Location = new Point(110, 12),
+                    Size = new Size(290, 33)
+                };
+                ApplyTextBoxStyle(txtName);
+
+                KryptonTextBox txtPhone = new KryptonTextBox()
+                {
+                    Name = $"txtCompPhone_{i}",
+                    Location = new Point(110, 52),
+                    Size = new Size(290, 33)
+                };
+                ApplyTextBoxStyle(txtPhone);
+
+                group.Panel.Controls.Add(lblName);
+                group.Panel.Controls.Add(txtName);
+                group.Panel.Controls.Add(lblPhone);
+                group.Panel.Controls.Add(txtPhone);
+
+                pnlCompanions.Controls.Add(group);
+            }
+
+            pnlCompanions.ResumeLayout();
+        }
+
+        private void ApplyLabelStyle(KryptonLabel lbl)
+        {
+            lbl.StateCommon.ShortText.Color1 = Color.Black;
+            lbl.StateCommon.ShortText.Font = new Font("Arial", 9F, FontStyle.Regular);
+        }
+
+        private void ApplyTextBoxStyle(KryptonTextBox txt)
+        {
+            txt.StateActive.Border.Color1 = Color.Black;
+            txt.StateCommon.Back.Color1 = Color.FromArgb(240, 244, 248);
+            txt.StateCommon.Border.Color1 = Color.FromArgb(220, 228, 236);
+            txt.StateCommon.Border.DrawBorders = PaletteDrawBorders.Top | PaletteDrawBorders.Bottom | PaletteDrawBorders.Left | PaletteDrawBorders.Right;
+            txt.StateCommon.Border.Rounding = 8F;
+            txt.StateCommon.Border.Width = 1;
+            txt.StateCommon.Content.Color1 = Color.Black;
+            txt.StateCommon.Content.Font = new Font("Segoe UI", 11F);
+            txt.StateCommon.Content.Padding = new Padding(10, 5, 10, 5);
+        }
+        private async Task SaveCompanions(int reservationId)
+        {
+            var companions = new List<CompanionModel>();
+            foreach (KryptonGroupBox group in pnlCompanions.Controls.OfType<KryptonGroupBox>())
+            {
+                var txtName = group.Panel.Controls.OfType<KryptonTextBox>().FirstOrDefault(c => c.Name.StartsWith("txtCompName"));
+                var txtPhone = group.Panel.Controls.OfType<KryptonTextBox>().FirstOrDefault(c => c.Name.StartsWith("txtCompPhone"));
+
+                if (txtName != null && !string.IsNullOrWhiteSpace(txtName.Text))
+                {
+                    companions.Add(new CompanionModel
+                    {
+                        FullName = txtName.Text,
+                        ContactNumber = txtPhone?.Text ?? ""
+                    });
+                }
+            }
+
+            if (companions.Count > 0)
+            {
+                ReservationController controller = new ReservationController();
+                await controller.AddCompanions(reservationId, companions);
+            }
+        }
+
+        #endregion
     }
 }

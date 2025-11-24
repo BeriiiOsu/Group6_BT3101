@@ -12,7 +12,7 @@
        r.[Status],
        DATEDIFF(DAY, r.CheckInDate, r.CheckOutDate) AS Nights,
        rt.PricePerNight * DATEDIFF(DAY, r.CheckInDate, r.CheckOutDate) AS TotalAmount,
-	   u.Username + ' (' + u.[Role] + ')' AS 'CreatedBy'
+	   u.FullName + ' (' + u.[Role] + ')' AS 'CreatedBy'
     FROM Reservations r
     INNER JOIN Guests g ON r.GuestID = g.GuestID
     INNER JOIN Rooms rm ON r.RoomID = rm.RoomID

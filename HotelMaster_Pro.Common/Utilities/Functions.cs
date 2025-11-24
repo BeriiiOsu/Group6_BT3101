@@ -1,4 +1,5 @@
-﻿using iTextSharp.text;
+﻿using HotelMaster_Pro.Model;
+using iTextSharp.text;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -606,7 +607,8 @@ namespace HotelMaster_Pro.Common.Utilities
             string nights,
             string totalAmount,
             string status,
-            string createdBy
+            string createdBy,
+            DataTable companions = null
             )
         {
             try
@@ -686,8 +688,11 @@ namespace HotelMaster_Pro.Common.Utilities
                         mainTable.AddCell(c2);
                     }
 
+                    int totalGuests = 1 + (companions?.Rows.Count ?? 0);
+
                     AddRow("Reservation ID", reservationId.ToString());
-                    AddRow("Guest Name", guestName);
+                    AddRow("Main Guest", guestName);
+                    AddRow("Total Guests", $"{totalGuests} Person(s)");
                     AddRow("Room Number", roomNumber);
                     AddRow("Room Type", roomType);
                     AddRow("Check-In Date", checkIn);
@@ -696,6 +701,37 @@ namespace HotelMaster_Pro.Common.Utilities
                     AddRow("Total Amount", totalAmount);
 
                     document.Add(mainTable);
+
+                    if (companions != null && companions.Rows.Count > 0)
+                    {
+                        document.Add(new iTextSharp.text.Paragraph("\n"));
+                        var compHeader = new iTextSharp.text.Paragraph("ACCOMPANYING GUESTS", labelFont);
+                        compHeader.SpacingAfter = 5f;
+                        document.Add(compHeader);
+
+                        var compTable = new iTextSharp.text.pdf.PdfPTable(1);
+                        compTable.WidthPercentage = 100;
+                        compTable.DefaultCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                        compTable.DefaultCell.PaddingBottom = 5f;
+
+                        foreach (DataRow row in companions.Rows)
+                        {
+                            string fullName = row["FullName"]?.ToString() ?? "";
+
+                            if (!string.IsNullOrWhiteSpace(fullName))
+                            {
+                                string compText = $"• {fullName}";
+
+                                var cell = new iTextSharp.text.pdf.PdfPCell(new iTextSharp.text.Phrase(compText, contentFont));
+                                cell.Border = iTextSharp.text.Rectangle.BOTTOM_BORDER;
+                                cell.BorderColor = iTextSharp.text.BaseColor.LIGHT_GRAY;
+                                cell.PaddingBottom = 6f;
+                                cell.PaddingTop = 6f;
+                                compTable.AddCell(cell);
+                            }
+                        }
+                        document.Add(compTable);
+                    }
 
                     // FOOTER 
                     document.Add(new iTextSharp.text.Paragraph("\n\n\n"));
@@ -751,7 +787,6 @@ namespace HotelMaster_Pro.Common.Utilities
                 string filePath = SetPathBilling(lblGuestValue, reservationId);
                 if (string.IsNullOrEmpty(filePath)) return;
                 cursor = Cursors.WaitCursor;
-                //iTextSharp library
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     iTextSharp.text.Document document = new iTextSharp.text.Document(iTextSharp.text.PageSize.A4, 25, 25, 30, 30);
@@ -1191,7 +1226,8 @@ namespace HotelMaster_Pro.Common.Utilities
             DateTime checkOutDate,
             string roomTypeName,
             decimal totalAmount,
-            Cursor cursor
+            Cursor cursor,
+            int numberOfGuests
             )
         {
             cursor = Cursors.WaitCursor;
@@ -1207,7 +1243,7 @@ namespace HotelMaster_Pro.Common.Utilities
                 emailBody = emailBody.Replace("[Check_in_Date]", $"{checkInDate}");
                 emailBody = emailBody.Replace("[Check_out_Date]", $"{$"{checkOutDate}"}");
                 emailBody = emailBody.Replace("[Room_Type_Name]", $"{roomTypeName}");
-                //emailBody = emailBody.Replace("[Number_of_Guests]", "2");
+                emailBody = emailBody.Replace("[Number_of_Guests]", $"{numberOfGuests}");
                 string totalAmountFormatted = totalAmount.ToString("N2");
                 emailBody = emailBody.Replace("[Total_Amount]", $"₱ {totalAmountFormatted}");
 

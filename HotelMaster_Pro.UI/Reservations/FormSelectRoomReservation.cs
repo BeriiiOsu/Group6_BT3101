@@ -69,8 +69,12 @@ namespace HotelMaster_Pro.UI.Reservations
                 dgvRooms.Columns["RoomNumber"].HeaderText = "Room Number";
                 dgvRooms.Columns["RoomTypeName"].HeaderText = "Room Type";
 
+                dgvRooms.Columns["PricePerNight"].HeaderText = "Price/Night";
                 dgvRooms.Columns["PricePerNight"].DefaultCellStyle.Format = "C2";
                 dgvRooms.Columns["PricePerNight"].DefaultCellStyle.FormatProvider = new CultureInfo("fil-PH");
+                dgvRooms.Columns["MaxOccupancy"].HeaderText = "Max Guest";
+                dgvRooms.Columns["NumberOfBeds"].HeaderText = "No. of Beds";
+
                 //dgvRooms.Columns["PricePerNight"].HeaderText = "Price Per Night";
                 //dgvRooms.Columns["PricePerNight"].DefaultCellStyle.Format = "₱#,##0.00";
 

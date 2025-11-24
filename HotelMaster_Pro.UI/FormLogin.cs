@@ -46,7 +46,7 @@ namespace HotelMaster_Pro.UI
             try
             {
                 currentUser = await _userController.ValidateUser(txtUsername.Text?.Trim() ?? "", txtPassword.Text?.Trim() ?? "");
-
+                currentUser.username = EncryptionHelper.DecryptText(currentUser.username);
                 MessageBox.Show($"Welcome {currentUser.fullname}!\n\nLogin successful!", "Login Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
