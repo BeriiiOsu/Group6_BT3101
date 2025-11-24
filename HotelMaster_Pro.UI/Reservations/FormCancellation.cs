@@ -84,8 +84,7 @@ namespace HotelMaster_Pro.UI.Reservations
                         );
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Cancelled Reservation ID: {_reservationId}. Refund processed: {lblRefundAmount.Text}");
                         MessageBox.Show("Reservation cancelled successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        this.DialogResult = DialogResult.OK;
-                        this.Close();
+                        
                     }
                 }
             }
@@ -95,10 +94,13 @@ namespace HotelMaster_Pro.UI.Reservations
                 this.DialogResult = DialogResult.Cancel;
                 this.Close();
             }
-            this.Cursor = Cursors.Default;
-            btnConfirmCancel.Enabled = true;
-            btnConfirmCancel.Text = "Confirm Cancellation";
-            btnClose.Enabled = true;
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnConfirmCancel.Enabled = true;
+                btnConfirmCancel.Text = "Confirm Cancellation";
+                btnClose.Enabled = true;
+            }
         }
         private void btnClose_Click(object sender, EventArgs e) { this.Close(); }
 

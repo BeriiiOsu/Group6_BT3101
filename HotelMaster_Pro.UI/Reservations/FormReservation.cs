@@ -184,10 +184,7 @@ namespace HotelMaster_Pro.UI.Reservations
                 string roomNumber = row["RoomNumber"].ToString();
                 decimal totalPaid = row["Amount"] != DBNull.Value ? Convert.ToDecimal(row["Amount"]) : 0;
                 FormCancellation formCancellation = new FormCancellation(_selectedReservationId, guestName, email, roomNumber, totalPaid);
-                if(formCancellation.ShowDialog() == DialogResult.OK)
-                {
-                    await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Cancelled reservation ID {_selectedReservationId} for guest '{guestName}'");
-                }
+                formCancellation.ShowDialog();
                 await LoadReservations();
             }catch(Exception ex)
             {

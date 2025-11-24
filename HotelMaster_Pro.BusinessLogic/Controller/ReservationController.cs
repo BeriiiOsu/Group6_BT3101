@@ -250,9 +250,9 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             if (string.IsNullOrWhiteSpace(txtReason))
             {
                 MessageBox.Show("Please enter a reason for cancellation.", "Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return true;
+                return false;
             }
-            return false;
+            return true;
         }
         public async Task<bool> ProcessCancellation(int selectedReservationId)
         {
