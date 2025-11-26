@@ -2,7 +2,8 @@
 	@bid INT,
 	@amt DECIMAL(10,2),
 	@date DATETIME,
-	@method VARCHAR(20)
+	@method VARCHAR(20),
+	@ref VARCHAR(50) = NULL
 AS
 BEGIN
 	--insert payment history
@@ -10,9 +11,10 @@ BEGIN
 		BillingID, 
 		AmountPaid, 
 		PaymentDate, 
-		PaymentMethod
+		PaymentMethod,
+		ReferenceNumber
     ) 
-    VALUES (@bid, @amt, @date, @method);
+    VALUES (@bid, @amt, @date, @method, @ref);
 
 	--update billingstatus in billing
 	UPDATE Billing SET BillingStatus = 'Paid' WHERE BillingID = @bid;

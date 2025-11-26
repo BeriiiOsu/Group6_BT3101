@@ -3,6 +3,7 @@ using HotelMaster_Pro.Common.Utilities;
 using Krypton.Toolkit;
 using System;
 using System.Data;
+using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -274,48 +275,72 @@ namespace HotelMaster_Pro.UI.Reservations
         {
             if (dgvReservations.CurrentRow == null) return;
 
+            DialogResult result = MessageBox.Show(
+                "How would you like to process the reservation voucher?\n\n" +
+                "Yes - Print/View PDF\n" +
+                "No - Email PDF to Guest\n" +
+                "Cancel - Cancel Action",
+                "Print or Email Voucher",
+                MessageBoxButtons.YesNoCancel,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Cancel) return;
+
             try
             {
                 int resId = Convert.ToInt32(dgvReservations.CurrentRow.Cells["ReservationID"].Value);
-                string guest = dgvReservations.CurrentRow.Cells["GuestName"].Value?.ToString() ?? "N/A";
-                string roomNum = dgvReservations.CurrentRow.Cells["RoomNumber"].Value?.ToString() ?? "N/A";
-                string roomType = dgvReservations.CurrentRow.Cells["RoomTypeName"].Value?.ToString() ?? "N/A";
 
-                DateTime dtCheckIn = Convert.ToDateTime(dgvReservations.CurrentRow.Cells["CheckInDate"].Value);
-                DateTime dtCheckOut = Convert.ToDateTime(dgvReservations.CurrentRow.Cells["CheckOutDate"].Value);
+                ReservationController controller = new ReservationController();
+                DataTable dt = await controller.GetReservationById(resId);
+
+                if (dt.Rows.Count == 0) return;
+                DataRow row = dt.Rows[0];
+
+                string email = row["Email"].ToString();
+                string guest = row["GuestName"].ToString();
+                string roomNum = row["RoomNumber"].ToString();
+                string roomType = row["RoomTypeName"].ToString();
+                DateTime dtCheckIn = Convert.ToDateTime(row["CheckInDate"]);
+                DateTime dtCheckOut = Convert.ToDateTime(row["CheckOutDate"]);
 
                 string checkIn = dtCheckIn.ToString("MMMM dd, yyyy hh:mm tt");
                 string checkOut = dtCheckOut.ToString("MMMM dd, yyyy hh:mm tt");
-
                 string nights = dgvReservations.CurrentRow.Cells["Nights"].Value?.ToString() ?? "0";
 
-                decimal amount = 0;
-                if (dgvReservations.CurrentRow.Cells["TotalAmount"].Value != DBNull.Value)
-                    amount = Convert.ToDecimal(dgvReservations.CurrentRow.Cells["TotalAmount"].Value);
+                decimal amount = row["Amount"] != DBNull.Value ? Convert.ToDecimal(row["Amount"]) : 0;
                 string total = amount.ToString("C2", new System.Globalization.CultureInfo("fil-PH"));
 
-                string status = dgvReservations.CurrentRow.Cells["Status"].Value?.ToString() ?? "Unknown";
+                string status = row["Status"].ToString();
                 string createdBy = dgvReservations.CurrentRow.Cells["CreatedBy"].Value?.ToString() ?? SessionManager.CurrentUser.fullname;
 
-                DataTable companion = await new ReservationController().GetCompanionGuestsByReservationId(resId);
-                Functions.ExportReservationToPdf(
-                    resId,
-                    guest,
-                    roomNum,
-                    roomType,
-                    checkIn,
-                    checkOut,
-                    nights,
-                    total,
-                    status,
-                    createdBy,
-                    companion
-                );
+                DataTable companion = await controller.GetCompanionGuestsByReservationId(resId);
+                int guestCount = 1 + companion.Rows.Count;
+
+                if (result == DialogResult.Yes)
+                {
+                    //generate and open file
+                    await Functions.ExportReservationToPdf(
+                        resId, guest, roomNum, roomType, checkIn, checkOut, nights, total, status, createdBy, companion, true);
+                }
+                else if (result == DialogResult.No)
+                {
+                    this.Cursor = Cursors.WaitCursor;
+                    //send email
+                    string pdfPath = await Functions.ExportReservationToPdf(
+                        resId, guest, roomNum, roomType, checkIn, checkOut, nights, total, status, createdBy, companion, false);
+
+                    if (!string.IsNullOrEmpty(pdfPath) && File.Exists(pdfPath))
+                    {
+                        await Functions.SendPaymentConfirmationEmail(
+                            email, resId, guest, dtCheckIn, dtCheckOut, roomType, amount, this.Cursor, guestCount, pdfPath);
+                    }
+                    this.Cursor = Cursors.Default;
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error preparing data for print: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                await Logs.LogErrorAsync($"Error preparing reservation data for print: {ex.Message}");
+                MessageBox.Show($"Error preparing data for print/email: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await Logs.LogErrorAsync($"Error preparing reservation data for print/email: {ex.Message}");
             }
         }
 
