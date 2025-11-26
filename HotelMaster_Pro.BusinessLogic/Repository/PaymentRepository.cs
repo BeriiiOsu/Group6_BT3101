@@ -12,7 +12,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 {
     public class PaymentRepository
     {
-        public async Task<bool> ProcessPayment(int billingId, decimal amount, string method, Cursor cursor)
+        public async Task<bool> ProcessPayment(int billingId, decimal amount, string method, Cursor cursor, string referenceNo)
         {
             using(var dbUtil = new DatabaseUtil())
             {
@@ -21,7 +21,8 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 {
                     new SqlParameter("@BillingID", billingId),
                     new SqlParameter("@AmountPaid", amount),
-                    new SqlParameter("@PaymentMethod", method)
+                    new SqlParameter("@PaymentMethod", method),
+                    new SqlParameter("@ReferenceNumber", referenceNo)
                 };
                 await dbUtil.ExecuteStoredProcedureNonQuery("usp_ProcessPayment", sqlParameters);
 
@@ -54,12 +55,68 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                 string roomType = row["RoomTypeName"].ToString();
                 decimal totalAmount = Convert.ToDecimal(row["Amount"]);
                 int numberOfGuests = Convert.ToInt32(row["NumberOfCompanions"]) + 1;
-                // Call email service to send confirmation email
-                await Functions.SendPaymentConfirmationEmail(email, reservationId, guestName, checkInDate, checkOutDate, roomType, totalAmount, cursor, numberOfGuests);
+
+                string roomNumber = "N/A";
+                string status = "Confirmed";
+                string createdBy = SessionManager.CurrentUser?.fullname ?? "System";
+                string nights = (checkOutDate - checkInDate).Days.ToString();
+                DataTable companions = null;
+
+                try
+                {
+                    SqlParameter[] resParams = { new SqlParameter("@ReservationID", reservationId) };
+                    DataTable resDetails = await dbUtil.ExecuteStoredProcedureAsync("usp_GetReservationDetails", resParams);
+
+                    if (resDetails != null && resDetails.Rows.Count > 0)
+                    {
+                        if (resDetails.Columns.Contains("RoomNumber"))
+                            roomNumber = resDetails.Rows[0]["RoomNumber"].ToString();
+                        if (resDetails.Columns.Contains("Status"))
+                            status = resDetails.Rows[0]["Status"].ToString();
+                    }
+
+                    SqlParameter[] compParams = { new SqlParameter("@ReservationID", reservationId) };
+                    companions = await dbUtil.ExecuteStoredProcedureAsync("usp_GetCompanionGuestsByReservationId", compParams);
+                }
+                catch (Exception)
+                {
+                }
+                string totalAmountStr = totalAmount.ToString("C2", new System.Globalization.CultureInfo("fil-PH"));
+                string checkInStr = checkInDate.ToString("MMMM dd, yyyy hh:mm tt");
+                string checkOutStr = checkOutDate.ToString("MMMM dd, yyyy hh:mm tt");
+
+
+                string pdfPath = await Functions.ExportReservationToPdf(
+                    reservationId,
+                    guestName,
+                    roomNumber,
+                    roomType,
+                    checkInStr,
+                    checkOutStr,
+                    nights,
+                    totalAmountStr,
+                    status,
+                    createdBy,
+                    companions,
+                    false
+                );
+
+                await Functions.SendPaymentConfirmationEmail(
+                    email,
+                    reservationId,
+                    guestName,
+                    checkInDate,
+                    checkOutDate,
+                    roomType,
+                    totalAmount,
+                    cursor,
+                    numberOfGuests,
+                    pdfPath
+                );
             }
         }
 
-        public async Task<bool> ProcessMultiplePayment(List<BillingPaymentItem> items, string paymentMethod, Cursor cursor)
+        public async Task<bool> ProcessMultiplePayment(List<BillingPaymentItem> items, string paymentMethod, Cursor cursor, string referenceNo)
         {
             using (var dbUtil = new DatabaseUtil())
             {
@@ -78,7 +135,8 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                             new SqlParameter("@bid", item.BillingID),
                             new SqlParameter("amt", item.Amount),
                             new SqlParameter("@date", DateTime.Now),
-                            new SqlParameter("@method", paymentMethod)
+                            new SqlParameter("@method", paymentMethod),
+                            new SqlParameter("@ref", referenceNo)
                         };
 
                         await dbUtil.ExecuteStoredProcedureNonQuery(query.ToString(), sqlParameters);

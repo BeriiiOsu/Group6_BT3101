@@ -15,9 +15,9 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
         {
             _paymentRepository = new PaymentRepository();
         }
-        public async Task<bool> ProcessPayment(int billingId, decimal amount, string method, Cursor cursor)
+        public async Task<bool> ProcessPayment(int billingId, decimal amount, string method, Cursor cursor, string referenceNo)
         {
-            try { return await _paymentRepository.ProcessPayment(billingId, amount, method, cursor); }
+            try { return await _paymentRepository.ProcessPayment(billingId, amount, method, cursor, referenceNo); }
             catch(Exception ex)
             {
                 await Logs.LogErrorAsync($"Error processing payment for Billing ID {billingId}: {ex.Message}");
@@ -25,15 +25,20 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             }
         }
 
-        public bool ValidatePayment(decimal amount, decimal numAmountToPay, decimal numPaymentReceived)
+        public bool ValidatePayment(decimal amount, decimal numAmountToPay, decimal numPaymentReceived, string paymentMethod, string referenceNo)
         {
             if(numAmountToPay <= 0) throw new ArgumentException("Amount to pay must be greater than zero.");
             if(numPaymentReceived < numAmountToPay) throw new ArgumentException("Payment received is insufficient for the amount to be paid.");
+            if (paymentMethod != "Cash" && string.IsNullOrEmpty(referenceNo))
+            {
+                MessageBox.Show("Please enter the Reference Number (Transaction ID) for this payment.", "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
             return true;
         }
-        public async Task<bool> ProcessMultiplePayment(List<BillingPaymentItem> items, string paymentMethod, Cursor cursor)
+        public async Task<bool> ProcessMultiplePayment(List<BillingPaymentItem> items, string paymentMethod, Cursor cursor, string referenceNo)
         {
-            try { return await _paymentRepository.ProcessMultiplePayment(items, paymentMethod, cursor); }
+            try { return await _paymentRepository.ProcessMultiplePayment(items, paymentMethod, cursor, referenceNo); }
             catch (Exception ex)
             {
                 await Logs.LogErrorAsync($"Error processing multiple payments: {ex.Message}");

@@ -43,7 +43,7 @@ namespace HotelMaster_Pro.UI.Billing
             PaymentController paymentController = new PaymentController();
             try
             {
-                if (!paymentController.ValidatePayment(amount, numAmountToPay.Value, numPaymentReceived.Value)) return;
+                if (!paymentController.ValidatePayment(amount, numAmountToPay.Value, numPaymentReceived.Value, cmbPaymentMethod.Text, txtReference.Text.Trim())) return;
                 if (_isBatchMode && numAmountToPay.Value != amount)
                 {
                     MessageBox.Show("Partial payments are not allowed for batch transactions. Please pay the full amount or select bills individually.",
@@ -68,14 +68,14 @@ namespace HotelMaster_Pro.UI.Billing
                 bool isComplete = false;
                 if (_isBatchMode)
                 {
-                    isComplete = await paymentController.ProcessMultiplePayment(_batchItems, cmbPaymentMethod.Text, this.Cursor);
+                    isComplete = await paymentController.ProcessMultiplePayment(_batchItems, cmbPaymentMethod.Text, this.Cursor, txtReference.Text.Trim());
 
                     if (isComplete)
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed batch payment for {_batchItems.Count} items. Total: ₱{numAmountToPay.Value:N2}");
                 }
                 else
                 {
-                    isComplete = await paymentController.ProcessPayment(billingId, numAmountToPay.Value, cmbPaymentMethod.Text, this.Cursor);
+                    isComplete = await paymentController.ProcessPayment(billingId, numAmountToPay.Value, cmbPaymentMethod.Text, this.Cursor, txtReference.Text.Trim());
 
                     if (isComplete)
                         await Logs.LogUserActivityAsync(SessionManager.CurrentUser.username, $"Processed payment for Billing ID {billingId}, Amount: ₱{numAmountToPay.Value:N2}");
@@ -115,7 +115,22 @@ namespace HotelMaster_Pro.UI.Billing
                 numAmountToPay.Enabled = false;
                 txtDescription.Text += $" ({_batchItems.Count} items)";
             }
+            cmbPaymentMethod.SelectedIndexChanged += cmbPaymentMethod_SelectedIndexChanged;
             CalculateChange();
+            UpdateReferenceFieldVisibility();
+        }
+        private void UpdateReferenceFieldVisibility()
+        {
+            string selectedMethod = cmbPaymentMethod.Text;
+            bool requiresReference = (selectedMethod == "Credit Card" || selectedMethod == "Bank Transfer");
+
+            lblReference.Visible = requiresReference;
+            txtReference.Visible = requiresReference;
+
+            if (!requiresReference)
+            {
+                txtReference.Clear();
+            }
         }
 
         private void CalculateChange()
@@ -155,6 +170,11 @@ namespace HotelMaster_Pro.UI.Billing
         private void FormPayment_Load(object sender, EventArgs e)
         {
             LoadComponents();
+        }
+
+        private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateReferenceFieldVisibility();
         }
     }
 }

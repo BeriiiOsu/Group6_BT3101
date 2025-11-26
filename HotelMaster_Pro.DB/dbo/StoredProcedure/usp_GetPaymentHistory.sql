@@ -6,7 +6,8 @@ AS
         p.PaymentDate,
         b.Description AS BillingItem,
         p.AmountPaid,
-        p.PaymentMethod
+        p.PaymentMethod,
+        p.ReferenceNumber
     FROM Payments p
     INNER JOIN Billing b ON p.BillingID = b.BillingID
     WHERE b.ReservationID = @ReservationID

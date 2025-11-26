@@ -163,6 +163,7 @@ namespace HotelMaster_Pro.UI.Billing
                 dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.Format = "C2";
                 dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.FormatProvider = new System.Globalization.CultureInfo("fil-PH");
                 dgvPaymentHistory.Columns["AmountPaid"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                dgvPaymentHistory.Columns["ReferenceNumber"].HeaderText = "Ref. #";
                 Functions.AutoSizeColumnToFitEqually(dgvPaymentHistory);
             }
         }

@@ -4,7 +4,6 @@ using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
 using System;
-using System.Diagnostics;
 using System.Windows.Forms;
 
 namespace HotelMaster_Pro.UI
@@ -18,12 +17,6 @@ namespace HotelMaster_Pro.UI
         public FormLogin()
         {
             InitializeComponent();
-
-            if (Debugger.IsAttached)
-            {
-                txtUsername.Text = "Admin";
-                txtPassword.Text = "admin123";
-            }
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
