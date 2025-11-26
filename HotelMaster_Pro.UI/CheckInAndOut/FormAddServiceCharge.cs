@@ -3,12 +3,7 @@ using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.Model;
 using Krypton.Toolkit;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -28,7 +23,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
 
         private async void FormAddServiceCharge_Load(object sender, EventArgs e)
         {
-            lblServiceFor.Text = $"Adding service for: {guestName}";
+            lblServiceFor.Text = $"{guestName}";
             await LoadServices();
             dtpServiceDate.Value = DateTime.Now;
         }
@@ -76,6 +71,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
         private async void btnAdd_Click(object sender, EventArgs e)
         {
             AddServiceChargeController controller = new AddServiceChargeController();
+            if (!controller.ValidateService(reservationId, (int)cbService.SelectedValue, dtpServiceDate.Value, (int)numQuantity.Value)) return;
             try
             {
                 AddServiceModel addServiceModel = new AddServiceModel()

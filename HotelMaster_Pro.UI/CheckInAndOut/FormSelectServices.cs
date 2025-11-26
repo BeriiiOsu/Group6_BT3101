@@ -53,6 +53,7 @@ namespace HotelMaster_Pro.UI.CheckInAndOut
             dgvServiceList.Columns["Price"].HeaderText = "Price";
             dgvServiceList.Columns["Price"].DefaultCellStyle.Format = "C2";
             dgvServiceList.Columns["Price"].DefaultCellStyle.FormatProvider = CultureInfo.GetCultureInfo("fil-PH");
+            dgvServiceList.Columns["ServiceStatus"].Visible = false;
 
             Functions.AutoSizeColumnToFitEqually(dgvServiceList);
         }

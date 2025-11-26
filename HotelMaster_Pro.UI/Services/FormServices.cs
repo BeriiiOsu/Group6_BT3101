@@ -3,7 +3,6 @@ using HotelMaster_Pro.Common.Utilities;
 using HotelMaster_Pro.UI.Services;
 using Krypton.Toolkit;
 using System;
-using System.Data;
 using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -40,6 +39,8 @@ namespace HotelMaster_Pro.UI
                 TotalServices = resultData.Rows.Count;
                 if (TotalServices > 0) lblTotalServicesCount.Text = $"Total Services: {TotalServices}";
                 else lblTotalServicesCount.Text = "No services found.";
+
+                Functions.ServiceGridColorSetter(dgvServices);
             }
             catch (Exception ex)
             {
@@ -72,7 +73,12 @@ namespace HotelMaster_Pro.UI
                 dgvServices.Columns["Description"].DisplayIndex = 2;
                 //dgvServices.Columns["Description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
 
+                dgvServices.Columns["ServiceStatus"].HeaderText = "Status";
+                dgvServices.Columns["ServiceStatus"].DisplayIndex = 4;
+                dgvServices.Columns["ServiceStatus"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+
                 Functions.AutoSizeColumnToFitEqually(dgvServices);
+                Functions.ServiceGridColorSetter(dgvServices);
             }
         }
 
@@ -158,5 +164,7 @@ namespace HotelMaster_Pro.UI
                 cmsRightClick.Show(Cursor.Position);
             }
         }
+
+        private void dgvServices_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e) { Functions.ServiceGridColorSetter(dgvServices); }
     }
 }

@@ -3,7 +3,8 @@
 	@ServiceName VARCHAR(50),
 	@ServiceCategory VARCHAR(50),
 	@Description TEXT,
-	@Price DECIMAL(10, 2)
+	@Price DECIMAL(10, 2),
+	@ServiceStatus VARCHAR(20)
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -12,7 +13,8 @@ BEGIN
 			ServiceName = @ServiceName,
 			ServiceCategory = @ServiceCategory,
 			[Description] = @Description,
-			Price = @Price
+			Price = @Price,
+			ServiceStatus = @ServiceStatus
 		WHERE 
 			ServiceID = @ServiceID;
 

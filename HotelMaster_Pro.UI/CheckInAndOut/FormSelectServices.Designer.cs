@@ -57,7 +57,7 @@
             this.kryptonPanel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.kryptonPanel3.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel3.Name = "kryptonPanel3";
-            this.kryptonPanel3.Size = new System.Drawing.Size(543, 48);
+            this.kryptonPanel3.Size = new System.Drawing.Size(672, 48);
             this.kryptonPanel3.StateCommon.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(83)))), ((int)(((byte)(148)))));
             this.kryptonPanel3.TabIndex = 30;
             // 
@@ -81,7 +81,7 @@
             this.kryptonPanel2.Name = "kryptonPanel2";
             this.kryptonPanel2.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365BlueDarkMode;
             this.kryptonPanel2.PanelBackStyle = Krypton.Toolkit.PaletteBackStyle.ControlGroupBox;
-            this.kryptonPanel2.Size = new System.Drawing.Size(543, 560);
+            this.kryptonPanel2.Size = new System.Drawing.Size(672, 560);
             this.kryptonPanel2.TabIndex = 33;
             // 
             // kryptonGroupBox3
@@ -95,14 +95,14 @@
             // kryptonGroupBox3.Panel
             // 
             this.kryptonGroupBox3.Panel.Controls.Add(this.dgvServiceList);
-            this.kryptonGroupBox3.Size = new System.Drawing.Size(521, 442);
+            this.kryptonGroupBox3.Size = new System.Drawing.Size(650, 442);
             this.kryptonGroupBox3.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(168)))), ((int)(((byte)(220)))));
             this.kryptonGroupBox3.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Border.Rounding = 12F;
             this.kryptonGroupBox3.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.Black;
             this.kryptonGroupBox3.StateCommon.Content.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonGroupBox3.TabIndex = 35;
-            this.kryptonGroupBox3.Values.Heading = "Service List";
+            this.kryptonGroupBox3.Values.Heading = "Available Service";
             // 
             // dgvServiceList
             // 
@@ -111,7 +111,7 @@
             this.dgvServiceList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvServiceList.Location = new System.Drawing.Point(0, 0);
             this.dgvServiceList.Name = "dgvServiceList";
-            this.dgvServiceList.Size = new System.Drawing.Size(511, 417);
+            this.dgvServiceList.Size = new System.Drawing.Size(640, 417);
             this.dgvServiceList.StateCommon.Background.Color1 = System.Drawing.Color.Transparent;
             this.dgvServiceList.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList;
             this.dgvServiceList.StateCommon.DataCell.Back.Color1 = System.Drawing.Color.White;
@@ -123,7 +123,7 @@
             // kryptonGroupBox1
             // 
             this.kryptonGroupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.kryptonGroupBox1.Location = new System.Drawing.Point(378, 451);
+            this.kryptonGroupBox1.Location = new System.Drawing.Point(507, 451);
             // 
             // kryptonGroupBox1.Panel
             // 
@@ -172,13 +172,13 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(543, 608);
+            this.ClientSize = new System.Drawing.Size(672, 608);
             this.ControlBox = false;
             this.Controls.Add(this.kryptonPanel2);
             this.Controls.Add(this.kryptonPanel3);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximumSize = new System.Drawing.Size(557, 623);
-            this.MinimumSize = new System.Drawing.Size(557, 623);
+            this.MaximumSize = new System.Drawing.Size(686, 623);
+            this.MinimumSize = new System.Drawing.Size(686, 623);
             this.Name = "FormSelectServices";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.FormSelectServices_Load);
