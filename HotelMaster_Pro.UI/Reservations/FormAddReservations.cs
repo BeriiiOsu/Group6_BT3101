@@ -336,15 +336,19 @@ namespace HotelMaster_Pro.UI.Reservations
                     Location = new Point(110, 12),
                     Size = new Size(290, 33)
                 };
-                ApplyTextBoxStyle(txtName);
+                ApplyTextBoxStyle(txtName); 
+                txtName.KeyPress += LettersOnly_KeyPress;
 
                 KryptonTextBox txtPhone = new KryptonTextBox()
                 {
                     Name = $"txtCompPhone_{i}",
                     Location = new Point(110, 52),
-                    Size = new Size(290, 33)
+                    Size = new Size(290, 33),
+                    MaxLength = 11
                 };
                 ApplyTextBoxStyle(txtPhone);
+
+                txtPhone.KeyPress += DigitsOnly_KeyPress;
 
                 group.Panel.Controls.Add(lblName);
                 group.Panel.Controls.Add(txtName);
@@ -356,7 +360,8 @@ namespace HotelMaster_Pro.UI.Reservations
 
             pnlCompanions.ResumeLayout();
         }
-
+        private void DigitsOnly_KeyPress(object sender, KeyPressEventArgs e) { if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar)) e.Handled = true; }
+        private void LettersOnly_KeyPress(object sender, KeyPressEventArgs e) { if (!char.IsLetter(e.KeyChar) && !char.IsControl(e.KeyChar) && !char.IsWhiteSpace(e.KeyChar) && e.KeyChar != '-' && e.KeyChar != '\'') e.Handled = true; }
         private void ApplyLabelStyle(KryptonLabel lbl)
         {
             lbl.StateCommon.ShortText.Color1 = Color.Black;

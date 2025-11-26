@@ -48,7 +48,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var queryCheckIn = new StringBuilder();
-                queryCheckIn.Append("SELECT COUNT(*) FROM Reservations WHERE CAST(CheckInDate AS DATE) = CAST(GETDATE() AS DATE) AND Status IN ('Confirmed', 'Pending')");
+                queryCheckIn.Append("SELECT COUNT(*) FROM Reservations WHERE CAST(CheckInDate AS DATE) = CAST(GETDATE() AS DATE) AND Status IN ('Confirmed', 'Pending', 'AwaitingCheckIn')");
                 return await dbUtil.ExecuteScalarAsync(queryCheckIn.ToString());
             }
         }
