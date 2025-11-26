@@ -31,10 +31,11 @@
             this.kryptonPanel3 = new Krypton.Toolkit.KryptonPanel();
             this.lblHeader = new Krypton.Toolkit.KryptonLabel();
             this.kryptonGroupBox2 = new Krypton.Toolkit.KryptonGroupBox();
+            this.lblTotal = new Krypton.Toolkit.KryptonLabel();
+            this.lblPrice = new Krypton.Toolkit.KryptonLabel();
             this.btnSelectService = new Krypton.Toolkit.KryptonButton();
             this.cbService = new Krypton.Toolkit.KryptonComboBox();
             this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
-            this.lblServiceFor = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             this.dtpServiceDate = new Krypton.Toolkit.KryptonDateTimePicker();
             this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
@@ -46,8 +47,8 @@
             this.lblRoomType = new Krypton.Toolkit.KryptonLabel();
             this.lblGuestName = new Krypton.Toolkit.KryptonLabel();
             this.kryptonPanel2 = new Krypton.Toolkit.KryptonPanel();
-            this.lblPrice = new Krypton.Toolkit.KryptonLabel();
-            this.lblTotal = new Krypton.Toolkit.KryptonLabel();
+            this.lblServiceFor = new Krypton.Toolkit.KryptonTextBox();
+            this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel3)).BeginInit();
             this.kryptonPanel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonGroupBox2)).BeginInit();
@@ -88,12 +89,13 @@
             // 
             // kryptonGroupBox2.Panel
             // 
+            this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonLabel4);
+            this.kryptonGroupBox2.Panel.Controls.Add(this.lblServiceFor);
             this.kryptonGroupBox2.Panel.Controls.Add(this.lblTotal);
             this.kryptonGroupBox2.Panel.Controls.Add(this.lblPrice);
             this.kryptonGroupBox2.Panel.Controls.Add(this.btnSelectService);
             this.kryptonGroupBox2.Panel.Controls.Add(this.cbService);
             this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonLabel3);
-            this.kryptonGroupBox2.Panel.Controls.Add(this.lblServiceFor);
             this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonLabel2);
             this.kryptonGroupBox2.Panel.Controls.Add(this.dtpServiceDate);
             this.kryptonGroupBox2.Panel.Controls.Add(this.kryptonLabel1);
@@ -115,6 +117,26 @@
             this.kryptonGroupBox2.TabIndex = 36;
             this.kryptonGroupBox2.Values.Description = "* Required";
             this.kryptonGroupBox2.Values.Heading = "";
+            // 
+            // lblTotal
+            // 
+            this.lblTotal.Location = new System.Drawing.Point(23, 293);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(116, 29);
+            this.lblTotal.StateCommon.ShortText.Color1 = System.Drawing.Color.LightGreen;
+            this.lblTotal.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotal.TabIndex = 53;
+            this.lblTotal.Values.Text = "Total: N/A";
+            // 
+            // lblPrice
+            // 
+            this.lblPrice.Location = new System.Drawing.Point(23, 251);
+            this.lblPrice.Name = "lblPrice";
+            this.lblPrice.Size = new System.Drawing.Size(75, 19);
+            this.lblPrice.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
+            this.lblPrice.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPrice.TabIndex = 52;
+            this.lblPrice.Values.Text = "Price: N/A";
             // 
             // btnSelectService
             // 
@@ -162,16 +184,6 @@
             this.kryptonLabel3.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel3.TabIndex = 49;
             this.kryptonLabel3.Values.Text = "Service: *";
-            // 
-            // lblServiceFor
-            // 
-            this.lblServiceFor.Location = new System.Drawing.Point(23, 13);
-            this.lblServiceFor.Name = "lblServiceFor";
-            this.lblServiceFor.Size = new System.Drawing.Size(254, 29);
-            this.lblServiceFor.StateCommon.ShortText.Color1 = System.Drawing.Color.White;
-            this.lblServiceFor.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblServiceFor.TabIndex = 48;
-            this.lblServiceFor.Values.Text = "Adding service for: N/A";
             // 
             // kryptonLabel2
             // 
@@ -323,25 +335,39 @@
             this.kryptonPanel2.Size = new System.Drawing.Size(534, 403);
             this.kryptonPanel2.TabIndex = 37;
             // 
-            // lblPrice
+            // lblServiceFor
             // 
-            this.lblPrice.Location = new System.Drawing.Point(23, 251);
-            this.lblPrice.Name = "lblPrice";
-            this.lblPrice.Size = new System.Drawing.Size(75, 19);
-            this.lblPrice.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
-            this.lblPrice.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPrice.TabIndex = 52;
-            this.lblPrice.Values.Text = "Price: N/A";
+            this.lblServiceFor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblServiceFor.CueHint.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(106)))), ((int)(((byte)(129)))));
+            this.lblServiceFor.CueHint.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblServiceFor.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.lblServiceFor.Enabled = false;
+            this.lblServiceFor.Location = new System.Drawing.Point(114, 18);
+            this.lblServiceFor.Name = "lblServiceFor";
+            this.lblServiceFor.Size = new System.Drawing.Size(368, 38);
+            this.lblServiceFor.StateActive.Border.Color1 = System.Drawing.Color.Black;
+            this.lblServiceFor.StateCommon.Back.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(244)))), ((int)(((byte)(248)))));
+            this.lblServiceFor.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(228)))), ((int)(((byte)(236)))));
+            this.lblServiceFor.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.lblServiceFor.StateCommon.Border.Rounding = 8F;
+            this.lblServiceFor.StateCommon.Border.Width = 1;
+            this.lblServiceFor.StateCommon.Content.Color1 = System.Drawing.Color.Black;
+            this.lblServiceFor.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lblServiceFor.StateCommon.Content.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
+            this.lblServiceFor.TabIndex = 54;
             // 
-            // lblTotal
+            // kryptonLabel4
             // 
-            this.lblTotal.Location = new System.Drawing.Point(23, 293);
-            this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(116, 29);
-            this.lblTotal.StateCommon.ShortText.Color1 = System.Drawing.Color.LightGreen;
-            this.lblTotal.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotal.TabIndex = 53;
-            this.lblTotal.Values.Text = "Total: N/A";
+            this.kryptonLabel4.Location = new System.Drawing.Point(23, 29);
+            this.kryptonLabel4.Name = "kryptonLabel4";
+            this.kryptonLabel4.Size = new System.Drawing.Size(75, 16);
+            this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.Color.Black;
+            this.kryptonLabel4.StateCommon.ShortText.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel4.TabIndex = 55;
+            this.kryptonLabel4.Values.Text = "Service for: *";
             // 
             // FormAddServiceCharge
             // 
@@ -389,10 +415,11 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel2;
         private Krypton.Toolkit.KryptonDateTimePicker dtpServiceDate;
         private Krypton.Toolkit.KryptonLabel kryptonLabel3;
-        private Krypton.Toolkit.KryptonLabel lblServiceFor;
         private Krypton.Toolkit.KryptonButton btnSelectService;
         private Krypton.Toolkit.KryptonComboBox cbService;
         private Krypton.Toolkit.KryptonLabel lblTotal;
         private Krypton.Toolkit.KryptonLabel lblPrice;
+        private Krypton.Toolkit.KryptonTextBox lblServiceFor;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel4;
     }
 }

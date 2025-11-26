@@ -84,7 +84,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
 
         public async Task<string> SaveService(ServiceModel newService)
         {
-            using (var dbUtil = new Common.Utilities.DatabaseUtil())
+            using (var dbUtil = new DatabaseUtil())
             {
                 await dbUtil.OpenConnectionAsync();
                 await dbUtil.BeginTransactionAsync();
@@ -98,7 +98,8 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                             new SqlParameter("@ServiceName", newService.ServiceName),
                             new SqlParameter("@ServiceCategory", newService.ServiceCategory),
                             new SqlParameter("@Description", newService.Description),
-                            new SqlParameter("@Price", newService.Price)
+                            new SqlParameter("@Price", newService.Price),
+                            new SqlParameter("@ServiceStatus", newService.ServiceStatus)
                         };
                         await dbUtil.ExecuteStoredProcedureNonQuery("usp_AddService", parameters.ToArray());
                         dbUtil.CommitTransaction();
@@ -113,7 +114,8 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
                             new SqlParameter("@ServiceName", newService.ServiceName),
                             new SqlParameter("@ServiceCategory", newService.ServiceCategory),
                             new SqlParameter("@Description", newService.Description),
-                            new SqlParameter("@Price", newService.Price)
+                            new SqlParameter("@Price", newService.Price),
+                            new SqlParameter("@ServiceStatus", newService.ServiceStatus)
                         };
                         await dbUtil.ExecuteStoredProcedureNonQuery("usp_UpdateService", parameters.ToArray());
                         dbUtil.CommitTransaction();

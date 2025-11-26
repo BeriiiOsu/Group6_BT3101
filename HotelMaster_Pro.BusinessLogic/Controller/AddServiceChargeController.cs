@@ -22,5 +22,14 @@ namespace HotelMaster_Pro.BusinessLogic.Controller
             try { return await _addServiceChargeRepository.GetServices(); }
             catch (Exception ex) { throw; }
         }
+
+        public bool ValidateService(int reservationId, int selectedValue, DateTime dtpServiceDate, int numQuantity)
+        {
+            if (reservationId <= 0) throw new Exception("Invalid Reservation ID.");
+            if (selectedValue <= 0) throw new Exception("Please select a valid service.");
+            if (numQuantity <= 0) throw new Exception("Quantity must be at least 1.");
+            if (dtpServiceDate == DateTime.MinValue) throw new Exception("Invalid Service Date.");
+            return true;
+        }
     }
 }

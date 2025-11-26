@@ -38,9 +38,15 @@ namespace HotelMaster_Pro.UI.Services
             try
             {
                 selectedServiceId = Convert.ToInt32(serviceDataRow.Cells["ServiceID"].Value);
-                txtServiceCategory.Text = serviceDataRow.Cells["ServiceName"].Value?.ToString() ?? "";
+                txtServiceName.Text = serviceDataRow.Cells["ServiceName"].Value?.ToString() ?? "";
+                txtServiceCategory.Text = serviceDataRow.Cells["ServiceCategory"].Value?.ToString() ?? "";
                 txtDescription.Text = serviceDataRow.Cells["Description"].Value?.ToString() ?? "";
                 numPrice.Value = Convert.ToDecimal(serviceDataRow.Cells["Price"].Value);
+                string status = serviceDataRow.Cells["ServiceStatus"].Value?.ToString();
+                if (!string.IsNullOrEmpty(status))
+                    cmbStatus.Text = status;
+                else
+                    cmbStatus.Text = "Available";
             }
             catch (Exception ex)
             {
@@ -54,6 +60,7 @@ namespace HotelMaster_Pro.UI.Services
             txtServiceCategory.Text = string.Empty;
             txtDescription.Text = string.Empty;
             numPrice.Value = 0;
+            cmbStatus.SelectedIndex = 0;
         }
 
         private void btnClose_Click(object sender, EventArgs e) { this.Close(); }
@@ -64,10 +71,11 @@ namespace HotelMaster_Pro.UI.Services
             ServiceModel newService = new ServiceModel
             {
                 ServiceID = selectedServiceId,
-                ServiceName = txtServiceCategory.Text.Trim(),
+                ServiceName = txtServiceName.Text,
                 ServiceCategory = txtServiceCategory.Text.Trim(),
                 Description = txtDescription.Text.Trim(),
-                Price = numPrice.Value
+                Price = numPrice.Value,
+                ServiceStatus = cmbStatus.Text
             };
             try
             {

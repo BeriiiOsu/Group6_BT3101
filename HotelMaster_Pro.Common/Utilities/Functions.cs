@@ -317,6 +317,23 @@ namespace HotelMaster_Pro.Common.Utilities
                 }
             }
         }
+        public static void ServiceGridColorSetter(DataGridView dgv)
+        {
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                string status = row.Cells["ServiceStatus"].Value?.ToString();
+                if (status == "Available")
+                {
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGreen;
+                    row.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+                }
+                else if (status == "Unavailable")
+                {
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.LightGray;
+                    row.DefaultCellStyle.ForeColor = System.Drawing.Color.DimGray;
+                }
+            }
+        }
         public static void BillingGridColorSetter(DataGridView dgv)
         {
             foreach (DataGridViewRow row in dgv.Rows)

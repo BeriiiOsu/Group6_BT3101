@@ -15,7 +15,7 @@ namespace HotelMaster_Pro.BusinessLogic.Repository
             {
                 await dbUtil.OpenConnectionAsync();
                 var query = new StringBuilder();
-                query.Append("SELECT * FROM Services ORDER BY ServiceName");
+                query.Append("SELECT * FROM Services WHERE ServiceStatus = 'Available' ORDER BY ServiceName");
                 return await dbUtil.ExecuteQueryAsync(query.ToString());
             }
         }
