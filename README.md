@@ -5,9 +5,10 @@ A layered C# + SQL Server solution for managing hotel reservations, room availab
 ## ✨ Features
 - Reservation, check-in, and check-out workflows
 - Room, guest, and service catalogs
-- Billing with PDF/Excel export utilities
+- Billing with PDF
 - Role-based access (Admin, FrontDesk)
 - Activity logging and error handling
+- Email Sending Process
 
 ## 🏗 Architecture
 | Layer | Description |
